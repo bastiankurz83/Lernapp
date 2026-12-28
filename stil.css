@@ -300,7 +300,7 @@ body[data-ort=arena]{--kopf:url(bild/z/kopf-arena.webp)}body[data-ort=labor]{--k
 /* Phase B: Hilfen, Lesefenster, Ansicht, Fokus */
 .fort{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.fort b{background:var(--dunkel);color:#fff;border-radius:10px;padding:6px 12px;font-size:17px;white-space:nowrap}
 .karte.versucht{border-style:dashed;border-color:#8493a5;box-shadow:none;background:#f3f6f9}
-.tipp{width:100%;max-width:560px;background:#fff3cf;border-left:7px solid #c98a00;border-radius:10px;padding:10px 14px;text-align:left;font-size:20px;line-height:1.45}
+.tipp:not(.nfigur){width:100%;max-width:560px;background:#fff3cf;border-left:7px solid #c98a00;border-radius:10px;padding:10px 14px;text-align:left;font-size:20px;line-height:1.45}
 .karte mark,.wort mark{background:#ffd95e;color:inherit;border-radius:6px;padding:0 .04em}.sil.laut{background:#ffe07a;border-radius:10px}
 .sil.offen,.platz.offen{outline:4px dashed #c98a00;outline-offset:2px;border-radius:10px}
 .reihe.fest{align-items:center}.neben[disabled],.hoer[disabled]{opacity:.4;pointer-events:none}
