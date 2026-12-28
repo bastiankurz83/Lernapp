@@ -1,0 +1,25 @@
+name: Dateien einsortieren
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/einsortieren.yml']
+permissions:
+  contents: write
+jobs:
+  sortieren:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          mkdir -p bild/w bild/z ton
+          mv *.mp3 ton/
+          mv ton/sprache.mp3 .
+          mv *.webp bild/z/
+          for f in ball feuer grund-feuer grund-stadion haus4-0 haus4-1 haus9-0 haus9-1 marke nilo-hechtet stadion; do mv bild/z/$f.webp bild/; done
+          find bild/z -regextype posix-extended -regex '.*/(1f|2)[0-9a-f]{3,4}\.webp' -exec mv {} bild/w/ \;
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Dateien in die richtigen Ordner verschoben"
+          git push
