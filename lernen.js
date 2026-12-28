@@ -25,57 +25,58 @@ Object.assign(ue, {
   // Laut-Radar: ein Laut wird gezeigt, danach in Wörtern gesucht. Erst mit leichten, dann mit ähnlichen Buchstaben zur Wahl.
   async laut(ids) {
     if (AC) await nurJetzt(ladeText('zwilling'));
-    const [ziel, erst] = ids[0].split('|'), e = lautWort(erst); let richtig = 0, zahl = 0;
+    const [ziel, erst] = ids[0].split('|'), e = lautWort(erst); let { richtig = 0, zahl = 0 } = S.mission?.z || {};
     const l = lautKey[ziel] || ziel, allein = lautDa(l) ? [() => sagLaut(l), () => warte(300)] : []; // der einzelne Laut klingt erst, wenn ein Erwachsener ihn geprüft hat
     rahmen(['laut0', ...allein, () => lautTon(e)], `<button class="lautkarte" id="lk" aria-label="Laut anhören"><b>${ziel[0].toUpperCase() + ziel.slice(1)} ${ziel}</b></button>${foto(e)}<div id="z">${lautHTML(e, ziel)}</div><div class="reihe">${hoerKnopf('Wort hören')}${kannLautieren(e) ? '<button class="hoer" id="lt">Laut für Laut</button>' : ''}</div>${haken('Weiter')}`);
     $('#hoer').onclick = () => { $('#z').innerHTML = lautHTML(e, ziel); sprich(() => lautTon(e)); }; $('#lk').onclick = () => sprich(...allein, () => lautTon(e)); if ($('#lt')) $('#lt').onclick = () => sprich(() => lautiere(e, $('#z'))); await klick('#ok');
     for (const [nr, x] of ids.entries()) {
-      const [g, id] = x.split('|'), w = lautWort(id), schwer = g !== ziel || nr > 1 || lautFach(g) > 0;
+      if (nr < platzDa()) continue; const [g, id] = x.split('|'), w = lautWort(id), schwer = g !== ziel || nr > 1 || lautFach(g) > 0;
       const fremd = schwer ? LAUTE[g] : misch(Object.keys(LAUTE).filter(y => y !== g && y.length === g.length && !LAUTE[g].includes(y) && VOKAL.test(y) === VOKAL.test(g)));
       const falsch = misch([...new Set([...fremd, ...LAUTE[g]])].slice(0, 3)).slice(0, wieviele() - 1), opt = misch([g, ...falsch]);
       rahmen(['laut', () => lautTon(w)], `${foto(w)}<div id="z">${lautHTML(w, g, '?')}</div>${hoerKnopf('Wort hören')}<div class="wahl" style="--n:${opt.length}">${opt.map(o => `<button class="karte">${inGross(w, g, o)}</button>`).join('')}</div>`, nr > 0);
+      hoerziel = { key: 'w:' + w.id, hilfe: () => { $('#z').innerHTML = lautHTML(w, g); } };
       $('#hoer').onclick = () => sprich(() => lautTon(w)); if (nr) sprich(() => lautTon(w));
-      const gut = await auswahl(opt.indexOf(g), () => lautTon(w));
-      if (g === ziel) { zahl++; richtig += gut; } else S.g[g] = Math.max(0, Math.min(3, lautFach(g) + (gut ? 1 : -1)));
-      S.log.push([tagText(), 'laut', id, gut ? 1 : 0, 0]); sichere();
-      $('#z').innerHTML = lautHTML(w, g); await lautTon(w); await warte(500);
+      const gut = await auswahl(opt.indexOf(g), () => lautTon(w)), ohne = gut === null ? 'uebersprungen' : technisch() ? 'technik' : ''; hoerziel = null;
+      if (ohne) nebenbei('laut', id, ohne); else if (g === ziel) { zahl++; richtig += gut; } else S.g[g] = Math.max(0, Math.min(3, lautFach(g) + (gut ? 1 : -1)));
+      if (!ohne) S.log.push([tagText(), 'laut', id, gut ? 1 : 0, 0]); erledigt(nr + 1, { richtig, zahl });
+      $('#z').innerHTML = lautHTML(w, g); await sprich(() => lautTon(w)); await ausklang(500);
     }
-    S.g[ziel] = Math.max(0, Math.min(3, lautFach(ziel) + (richtig === zahl ? 2 : richtig >= zahl / 2 ? 1 : 0))); sichere(); await lob();
+    if (platzDa() <= ids.length) { if (zahl) S.g[ziel] = Math.max(0, Math.min(3, lautFach(ziel) + (richtig === zahl ? 2 : richtig >= zahl / 2 ? 1 : 0))); erledigt(ids.length + 1); } await lob(); await ausklang(200);
   },
   // Genau lesen: Bild und fast gleiche Wörter. Vorgelesen wird erst nach dem ersten Versuch.
   async zwilling(ids) {
     if (AC) await nurJetzt(ladeText('zwilling'));
     for (const [nr, id] of ids.entries()) {
-      const w = wort(id), opt = misch([w.silben, ...zwillinge(w, wieviele() - 1)]), ok = opt.indexOf(w.silben);
+      if (nr < platzDa()) continue; const w = wort(id), opt = misch([w.silben, ...zwillinge(w, wieviele() - 1)]), ok = opt.indexOf(w.silben);
       rahmen(['zwilling'], `${foto(w)}<div class="wahl woerter" style="--n:1">${opt.map(s => `<button class="karte"><span class="wort" lang="de">${s.map(x => `<span class="sil">${esc(x)}</span>`).join('')}</span></button>`).join('')}</div>`, nr > 0);
       const gut = await auswahl(ok, null, async (f, i) => { await sprich('zwilling2', () => wortTon(opt[i].join(''))); $$('.karte')[i]?.classList.add('gehoert'); if (f > 1) $$('.karte')[ok].classList.add('zeig'); });
-      merke(w, 'l', gut, 'zwilling'); await sagWort(w); if (nr % 2) await lob(); await warte(350);
+      merke(w, 'l', gut, 'zwilling'); erledigt(nr + 1); await sprich(() => sagWort(w)); if (nr % 2) await lob(); await ausklang(350);
     }
   },
   // Lies und mach: Nur wer liest, weiß, welche Bewegung dran ist.
   async befehl(ids) {
     if (AC) await nurJetzt(ladeText('befehl'));
     for (const [nr, id] of ids.entries()) {
-      const b = BEFEHLE.find(x => x.id === id) || BEFEHLE[0], w = WOERTER.find(x => x.bild === b.bild); let hilfe = false;
+      if (nr < platzDa()) continue; const b = BEFEHLE.find(x => x.id === id) || BEFEHLE[0], w = WOERTER.find(x => x.bild === b.bild); let hilfe = false;
       const hilfeAn = () => { hilfe = true; };
       rahmen(['befehl', 'haken'], `<div class="funk befehl">${textHTML(b.text)}</div>${figur(S.mission?.ort || S.ort, 'jubelt', 'stehend')}${haken('Gemacht!', 'spaeter')}`, nr > 0);
-      antippbar(hilfeAn); setTimeout(() => $('#ok')?.classList.remove('spaeter'), 5000); await klick('#ok');
+      antippbar(hilfeAn); danach(5000, () => $('#ok')?.classList.remove('spaeter')); await klick('#ok');
       const opt = misch([w, ...andere(w, wieviele() - 1)]);
       rahmen(['waswars'], `<div class="funk befehl" id="z"></div>${bildWahl(opt.map(o => o.bild))}`);
       const gut = await auswahl(opt.indexOf(w), null, async () => { $('#z').innerHTML = textHTML(b.text); antippbar(hilfeAn); await sprich('befehl2', () => mitlesen($('#z .satz'), 'b:' + b.id, b.text)); });
-      S.funk[b.id] = (S.funk[b.id] || 0) + 1; merke(w, 'l', gut && !hilfe, 'befehl'); await lob(); await warte(250);
+      S.funk[b.id] = (S.funk[b.id] || 0) + 1; merke(w, 'l', gut && !hilfe, 'befehl'); erledigt(nr + 1); await lob(); await ausklang(250);
     }
   },
   // Noch mal lesen: Eine bekannte Geschichte wird ein zweites Mal vorgelesen. Wiederholtes Lesen macht flüssiger.
   async echo([id]) {
-    const g = GESCHICHTEN.find(x => x.id === id) || GESCHICHTEN[0], saetze = g.zeilen.slice(0, -1); if (AC) await nurJetzt(ladeText(g.id));
+    if (platzDa()) return; const g = GESCHICHTEN.find(x => x.id === id) || GESCHICHTEN[0], saetze = g.zeilen.slice(0, -1); if (AC) await nurJetzt(ladeText(g.id));
     const wie = misch([['🦁', 'laut wie ein Lö-we'], ['🐞', 'lei-se wie ein Kä-fer'], ['🤖', 'wie ein Ro-bo-ter'], ['👵', 'wie O-ma']]).slice(0, 3);
     rahmen(['echo'], `<div class="wahl arten" style="--n:3">${wie.map(([b, t]) => `<button class="karte bildk">${B.pic(b)}${silben(t)}</button>`).join('')}</div>`);
     const i = await nurJetzt(new Promise(r => $$('.karte').forEach((e, i) => e.onclick = () => r(i))));
     rahmen(['echo2', 'haken'], `<div class="funk echo ${ohneFarbe(true)}"><b class="art">${B.pic(wie[i][0])} ${silben(wie[i][1])}</b>${saetze.map(z => textHTML(z)).join('')}</div><div class="reihe">${leserHTML('Vorlesen')}${haken('Gelesen', 'spaeter')}</div>`);
     antippbar(); leser(...saetze.map((z, j) => () => mitlesen($$('.satz')[j], `f:${g.id}.${j}`, z)));
-    setTimeout(() => $('#ok')?.classList.remove('spaeter'), 1500 + saetze.join(' ').split(' ').length * 450); await klick('#ok');
-    S.funk[g.id] = (S.funk[g.id] || 0) + 1; S.letzte = (S.letzte || []).filter(x => x !== g.id); sichere(); await lob(); await warte(250);
+    danach(1500 + saetze.join(' ').split(' ').length * 450, () => $('#ok')?.classList.remove('spaeter')); await klick('#ok');
+    S.funk[g.id] = (S.funk[g.id] || 0) + 1; S.letzte = (S.letzte || []).filter(x => x !== g.id); erledigt(1); await lob(); await ausklang(250);
   }
 });
 // "Du bestimmst": zwei Übungen zur Wahl. Danach steht die gewählte fest im Plan.
@@ -100,7 +101,7 @@ function macheEinsatz(art, ort = S.ort) {
   if (voll || nr % 2) plan.push(lesen());
   if (voll) plan.push(nr % 2 && S.letzte?.length ? { t: 'echo', w: [S.letzte[0]] } : zwei(SCHREIBEN, [['bauen', 'diktat'], ['koenig', 'diktat'], ['sprung', 'bauen'], ['koenig', 'bauen']]));
   plan.push({ t: 'funk', w: [naechsterText(ort)] });
-  return { art, ort, plan, i: 0, tag: tagText() };
+  return { art, ort, plan, i: 0, j: 0, nr: S.einsaetze + 1, tag: tagText() };
 }
 
 // ---------- Probeflug: Einstufung ----------

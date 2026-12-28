@@ -24,6 +24,7 @@ Dort lassen sich auch Geräusche abschalten und die Bilder auf „Ruhig“ stell
   3. Du bestimmst: Genau lesen, Elfmeter oder Feuer löschen
   4. Du bestimmst beim Schreiben, oder eine bekannte Geschichte noch einmal vorlesen
   5. Eine kurze Geschichte mit Frage
+- Pause geht jederzeit mit dem Knopf oben links. Jede fertige Aufgabe ist gespeichert, auch über Nacht.
 - Zur Halbzeit gibt es die erste Marke. Falsche Antworten kosten nie etwas.
 - Hilfe kommt in Schritten: erst selbst lesen, dann Wörter antippen, dann vorlesen lassen.
 - Lese-Check: Alle zwei Wochen liest das Kind 15 ungeübte Wörter vor. Das zeigt, ob das Lesen selbst besser wird.
@@ -39,7 +40,9 @@ Die App liest auf vier Arten vor:
 - In Silben: aus einem langsam gesprochenen Wort geschnitten, damit die Betonung stimmt.
 - Laut für Laut: echte Laute, keine Buchstabennamen.
 
-Während des Vorlesens gibt es Pause, Weiter und „noch mal von vorn“.
+Während des Vorlesens gibt es Pause, Weiter und „noch mal von vorn“. Der Lautsprecher-Knopf stoppt eine laufende Ansage.
+
+Streikt der Ton, bietet Nilo „Noch einmal“, „Mit Hilfe“ und „Überspringen“ an. Das zählt nicht als Lesefehler. Für die Fehlersuche gibt es unter „Eltern“, „Mehr“ ein Tonprotokoll.
 
 Woher der Ton kommt, in dieser Reihenfolge: eigene Aufnahme der Eltern, Aufnahme aus dem Ordner `ton`, Stimme des Geräts als Notlösung.
 
@@ -54,6 +57,7 @@ Beim Aktualisieren: Nur den Inhalt des Ordners `hochladen` aus dem Update-Paket 
 ## Inhalte ändern
 
 - Wörter und gesprochene Sätze stehen in `woerter.js`, dort auch die Funksprüche. Der Ton liegt im Ordner `ton`. `sprache.json` ist das zentrale Verzeichnis: Es ordnet jedem Satz, Wort und Laut seine Tondatei und die Zeitmarken zu. `aufnahmen.csv` listet alle Aufnahmen mit Text, Stimme und Prüfergebnis auf.
+- Vor dem Hochladen `node pruefung/pruefe.js` ausführen. Es findet fehlende Aufnahmen und Dateien, die nicht zusammenpassen.
 - Nach jeder Änderung in `sw.js` die Nummer im Namen erhöhen, sonst zeigen die Geräte die alte Fassung.
 
 ## Lizenzen
@@ -73,3 +77,4 @@ Beim Aktualisieren: Nur den Inhalt des Ordners `hochladen` aus dem Update-Paket 
 - Neue Teile und Geschichten der vier Orte stehen am Ende von `woerter.js`.
 - Der Spielstand liegt im localStorage unter `lesewache1`. Stände der früheren Fassung werden übernommen: Für jeden alten Einsatz gibt es ein Teil zum Bauen.
 - Ist am Gerät „Bewegung reduzieren“ eingeschaltet, bleibt fast alles ruhig.
+- Was sich geändert hat, steht in `AENDERUNGEN.md`. Tests und Hörliste liegen in `pruefung`.

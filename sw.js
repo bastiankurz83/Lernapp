@@ -1,8 +1,8 @@
 // Macht die App offline nutzbar, wenn sie auf eigenem Webspace liegt. Bei Änderungen die Nummer erhöhen.
 importScripts('woerter.js', 'bilder.js', 'welt.js');
-const NAME = 'lesewache-6';
+const NAME = 'lesewache-7';
 // KERN wird sofort geladen. REST (Räume, Geschichten, Wortbilder) kommt bei Bedarf oder nach und nach im Hintergrund.
-const KERN = ['./', 'index.html', 'stil.css', 'woerter.js', 'bilder.js', 'welt.js', 'buehne.js', 'effekte.js', 'stimme.js', 'app.js', 'lernen.js', 'zentrale.js', 'eltern.js', 'sprache.json', 'ton/satz.mp3', 'ton/wort.mp3', 'ton/silbe.mp3', 'ton/laut.mp3', 'ton/zentrale.mp3',
+const KERN = ['./', 'index.html', 'stil.css', 'woerter.js', 'bilder.js', 'welt.js', 'buehne.js', 'effekte.js', 'stimme.js', 'app.js', 'lernen.js', 'zentrale.js', 'eltern.js', 'sprache.json', 'ton/satz.mp3', 'ton/wort.mp3', 'ton/silbe.mp3', 'ton/laut.mp3', 'ton/technik.mp3', 'ton/zentrale.mp3',
   'andika-latin-400-normal.woff2', 'andika-latin-700-normal.woff2', 'manifest.webmanifest', 'bildnachweis.txt', 'aufnahmen.csv', 'icon-180.png', 'icon-512.png', 'bild/marke.webp',
   ...['platz_b', 'platz_b-t', 'platz_h', 'platz_h-t', 'nilo-wache', 'kopf-wache', 'g-wache'].map(n => `bild/z/${n}.webp`)];
 const REST = [...['nilo-hechtet', 'grund-stadion', 'grund-feuer', 'haus4-0', 'haus4-1', 'haus9-0', 'haus9-1', 'stadion', 'ball', 'feuer'].map(n => `bild/${n}.webp`),

@@ -385,6 +385,10 @@ Lösch ein Feu-er mit dem Feu-er-lö-scher. Ziel ge-nau!|🧯|5|leise`.trim().sp
 const CHECK = ['Miete Hefe Lupe|Hafen Faden Ruder|Wand Gurke Tante|Schrank Bremse Strumpf|Spielplatz Geburtstag Regenjacke', 'Bude Kino Raupe|Gabel Boden Rasen|Mond Wunde Kante|Knopf Pflaume Schwester|Schwimmbad Weihnachten Bauernhof', 'Tube Hupe Leine|Nebel Hagel Maler|Bild Torte Kasten|Stuhl Flasche Schwanz|Bleistift Marmelade Straßenbahn', 'Säge Düne Kilo|Hobel Haken Pudel|Gold Farbe Mantel|Trick Glocke Strand|Apfelbaum Briefkasten Schultasche'].map(l => l.replace(/\|/g, ' ').split(' '));
 
 Object.assign(SAETZE, {
+  tonweg: 'Das hat mit dem Ton gerade nicht geklappt. Hör noch einmal, oder mach mit Nilo weiter.',
+  unsicher: 'Ich bin mir nicht sicher, ob ich dich richtig verstanden habe. Lies das Wort noch mal.',
+  pausiert: 'Pause! Alles ist gespeichert. Du kannst jederzeit weitermachen.',
+  neustart: 'Willst du deinen Einsatz weitermachen, oder einen neuen anfangen?',
   laut0: 'Das ist dein Laut für heute. Er steckt in diesem Wort. Hör genau hin, und sprich nach.',
   laut: 'Hör gut zu. Was fehlt in dem Wort?',
   zwilling: 'Schau auf das Bild. Welches Wort passt? Lies genau. Die Wörter sehen fast gleich aus.',
@@ -399,7 +403,7 @@ Object.assign(SAETZE, {
   probe: 'Wir machen einen Probeflug. Lies das Wort, und tippe auf das Bild. Wenn du es nicht weißt, tippe auf das Fragezeichen.',
   probeende: 'Der Probeflug ist geschafft! Jetzt weiß ich, welche Wörter gut für dich sind.'
 });
-Object.assign(KURZTEXT, { laut0: 'Dein Laut für heute.', laut: 'Was fehlt in dem Wort?', zwilling: 'Welches Wort passt? Lies genau!', befehl: 'Lies und mach mit!', waswars: 'Welches Bild passt?', echo: 'Wie willst du vorlesen?', echo2: 'Lies laut vor.', wahl: 'Du bestimmst!', halbzeit: 'Halbzeit! Eine Marke!', probe: 'Lies das Wort. Welches Bild passt?', probeende: 'Probeflug geschafft!' });
+Object.assign(KURZTEXT, { pausiert: 'Pause! Alles ist gespeichert.', neustart: 'Weitermachen, oder neu anfangen?', laut0: 'Dein Laut für heute.', laut: 'Was fehlt in dem Wort?', zwilling: 'Welches Wort passt? Lies genau!', befehl: 'Lies und mach mit!', waswars: 'Welches Bild passt?', echo: 'Wie willst du vorlesen?', echo2: 'Lies laut vor.', wahl: 'Du bestimmst!', halbzeit: 'Halbzeit! Eine Marke!', probe: 'Lies das Wort. Welches Bild passt?', probeende: 'Probeflug geschafft!' });
 
 // Kurze Ansagen: Wer eine Anleitung schon dreimal gehört hat, hört nur noch die kurze Fassung.
-for (const [k, t] of Object.entries(KURZTEXT)) if (SAETZE[k] && SAETZE[k] !== t) SAETZE['k_' + k] = t;
+for (const [k, t] of Object.entries(KURZTEXT)) if (SAETZE[k] && SAETZE[k] !== t && !['pausiert', 'neustart'].includes(k)) SAETZE['k_' + k] = t;

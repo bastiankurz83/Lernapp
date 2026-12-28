@@ -30,25 +30,25 @@ function spruch(ort) {
   const k = eins(neu); S.gesagt.push(k); sichere(); return k;
 }
 const vonSelbst = ort => { if (S.plaudern !== 'aus' && !schonHeute('von_' + ort)) return sage(spruch(ort)); };
-function sage(k, tut, dauer = 0) {
+function sage(k, tut, dauer = 0, rang = PLAUDERN) { // rang: Ansagen sind wichtiger als Sprüche
   const b = $('.blase'); if (!b) return;
   if (/^i_/.test(k) && !/^i_(schiff|teil)$/.test(k) && (S.plaudern === 'aus' || schonHeute(k))) { if (tut) tue($('.nfigur'), tut); return; } b.querySelector('span').textContent = SAETZE[k]; b.classList.add('da'); clearTimeout(blasenUhr);
   b.onclick = () => { tonAn().then(() => sprich(k)); }; if (tut) tue($('.nfigur'), tut);
   blasenUhr = setTimeout(() => b.classList.remove('da'), dauer || 3500 + SAETZE[k].length * 95);
-  return sprich(k);
+  return sprichAls(rang, k);
 }
 const blase = '<button class="blase" aria-live="polite"><span></span><i>' + B.ton() + '</i></button>';
 
 // ---------- Der Platz (Startbild) ----------
 function heim(o = {}) {
   frei = null;
-  if (S.mission && S.mission.tag !== tagText()) { S.mission = null; sichere(); }
+  if (neueFassung) { let schon = 0; try { schon = +sessionStorage.getItem('neu') || 0; sessionStorage.setItem('neu', Date.now()); } catch { /* egal */ } neueFassung = false; if (Date.now() - schon > 60000) return location.reload(); } // höchstens einmal je Minute
   const name = hoch() ? 'platz_h' : 'platz_b', M = WELT[name], heute = !!S.tage[tagText()], gemacht = S.tage[tagText()]?.n || (heute ? 1 : 0), mehr = heute && !S.mission && (S.nochmal || gemacht < S.proTag), fertig = heute && !S.mission && !mehr, n = offen(), weiter = S.mission;
   kleide(); zeige(`<section class="wache vorplatz"><div class="szene"></div><header class="kopf"><button class="schild" id="name" aria-label="Name und Farbe der Zentrale ändern"><h1>${esc(nameZ())}</h1><small>${rang()}</small></button><span class="oben"><button class="neben dezent" id="eltern">Eltern</button><button class="pille" id="laden" aria-label="${S.marken} Marken. Belohnungen ansehen">${B.marke()}<span>${S.marken}</span></button></span></header>
 <div class="woche" role="img" aria-label="Diese Woche">${wochentage().map(([n, t]) => `<span class="${S.tage[t] ? 'da' : ''} ${t === tagText() ? 'heute' : ''}">${n}${S.tage[t] ? B.stern(1) : ''}</span>`).join('')}</div>
 ${Object.keys(ORTE).map(o => { const v = vonOrt(o); return `<button class="ziel" data-o="${o}" aria-label="${ORTE[o].replace(/-/g, '')}, ${v.filter(d => hat(d.id)).length} von ${v.length} gebaut"><b class="lichter">${v.map(d => `<i class="${hat(d.id) ? 'an' : ''}"></i>`).join('')}</b></button>`; }).join('')}
 ${figur('wache', 'winkt', 'tipp frei')}${blase}
-<div class="tat"><div class="reihe">${fertig ? `<span class="alarm fertig">${B.haken()} Geschafft!</span>` : `<button class="alarm" id="los">${weiter && weiter.i ? 'Weiter!' : mehr ? 'Noch einer!' : 'Einsatz!'}</button>`}${n ? `<button class="neben bau" id="bau">${I.bau()} Bauen<em>${n}</em></button>` : ''}${heute && !S.mission && S.spielOffen ? `<button class="neben" id="spiel">${I.ball()} Spielen</button>` : ''}<button class="neben" id="lohn">${I.geschenk()} Belohnung</button></div></div></section>`);
+<div class="tat"><div class="reihe">${fertig ? `<span class="alarm fertig">${B.haken()} Geschafft!</span>` : `<button class="alarm" id="los">${weiter && (weiter.i || weiter.j) ? 'Weiter!' : mehr ? 'Noch einer!' : 'Einsatz!'}</button>`}${weiter ? '<button class="neben" id="neustart">Neu</button>' : ''}${n ? `<button class="neben bau" id="bau">${I.bau()} Bauen<em>${n}</em></button>` : ''}${heute && !S.mission && S.spielOffen ? `<button class="neben" id="spiel">${I.ball()} Spielen</button>` : ''}<button class="neben" id="lohn">${I.geschenk()} Belohnung</button></div></div></section>`);
   const an = Object.keys(ORTE).flatMap(k => Array.from({ length: stufeOrt(k) }, (_, i) => k + (i + 1))), l = lauf;
   Buehne.zeige($('.szene'), name, an, { von: o.von, kamera: { x: .5, y: innerHeight < 480 ? .36 : .5, z: 1 } }).then(ok => {
     if (!ok || l !== lauf) return; const [nx, ny] = M.ort.nilo, F = rgb(FARBEN[S.farbe] || FARBEN.gelb), P = (k, dx, dy, x) => ({ x: M.ort[k][0] + dx, y: M.ort[k][1] + dy, ...x });
@@ -59,21 +59,28 @@ ${figur('wache', 'winkt', 'tipp frei')}${blase}
   $$('.ziel').forEach(e => { const [x, y] = M.ort[e.dataset.o]; Buehne.hefte(e, x, y, (e, a, b, m) => { const w = gr.ziel[0] * m, h = gr.ziel[1] * m; e.style.cssText = `width:${w}px;height:${h}px;transform:translate(${a - w / 2}px,${b - h * .62}px)`; }); });
   Buehne.hefte($('.nfigur'), M.ort.nilo[0], M.ort.nilo[1], (e, a, b, m) => { const h = gr.nilo * m; e.style.cssText += `;height:${h}px;width:${h * .75}px;transform:translate(${a - h * .375}px,${b - h * .93 + (gr.dy + 70) * m}px)`; });
   Buehne.hefte($('.blase'), M.ort.nilo[0], M.ort.nilo[1], (e, a, b, m) => { const h = gr.nilo * m; e.style.setProperty('--x', a + 'px'); e.style.bottom = `${e.parentElement.clientHeight - (b - h * .78 + gr.dy * m)}px`; });
-  let ortWahl = null; const rein = async (k, fn) => { const e = M.ort[k]; if ($('.vorplatz').classList.contains('weg')) return; $('.vorplatz').classList.add('weg'); rede++; still(); Klang.fahrt(); Buehne.fahre({ x: e[0] / M.b, y: 1 - e[1] / M.h, z: 2.6 }, .075); await warte(ruhig.matches ? 80 : 620); fn(); };
+  let ortWahl = null; const rein = async (k, fn) => { const e = M.ort[k]; if ($('.vorplatz').classList.contains('weg')) return; $('.vorplatz').classList.add('weg'); schweig(); Klang.fahrt(); Buehne.fahre({ x: e[0] / M.b, y: 1 - e[1] / M.h, z: 2.6 }, .075); await warte(ruhig.matches ? 80 : 620); fn(); };
   $$('.ziel').forEach(e => e.onclick = () => { tonAn(); const k = e.dataset.o; if (ortWahl) return rein(k, () => briefing(k)); rein(k, () => raum(k)); });
-  const wohin = () => { ortWahl = true; $('.vorplatz').classList.add('wahlort'); sage('z_wohin', 'denkt', 30000); Klang.piep(); };
+  const wohin = () => { ortWahl = true; $('.vorplatz').classList.add('wahlort'); sage('z_wohin', 'denkt', 30000, AUFGABE); Klang.piep(); };
   if ($('#los')) $('#los').onclick = () => { tonAn(); mikErst(() => { if (!$('.vorplatz')) { heim(); } if (!S.begruesst) return hallo(); if (S.mission) return alarm(() => einsatz()); wohin(); }); };
+  if ($('#neustart')) $('#neustart').onclick = async () => { await tonAn(); neuFragen(); };
   if ($('#bau')) $('#bau').onclick = () => { tonAn(); bauWahl(); };
   if ($('#spiel')) $('#spiel').onclick = async () => { await tonAn(); spielwahl(); };
   $('#lohn').onclick = $('#laden').onclick = async () => { await tonAn(); laden(); }; $('#eltern').onclick = () => elternTor(elternbereich); $('#name').onclick = async () => { await tonAn(); taufe(); };
-  $('.nfigur').onclick = async () => { await tonAn(); Klang.tipp(); sage(ortWahl ? 'z_wohin' : spruch('platz')); };
+  $('.nfigur').onclick = async () => { await tonAn(); Klang.tipp(); sage(ortWahl ? 'z_wohin' : spruch('platz'), '', 0, AUFGABE); }; // angetippt: darf Laufendes ersetzen
   if (o.wohin) wohin(); else warte(700).then(() => {
-    if (!S.einsaetze) return sage('z_los');
+    if (!S.einsaetze) return sage('z_los', '', 0, LOB);
     if (S.bau.length === DINGE.length && !schonHeute('alles')) return sage('z_alles');
     if (mehr && !schonHeute('mehr' + gemacht)) return sage(gemacht > 1 ? 'z_mehr2' : 'z_mehr'); // Angebot, kein Drängen
     if (fertig && !schonHeute('fertig')) return sage('fertigheute');
     vonSelbst('gruss');
   });
+}
+// Einen angefangenen Einsatz nur nach Rückfrage tauschen. Die Marke zur Halbzeit gibt es dabei kein zweites Mal.
+function neuFragen() {
+  const m = S.mission; if (!m) return heim();
+  seite(['neustart'], `${einsatzkarte(m, 'zwischen')}${haken('Weitermachen')}<button class="neben rand" id="neu">Neuen Einsatz anfangen</button>`, { ort: m.ort });
+  $('#ok').onclick = () => einsatz(); $('#neu').onclick = () => { S.halb = m.halb ? 1 : 0; S.mission = null; sichere(); heim({ wohin: true }); };
 }
 let warHoch = hoch(); addEventListener('resize', () => { if (hoch() !== warHoch) { warHoch = hoch(); if ($('.vorplatz')) heim(); } });
 
@@ -87,14 +94,14 @@ function taufe() { // Name und Farbe
 
 // ---------- Einsatzbesprechung ----------
 const SCHRITT = { befehl: ['lauf', 'Lies und mach'], laut: ['ohr', 'Laut-ra-dar'], zwilling: ['lupe', 'Ge-nau le-sen'], echo: ['buch', 'Noch mal le-sen'], wahl: ['zwei', 'Du be-stimmst'], sprung: ['hops', 'Sil-ben hüp-fen'], loeschen: ['tropfen', 'Feu-er lö-schen'], koenig: ['krone', 'Kö-nig fin-den'], bauen: ['bau', 'Wort bau-en'], diktat: ['stift', 'Lauf-dik-tat'], funk: ['funk', 'Funk-spruch le-sen'], elf: ['ball', 'Elf-me-ter'] };
-const einsatzkarte = (m, k = '') => `<div class="ekarte ${k}"><header><b>Einsatz ${S.einsaetze + (k ? 0 : 1)}</b><span>${silben(ORTE[m.ort])}</span></header><ol>${m.plan.map((s, i) => `<li style="--i:${i}" class="${i < m.i ? 'erledigt' : ''}"><i>${I[SCHRITT[s.t][0]]()}</i>${silben(SCHRITT[s.t][1])}<em>${B.haken()}</em></li>`).join('')}</ol>${k ? '<strong class="stempel">Geschafft</strong>' : ''}</div>`;
+const einsatzkarte = (m, k = '') => `<div class="ekarte ${k}"><header><b>Einsatz ${m.nr ?? S.einsaetze + 1}</b><span>${silben(ORTE[m.ort])}</span></header><ol>${m.plan.map((s, i) => `<li style="--i:${i}" class="${i < m.i ? 'erledigt' : ''}"><i>${I[SCHRITT[s.t][0]]()}</i>${silben(SCHRITT[s.t][1])}<em>${B.haken()}</em></li>`).join('')}</ol>${k ? '<strong class="stempel">Geschafft</strong>' : ''}</div>`;
 function briefing(ort) {
   let art = 'voll'; const plaene = { voll: macheEinsatz('voll', ort), kurz: macheEinsatz('kurz', ort) };
   kleide(ort); zeige(`<section class="raum besprechung"><div class="szene"></div><div class="rkopf"><button class="rund" id="heim" aria-label="Zurück">${B.haus()}</button><h1>Einsatzbesprechung</h1><button class="rund" id="ansage" aria-label="Vorlesen">${B.ton()}</button></div><div class="tisch">${figur(ort, 'winkt')}<div class="karten">${einsatzkarte(plaene.voll)}<div class="reihe"><button class="alarm" id="los">Los!</button><button class="neben" id="kurz" aria-pressed="false">${B.uhr()} Kurz</button></div></div></div></section>`);
   Buehne.zeige($('.szene'), ort, inhalt(ort), { von: { z: 1.05, x: .5, y: .5 }, kamera: { z: 1.35, x: .5, y: .45 } }); $('#heim').onclick = () => heim();
   $('#ansage').onclick = () => sprich('m_' + ort); sprich('m_' + ort);
   $('#kurz').onclick = () => { art = art === 'voll' ? 'kurz' : 'voll'; $('#kurz').setAttribute('aria-pressed', art === 'kurz'); $('.ekarte').outerHTML = einsatzkarte(plaene[art]); Klang.tipp(); if (art === 'kurz') sprich('kurz'); };
-  $('#los').onclick = () => { S.mission = plaene[art]; S.nochmal = false; S.ort = ort; sichere(); alarm(() => einsatz()); };
+  $('#los').onclick = () => { S.mission = plaene[art]; if (S.halb) { S.mission.halb = 1; S.halb = 0; } S.nochmal = false; S.ort = ort; sichere(); alarm(() => einsatz()); };
 }
 
 // ---------- Bauen ----------
@@ -160,7 +167,7 @@ async function schuss(e) { // Ball fliegt ins Tor. Tippen ins Netz bestimmt die 
   let zx = n[0] + n[2] * (.14 + f() * .72), zy = n[1] + n[3] * (.2 + f() * .55); if (e?.clientX) { const [a, b, m] = stelleIn('arena', n[0], n[1]); zx = n[0] + (e.clientX - a) / m; zy = n[1] + (e.clientY - b) / m; zx = Math.max(n[0] + 45, Math.min(n[0] + n[2] - 45, zx)); zy = Math.max(n[1] + 40, Math.min(n[1] + n[3] - 30, zy)); }
   const b = document.createElement('div'); b.className = 'fball'; $('.szene').after(b); Buehne.verstecke('ball', true); Klang.kick(); const t0 = performance.now(), d = ruhig.matches ? 1 : 620; let tor = false;
   await nurJetzt(new Promise(ok => { const t = z => { if (!b.isConnected) return ok(); const q = Math.min(1, Math.max(0, (z - t0) / d)), k = 1 - (1 - q) ** 1.6, r = 60 - 33 * k, fall = z - t0 > d ? Math.min(1, (z - t0 - d) / 420) ** 2 * (n[1] + n[3] - 28 - zy) : 0, [a, c, m] = Buehne.punkt(x + w / 2 + (zx - x - w / 2) * k, y + h * .45 + (zy - y - h * .45) * k - Math.sin(k * Math.PI) * 90 + fall); b.style.cssText = `width:${r * 2 * m}px;height:${r * 2 * m}px;transform:translate(${a - r * m}px,${c - r * m}px) rotate(${k * 900}deg)`;
-    if (q === 1 && !tor) { tor = true; Klang.jubel(); Effekt.konfetti(46); S.tore = (S.tore || 0) + 1; sichere(); Buehne.male('tafel'); tue($('.nfigur'), 'jubelt'); if (hat('fans')) Buehne.spiel('fans', reihe(8), 80, 3).then(() => lebe('fans')); sprich('tor'); } z - t0 < d + 1300 ? requestAnimationFrame(t) : ok(); }; requestAnimationFrame(t); }));
+    if (q === 1 && !tor) { tor = true; Klang.jubel(); Effekt.konfetti(46); S.tore = (S.tore || 0) + 1; sichere(); Buehne.male('tafel'); tue($('.nfigur'), 'jubelt'); if (hat('fans')) Buehne.spiel('fans', reihe(8), 80, 3).then(() => lebe('fans')); sprichAls(PLAUDERN, 'tor'); } z - t0 < d + 1300 ? requestAnimationFrame(t) : ok(); }; requestAnimationFrame(t); }));
   b.remove(); Buehne.verstecke('ball', false); zustand.schuss = false;
 }
 function tafelbild(c, p) { // echte Zahlen aus dem Lernstand auf der Anzeigetafel
@@ -188,7 +195,7 @@ function raum(ort, { neu, nachEinsatz } = {}) {
     feld.innerHTML = ''; [...Object.keys(EXTRA[ort]).filter(i => i !== 'flut2' || hat('flut')), ...inhalt(ort)].forEach(flaeche);
     DINGE.filter(d => d.ort === ort && !hat(d.id) && (!d.nach || hat(d.nach))).forEach(d => { const e = document.createElement('button'), k = kasten(ort, d.id); e.className = 'fehlt'; e.setAttribute('aria-label', 'Hier fehlt noch etwas'); e.innerHTML = I.bau(); feld.append(e); Buehne.hefte(e, k[0] + k[2] / 2, k[1] + k[3] / 2); e.onclick = async () => { if (gezogen) return; await tonAn(); Klang.tipp(); if (offen()) return bauWahl(ort); vorschau(d); }; });
   };
-  const vorschau = d => { const b = $('.blase'); sage('z_fehlt', 'denkt', 6000); b.querySelector('span').innerHTML = `<img src="bild/z/k-${d.id}.webp" alt=""><em>${silben(d.name)}</em>`; b.classList.add('bildb'); setTimeout(() => b.classList.remove('bildb'), 6300); };
+  const vorschau = d => { const b = $('.blase'); sage('z_fehlt', 'denkt', 6000, AUFGABE); b.querySelector('span').innerHTML = `<img src="bild/z/k-${d.id}.webp" alt=""><em>${silben(d.name)}</em>`; b.classList.add('bildb'); setTimeout(() => b.classList.remove('bildb'), 6300); };
   // Schieben und Drehen mit dem Finger
   let x0 = 0, kx = 0, f0 = 0; const sz = $('.raum');
   sz.onpointerdown = e => { if (e.target.closest('.rkopf,.unten,.blase,.nfigur')) return; gezogen = false; x0 = e.clientX; const id = e.target.dataset?.d; dran = DREHBAR[id] ? id : null; f0 = dran ? Buehne.bild(id) : 0; kx = Buehne.sicht().m[0]; zustand.finger = true; };
@@ -200,10 +207,10 @@ function raum(ort, { neu, nachEinsatz } = {}) {
     if (!neu) { richteEin(); const [a, b] = Buehne.grenzen(); if (b - a > .15 && !S.geschoben) { S.geschoben = 1; Buehne.fahre({ x: a + .12 }, .025); warte(1500).then(() => Buehne.fahre({ x: .5 }, .03)); } await warte(600); return vonSelbst(ort); }
     // Das neue Teil wird eingebaut
     await warte(850); (ERSETZT[neu] || []).forEach(i => Buehne.verstecke(i, true)); Klang.bau(); await Buehne.dazu(neu); if (l0 !== lauf) return; const [x, y] = stelleIn(ort, ziel[0] + ziel[2] / 2, ziel[1] + ziel[3] / 2); Effekt.funken(x, y, 60); Effekt.konfetti(90); $(`[data-l="${neu}"]`)?.classList.add('frisch');
-    lebe(neu); richteEin(); await sage('z_gebaut' + zufall(5), 'jubelt'); await sprich('d_' + neu); $('.raum').classList.remove('baut'); $('#ok')?.classList.remove('spaeter'); Buehne.fahre({ z: 1, y: .5 }, .04);
+    lebe(neu); richteEin(); await sage('z_gebaut' + zufall(5), 'jubelt', 0, LOB); await sprichAls(LOB, 'd_' + neu); $('.raum').classList.remove('baut'); $('#ok')?.classList.remove('spaeter'); Buehne.fahre({ z: 1, y: .5 }, .04);
     if (S.bau.length === DINGE.length) return sage('z_alles', 'jubelt'); const h = document.createElement('i'); h.className = 'hinweis'; $(`.ding[data-d="${neu}"]`)?.append(h); sage('z_tipp', 'winkt');
   }).catch(() => { if (l0 === lauf) { $('.raum')?.classList.remove('baut'); $('#ok')?.classList.remove('spaeter'); } });
-  $('.nfigur').onclick = async () => { await tonAn(); sage(spruch(ort)); };
+  $('.nfigur').onclick = async () => { await tonAn(); sage(spruch(ort), '', 0, AUFGABE); };
   setTimeout(() => { const n = nr[(nr.indexOf(ort) + 1) % 4]; if (l0 === lauf) Buehne.vorladen(n); }, 5000);
 }
 setInterval(() => { if (!document.hidden && typeof S !== 'undefined' && document.body.dataset.ort === 'arena' && hat('tafel') && $('.raum')) { zustand.seite = (zustand.seite || 0) + 1; Buehne.male('tafel'); } }, 6000);

@@ -140,7 +140,7 @@ button.sil{font-size:1em;line-height:inherit;letter-spacing:inherit;border-radiu
 .knopf{min-height:64px;padding:8px 28px;border-radius:14px;background:var(--rot);color:#fff;font-size:24px;box-shadow:0 5px 0 var(--rotd);display:inline-flex;align-items:center;justify-content:center;gap:10px}
 .knopf.haken{background:var(--gruen);box-shadow:0 5px 0 #125428}.knopf svg{width:32px;height:32px}
 .knopf.blau{background:var(--blau);box-shadow:0 5px 0 #083271}.knopf[disabled]{opacity:.5}
-.spaeter{visibility:hidden}
+.spaeter{opacity:.32;filter:grayscale(1);pointer-events:none}
 .hoer{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:56px;padding:6px 20px;border-radius:14px;background:var(--gelb);font-size:20px}
 .hoer svg{width:30px;height:30px}
 .mik{display:inline-flex;align-items:center;gap:12px;min-height:64px;padding:6px 24px 6px 8px;border-radius:34px;background:var(--blau);color:#fff;font-size:21px}
@@ -291,3 +291,8 @@ body[data-ort=arena]{--kopf:url(bild/z/kopf-arena.webp)}body[data-ort=labor]{--k
 /* Aufnahmen prüfen */
 .tz{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--linie);padding:6px 0}.tz span{flex:1;min-width:0;overflow-wrap:anywhere}.tz em{display:block;font-size:14px;font-style:normal;color:#5a6878}.tz em.gut{color:#1b7a3a}.tz em.weg{color:#b3261e}
 .tz button{flex:none;width:46px;height:46px;border-radius:12px;background:#e8edf3;font-size:22px;display:grid;place-items:center}.tz svg{width:24px;height:24px}.tz .auf i{width:18px;height:18px;border-radius:50%;background:#c62828}.tz .laeuft{background:#c62828}.tz .laeuft i{background:#fff;border-radius:3px}
+
+/* Hinweis bei Tonstörung: liegt unten über der Seite, damit nichts verrutscht */
+.tonweg{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#17202b;color:#fff;padding:14px 16px max(14px,env(safe-area-inset-bottom));box-shadow:0 -8px 28px #0009;border-top:5px solid var(--gelb);display:flex;flex-direction:column;align-items:center;gap:12px}
+.tonweg p{margin:0;font-size:19px;line-height:1.4;max-width:560px;text-align:center}.tonweg .hoer{color:#17202b}.tonweg .neben{min-height:52px}
+.tz .auf.laeuft+*{display:none}

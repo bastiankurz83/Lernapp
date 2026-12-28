@@ -64,6 +64,16 @@ const Effekt = (() => {
   };
 })();
 
+// Mischpult: Geräusche laufen über einen eigenen Regler. Solange jemand spricht, sind sie nur ganz leise.
+const Mixer = (() => {
+  let g = null;
+  return {
+    ein() { if (!g) { g = AC.createGain(); g.connect(AC.destination); } return g; },
+    sprache(an) { if (!AC) return; const x = this.ein().gain, t = AC.currentTime; x.cancelScheduledValues(t); x.setTargetAtTime(an ? .12 : 1, t, an ? .02 : .15); },
+    get wert() { return g?.gain.value ?? 1; }
+  };
+})();
+
 // Nilos Kopf im Ansage-Feld: Mund folgt der Lautstärke der Stimme, ab und zu blinzelt er.
 const Mund = (() => {
   let mess = null, daten, lauft = false, spricht = 0, blinzelt = 0, offen = 0;
@@ -101,7 +111,7 @@ document.addEventListener('pointerdown', e => { const n = e.target.closest?.('.n
 const Klang = (() => {
   const an = () => typeof AC !== 'undefined' && AC && AC.state === 'running' && S.klang !== false;
   let rausch = null;
-  const g = (t, a, d, l = .15) => { const x = AC.createGain(); x.gain.setValueAtTime(.0001, t); x.gain.linearRampToValueAtTime(l, t + a); x.gain.exponentialRampToValueAtTime(.0001, t + d); x.connect(AC.destination); return x; };
+  const g = (t, a, d, l = .15) => { const x = AC.createGain(); x.gain.setValueAtTime(.0001, t); x.gain.linearRampToValueAtTime(l, t + a); x.gain.exponentialRampToValueAtTime(.0001, t + d); x.connect(Mixer.ein()); return x; };
   const ton = (f, wann, d, art = 'sine', l = .12, f2) => { const t = AC.currentTime + wann, o = AC.createOscillator(); o.type = art; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); o.connect(g(t, .01, d, l)); o.start(t); o.stop(t + d + .02); };
   const wind = (wann, d, f, l = .15, f2, q = .8, a = .03) => { const t = AC.currentTime + wann; if (!rausch) { rausch = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate); const x = rausch.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = Math.random() * 2 - 1; } const s = AC.createBufferSource(), b = AC.createBiquadFilter(); s.buffer = rausch; s.loop = true; b.type = 'bandpass'; b.Q.value = q; b.frequency.setValueAtTime(f, t); if (f2) b.frequency.exponentialRampToValueAtTime(f2, t + d); s.connect(b).connect(g(t, a, d, l)); s.start(t); s.stop(t + d + .05); };
   const K = {
