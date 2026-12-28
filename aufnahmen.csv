@@ -450,46 +450,46 @@ p:k_halbzeit;Halbzeit! Eine Marke!;ansage;Nilo;ton/satz.mp3;halbzeit eine marke;
 p:k_probe;Lies das Wort. Welches Bild passt?;ansage;Nilo;ton/satz.mp3;lies das wort welches bild passt;in Ordnung;noch nicht geprüft
 p:k_probeende;Probeflug geschafft!;ansage;Nilo;ton/satz.mp3;probe flug geschafft;in Ordnung;noch nicht geprüft
 f:0.0.0;Da ist eine Rose.;satz;Lesestimme;ton/0.0.mp3;da ist eine rose;in Ordnung;noch nicht geprüft
-w:da;Da;wort;Lesestimme;ton/0.0.mp3 ton/1.0.mp3 ton/1.1.mp3 ton/1.4.mp3 ton/2.1.mp3 ton/3.0.mp3 ton/3.3.mp3 ton/a1.mp3 ton/l0.mp3 ton/h2.mp3;da;in Ordnung;noch nicht geprüft
-w:ist;ist;wort;Lesestimme;ton/0.0.mp3 ton/0.4.mp3 ton/1.0.mp3 ton/1.1.mp3 ton/1.2.mp3 ton/1.3.mp3 ton/1.4.mp3 ton/1.5.mp3 ton/2.0.mp3 ton/2.1.mp3 ton/2.2.mp3 ton/2.5.mp3 ton/3.0.mp3 ton/3.1.mp3 ton/3.3.mp3 ton/3.5.mp3 ton/4.2.mp3 ton/5.3.mp3 ton/w1.mp3 ton/w2.mp3 ton/w5.mp3 ton/a0.mp3 ton/a1.mp3 ton/a2.mp3 ton/a4.mp3 ton/l0.mp3 ton/l1.mp3 ton/l4.mp3 ton/h0.mp3 ton/h1.mp3 ton/h3.mp3 ton/h4.mp3 ton/befehl.mp3;ist;in Ordnung;noch nicht geprüft
-w:eine;eine;wort;Lesestimme;ton/0.0.mp3 ton/1.0.mp3 ton/1.2.mp3 ton/1.3.mp3 ton/1.4.mp3 ton/1.5.mp3 ton/2.4.mp3 ton/3.0.mp3 ton/3.3.mp3 ton/3.4.mp3 ton/4.1.mp3 ton/4.4.mp3 ton/4.5.mp3 ton/5.4.mp3 ton/l2.mp3 ton/h1.mp3 ton/h3.mp3 ton/h4.mp3 ton/befehl.mp3;eine;in Ordnung;noch nicht geprüft
+w:da;Da;wort;Lesestimme;ton/0.0.mp3 ton/1.0.mp3 ton/1.1.mp3 ton/1.4.mp3 ton/2.1.mp3 ton/3.0.mp3 ton/3.3.mp3 ton/a1.mp3 ton/l0.mp3 ton/h2.mp3 ton/mini-ufo.mp3 ton/eule.mp3 ton/pokal.mp3 ton/roboter.mp3 ton/mond.mp3;da;in Ordnung;noch nicht geprüft
+w:ist;ist;wort;Lesestimme;ton/0.0.mp3 ton/0.4.mp3 ton/1.0.mp3 ton/1.1.mp3 ton/1.2.mp3 ton/1.3.mp3 ton/1.4.mp3 ton/1.5.mp3 ton/2.0.mp3 ton/2.1.mp3 ton/2.2.mp3 ton/2.5.mp3 ton/3.0.mp3 ton/3.1.mp3 ton/3.3.mp3 ton/3.5.mp3 ton/4.2.mp3 ton/5.3.mp3 ton/w1.mp3 ton/w2.mp3 ton/w5.mp3 ton/a0.mp3 ton/a1.mp3 ton/a2.mp3 ton/a4.mp3 ton/l0.mp3 ton/l1.mp3 ton/l4.mp3 ton/h0.mp3 ton/h1.mp3 ton/h3.mp3 ton/h4.mp3 ton/mini-ufo.mp3 ton/eule.mp3 ton/pokal.mp3 ton/roboter.mp3 ton/mond.mp3 ton/befehl.mp3;ist;in Ordnung;noch nicht geprüft
+w:eine;eine;wort;Lesestimme;ton/0.0.mp3 ton/1.0.mp3 ton/1.2.mp3 ton/1.3.mp3 ton/1.4.mp3 ton/1.5.mp3 ton/2.4.mp3 ton/3.0.mp3 ton/3.3.mp3 ton/3.4.mp3 ton/4.1.mp3 ton/4.4.mp3 ton/4.5.mp3 ton/5.4.mp3 ton/l2.mp3 ton/h1.mp3 ton/h3.mp3 ton/h4.mp3 ton/mini-ufo.mp3 ton/eule.mp3 ton/pokal.mp3 ton/roboter.mp3 ton/befehl.mp3;eine;in Ordnung;noch nicht geprüft
 f:0.0.1;Was ist da?;satz;Lesestimme;ton/0.0.mp3;was ist da;in Ordnung;noch nicht geprüft
-w:was;Was;wort;Lesestimme;ton/0.0.mp3 ton/0.1.mp3 ton/0.3.mp3 ton/1.0.mp3 ton/1.2.mp3 ton/1.3.mp3 ton/1.4.mp3 ton/1.5.mp3 ton/2.1.mp3 ton/2.3.mp3 ton/3.0.mp3 ton/3.4.mp3 ton/4.3.mp3 ton/4.4.mp3 ton/4.5.mp3 ton/5.0.mp3 ton/5.1.mp3 ton/5.4.mp3 ton/w0.mp3 ton/w2.mp3 ton/w5.mp3 ton/a1.mp3 ton/a3.mp3 ton/l1.mp3 ton/l2.mp3 ton/l3.mp3 ton/l5.mp3 ton/h0.mp3 ton/h1.mp3 ton/h3.mp3 ton/h5.mp3;was;in Ordnung;noch nicht geprüft
+w:was;Was;wort;Lesestimme;ton/0.0.mp3 ton/0.1.mp3 ton/0.3.mp3 ton/1.0.mp3 ton/1.2.mp3 ton/1.3.mp3 ton/1.4.mp3 ton/1.5.mp3 ton/2.1.mp3 ton/2.3.mp3 ton/3.0.mp3 ton/3.4.mp3 ton/4.3.mp3 ton/4.4.mp3 ton/4.5.mp3 ton/5.0.mp3 ton/5.1.mp3 ton/5.4.mp3 ton/w0.mp3 ton/w2.mp3 ton/w5.mp3 ton/a1.mp3 ton/a3.mp3 ton/l1.mp3 ton/l2.mp3 ton/l3.mp3 ton/l5.mp3 ton/h0.mp3 ton/h1.mp3 ton/h3.mp3 ton/h5.mp3 ton/mini-ufo.mp3 ton/eule.mp3 ton/pokal.mp3 ton/roboter.mp3 ton/mond.mp3;was;in Ordnung;noch nicht geprüft
 f:0.1.0;Oma hat einen Käse.;satz;Lesestimme;ton/0.1.mp3;oma hat einen käse;in Ordnung;noch nicht geprüft
-w:hat;hat;wort;Lesestimme;ton/0.1.mp3 ton/0.3.mp3 ton/1.0.mp3 ton/1.2.mp3 ton/1.3.mp3 ton/1.4.mp3 ton/1.5.mp3 ton/2.1.mp3 ton/2.4.mp3 ton/2.5.mp3 ton/3.0.mp3 ton/4.3.mp3 ton/4.4.mp3 ton/4.5.mp3 ton/5.5.mp3 ton/w0.mp3 ton/w4.mp3 ton/a1.mp3 ton/a3.mp3 ton/h1.mp3 ton/h3.mp3 ton/h4.mp3;hat;in Ordnung;noch nicht geprüft
-w:einen;einen;wort;Lesestimme;ton/0.1.mp3 ton/2.1.mp3 ton/2.2.mp3 ton/5.5.mp3 ton/w2.mp3 ton/w5.mp3 ton/befehl.mp3;einen;in Ordnung;noch nicht geprüft
+w:hat;hat;wort;Lesestimme;ton/0.1.mp3 ton/0.3.mp3 ton/1.0.mp3 ton/1.2.mp3 ton/1.3.mp3 ton/1.4.mp3 ton/1.5.mp3 ton/2.1.mp3 ton/2.4.mp3 ton/2.5.mp3 ton/3.0.mp3 ton/4.3.mp3 ton/4.4.mp3 ton/4.5.mp3 ton/5.5.mp3 ton/w0.mp3 ton/w4.mp3 ton/a1.mp3 ton/a3.mp3 ton/h1.mp3 ton/h3.mp3 ton/h4.mp3 ton/mini-ufo.mp3 ton/pokal.mp3 ton/roboter.mp3 ton/mond.mp3;hat;in Ordnung;noch nicht geprüft
+w:einen;einen;wort;Lesestimme;ton/0.1.mp3 ton/2.1.mp3 ton/2.2.mp3 ton/5.5.mp3 ton/w2.mp3 ton/w5.mp3 ton/pokal.mp3 ton/roboter.mp3 ton/befehl.mp3;einen;in Ordnung;noch nicht geprüft
 f:0.1.1;Was hat Oma?;satz;Lesestimme;ton/0.1.mp3;was hat oma;in Ordnung;noch nicht geprüft
 f:0.2.0;Der Löwe ruft.;satz;Lesestimme;ton/0.2.mp3;der löwe ruft;in Ordnung;noch nicht geprüft
-w:der;Der;wort;Lesestimme;ton/0.2.mp3 ton/0.4.mp3 ton/1.3.mp3 ton/2.0.mp3 ton/2.2.mp3 ton/2.3.mp3 ton/2.4.mp3 ton/2.5.mp3 ton/3.0.mp3 ton/3.2.mp3 ton/3.4.mp3 ton/3.5.mp3 ton/4.0.mp3 ton/4.2.mp3 ton/4.4.mp3 ton/5.0.mp3 ton/5.3.mp3 ton/5.5.mp3 ton/a1.mp3 ton/a2.mp3 ton/a3.mp3 ton/a4.mp3 ton/l1.mp3 ton/l2.mp3 ton/l4.mp3 ton/befehl.mp3;der;in Ordnung;noch nicht geprüft
-w:ruft;ruft;wort;Lesestimme;ton/0.2.mp3 ton/2.3.mp3 ton/w1.mp3;ruft;in Ordnung;noch nicht geprüft
+w:der;Der;wort;Lesestimme;ton/0.2.mp3 ton/0.4.mp3 ton/1.3.mp3 ton/2.0.mp3 ton/2.2.mp3 ton/2.3.mp3 ton/2.4.mp3 ton/2.5.mp3 ton/3.0.mp3 ton/3.2.mp3 ton/3.4.mp3 ton/3.5.mp3 ton/4.0.mp3 ton/4.2.mp3 ton/4.4.mp3 ton/5.0.mp3 ton/5.3.mp3 ton/5.5.mp3 ton/a1.mp3 ton/a2.mp3 ton/a3.mp3 ton/a4.mp3 ton/l1.mp3 ton/l2.mp3 ton/l4.mp3 ton/mini-ufo.mp3 ton/eule.mp3 ton/pokal.mp3 ton/roboter.mp3 ton/mond.mp3 ton/befehl.mp3;der;in Ordnung;noch nicht geprüft
+w:ruft;ruft;wort;Lesestimme;ton/0.2.mp3 ton/2.3.mp3 ton/w1.mp3 ton/mini-ufo.mp3 ton/eule.mp3 ton/pokal.mp3 ton/mond.mp3;ruft;in Ordnung;noch nicht geprüft
 f:0.2.1;Wer ruft?;satz;Lesestimme;ton/0.2.mp3;wer ruft;in Ordnung;noch nicht geprüft
-w:wer;Wer;wort;Lesestimme;ton/0.2.mp3 ton/0.4.mp3 ton/1.1.mp3 ton/2.5.mp3 ton/3.1.mp3 ton/3.3.mp3 ton/3.5.mp3 ton/4.0.mp3 ton/4.2.mp3 ton/5.2.mp3 ton/5.5.mp3 ton/w1.mp3 ton/w4.mp3 ton/a0.mp3 ton/a2.mp3 ton/a4.mp3 ton/a5.mp3 ton/l0.mp3 ton/h2.mp3 ton/h4.mp3;wer;in Ordnung;noch nicht geprüft
+w:wer;Wer;wort;Lesestimme;ton/0.2.mp3 ton/0.4.mp3 ton/1.1.mp3 ton/2.5.mp3 ton/3.1.mp3 ton/3.3.mp3 ton/3.5.mp3 ton/4.0.mp3 ton/4.2.mp3 ton/5.2.mp3 ton/5.5.mp3 ton/w1.mp3 ton/w4.mp3 ton/a0.mp3 ton/a2.mp3 ton/a4.mp3 ton/a5.mp3 ton/l0.mp3 ton/h2.mp3 ton/h4.mp3 ton/mini-ufo.mp3 ton/eule.mp3 ton/roboter.mp3 ton/mond.mp3;wer;in Ordnung;noch nicht geprüft
 f:0.3.0;Nilo hat ein Ufo.;satz;Lesestimme;ton/0.3.mp3;nilo hat ein ufo;in Ordnung;noch nicht geprüft
-w:nilo;Nilo;wort;Lesestimme;ton/0.3.mp3 ton/1.1.mp3 ton/1.2.mp3 ton/2.0.mp3 ton/2.1.mp3 ton/2.2.mp3 ton/2.3.mp3 ton/2.4.mp3 ton/3.2.mp3 ton/3.3.mp3 ton/3.5.mp3 ton/4.0.mp3 ton/4.1.mp3 ton/5.0.mp3 ton/5.1.mp3 ton/5.4.mp3 ton/w0.mp3 ton/w2.mp3 ton/w3.mp3 ton/w4.mp3 ton/w5.mp3 ton/a2.mp3 ton/l3.mp3 ton/l4.mp3 ton/l5.mp3 ton/h1.mp3 ton/h2.mp3 ton/h3.mp3 ton/h5.mp3;nilo;in Ordnung;noch nicht geprüft
-w:ein;ein;wort;Lesestimme;ton/0.3.mp3 ton/1.1.mp3 ton/1.3.mp3 ton/2.1.mp3 ton/2.3.mp3 ton/2.4.mp3 ton/3.3.mp3 ton/5.0.mp3 ton/5.2.mp3 ton/w0.mp3 ton/w2.mp3 ton/w5.mp3 ton/a1.mp3 ton/a4.mp3 ton/a5.mp3 ton/l0.mp3 ton/l4.mp3 ton/h2.mp3 ton/befehl.mp3;ein;in Ordnung;noch nicht geprüft
+w:nilo;Nilo;wort;Lesestimme;ton/0.3.mp3 ton/1.1.mp3 ton/1.2.mp3 ton/2.0.mp3 ton/2.1.mp3 ton/2.2.mp3 ton/2.3.mp3 ton/2.4.mp3 ton/3.2.mp3 ton/3.3.mp3 ton/3.5.mp3 ton/4.0.mp3 ton/4.1.mp3 ton/5.0.mp3 ton/5.1.mp3 ton/5.4.mp3 ton/w0.mp3 ton/w2.mp3 ton/w3.mp3 ton/w4.mp3 ton/w5.mp3 ton/a2.mp3 ton/l3.mp3 ton/l4.mp3 ton/l5.mp3 ton/h1.mp3 ton/h2.mp3 ton/h3.mp3 ton/h5.mp3 ton/mini-ufo.mp3 ton/eule.mp3 ton/pokal.mp3 ton/roboter.mp3 ton/mond.mp3;nilo;in Ordnung;noch nicht geprüft
+w:ein;ein;wort;Lesestimme;ton/0.3.mp3 ton/1.1.mp3 ton/1.3.mp3 ton/2.1.mp3 ton/2.3.mp3 ton/2.4.mp3 ton/3.3.mp3 ton/5.0.mp3 ton/5.2.mp3 ton/w0.mp3 ton/w2.mp3 ton/w5.mp3 ton/a1.mp3 ton/a4.mp3 ton/a5.mp3 ton/l0.mp3 ton/l4.mp3 ton/h2.mp3 ton/mini-ufo.mp3 ton/roboter.mp3 ton/mond.mp3 ton/befehl.mp3;ein;in Ordnung;noch nicht geprüft
 f:0.3.1;Was hat Nilo?;satz;Lesestimme;ton/0.3.mp3;was hat nilo;in Ordnung;noch nicht geprüft
 f:0.4.0;Der Hase ist auf dem Sofa.;satz;Lesestimme;ton/0.4.mp3;der hase ist auf dem sofa;in Ordnung;noch nicht geprüft
-w:auf;auf;wort;Lesestimme;ton/0.4.mp3 ton/1.4.mp3 ton/2.0.mp3 ton/2.4.mp3 ton/3.2.mp3 ton/4.0.mp3 ton/4.2.mp3 ton/5.2.mp3 ton/w1.mp3 ton/a1.mp3 ton/a5.mp3 ton/h2.mp3 ton/h4.mp3 ton/h5.mp3 ton/befehl.mp3;auf;in Ordnung;noch nicht geprüft
-w:dem;dem;wort;Lesestimme;ton/0.4.mp3 ton/1.4.mp3 ton/2.0.mp3 ton/3.5.mp3 ton/4.2.mp3 ton/5.3.mp3 ton/w1.mp3 ton/a1.mp3 ton/a5.mp3 ton/h2.mp3 ton/h4.mp3 ton/befehl.mp3;dem;in Ordnung;noch nicht geprüft
+w:auf;auf;wort;Lesestimme;ton/0.4.mp3 ton/1.4.mp3 ton/2.0.mp3 ton/2.4.mp3 ton/3.2.mp3 ton/4.0.mp3 ton/4.2.mp3 ton/5.2.mp3 ton/w1.mp3 ton/a1.mp3 ton/a5.mp3 ton/h2.mp3 ton/h4.mp3 ton/h5.mp3 ton/mini-ufo.mp3 ton/mond.mp3 ton/befehl.mp3;auf;in Ordnung;noch nicht geprüft
+w:dem;dem;wort;Lesestimme;ton/0.4.mp3 ton/1.4.mp3 ton/2.0.mp3 ton/3.5.mp3 ton/4.2.mp3 ton/5.3.mp3 ton/w1.mp3 ton/a1.mp3 ton/a5.mp3 ton/h2.mp3 ton/h4.mp3 ton/mini-ufo.mp3 ton/mond.mp3 ton/befehl.mp3;dem;in Ordnung;noch nicht geprüft
 f:0.4.1;Wer ist auf dem Sofa?;satz;Lesestimme;ton/0.4.mp3;wer ist auf dem sofa;in Ordnung;noch nicht geprüft
 f:1.0.0;Da ist Oma.;satz;Lesestimme;ton/1.0.mp3;da ist oma;in Ordnung;noch nicht geprüft
 f:1.0.1;Oma hat eine Tomate.;satz;Lesestimme;ton/1.0.mp3;oma hat eine tomate;in Ordnung;noch nicht geprüft
 f:1.0.2;Die Tomate ist rot.;satz;Lesestimme;ton/1.0.mp3;die tomate ist rot;in Ordnung;noch nicht geprüft
-w:die;Die;wort;Lesestimme;ton/1.0.mp3 ton/1.2.mp3 ton/1.5.mp3 ton/3.1.mp3 ton/4.1.mp3 ton/4.2.mp3 ton/4.3.mp3 ton/4.5.mp3 ton/5.0.mp3 ton/5.1.mp3 ton/5.2.mp3 ton/w3.mp3 ton/w4.mp3 ton/l3.mp3 ton/l4.mp3 ton/h1.mp3 ton/h3.mp3 ton/befehl.mp3;die;in Ordnung;noch nicht geprüft
-w:rot;rot;wort;Lesestimme;ton/1.0.mp3 ton/1.3.mp3 ton/1.5.mp3 ton/3.1.mp3 ton/h0.mp3;rot;in Ordnung;noch nicht geprüft
+w:die;Die;wort;Lesestimme;ton/1.0.mp3 ton/1.2.mp3 ton/1.5.mp3 ton/3.1.mp3 ton/4.1.mp3 ton/4.2.mp3 ton/4.3.mp3 ton/4.5.mp3 ton/5.0.mp3 ton/5.1.mp3 ton/5.2.mp3 ton/w3.mp3 ton/w4.mp3 ton/l3.mp3 ton/l4.mp3 ton/h1.mp3 ton/h3.mp3 ton/mini-ufo.mp3 ton/eule.mp3 ton/pokal.mp3 ton/befehl.mp3;die;in Ordnung;noch nicht geprüft
+w:rot;rot;wort;Lesestimme;ton/1.0.mp3 ton/1.3.mp3 ton/1.5.mp3 ton/3.1.mp3 ton/h0.mp3 ton/mini-ufo.mp3 ton/roboter.mp3 ton/mond.mp3;rot;in Ordnung;noch nicht geprüft
 f:1.0.3;Was hat Oma?;satz;Lesestimme;ton/1.0.mp3;was hat oma;in Ordnung;noch nicht geprüft
 f:1.1.0;Nilo ist im Ufo.;satz;Lesestimme;ton/1.1.mp3;nilo ist im ufo;in Ordnung;noch nicht geprüft
-w:im;im;wort;Lesestimme;ton/1.1.mp3 ton/1.3.mp3 ton/2.2.mp3 ton/2.4.mp3 ton/3.0.mp3 ton/3.3.mp3 ton/3.5.mp3 ton/4.1.mp3 ton/4.2.mp3 ton/5.1.mp3 ton/w2.mp3 ton/w3.mp3 ton/a0.mp3 ton/a2.mp3 ton/l5.mp3 ton/h1.mp3 ton/h3.mp3;im;in Ordnung;noch nicht geprüft
+w:im;im;wort;Lesestimme;ton/1.1.mp3 ton/1.3.mp3 ton/2.2.mp3 ton/2.4.mp3 ton/3.0.mp3 ton/3.3.mp3 ton/3.5.mp3 ton/4.1.mp3 ton/4.2.mp3 ton/5.1.mp3 ton/w2.mp3 ton/w3.mp3 ton/a0.mp3 ton/a2.mp3 ton/l5.mp3 ton/h1.mp3 ton/h3.mp3 ton/eule.mp3 ton/pokal.mp3 ton/roboter.mp3;im;in Ordnung;noch nicht geprüft
 f:1.1.1;Das Ufo ist leise.;satz;Lesestimme;ton/1.1.mp3;das ufo ist leise;in Ordnung;noch nicht geprüft
-w:das;Das;wort;Lesestimme;ton/1.1.mp3 ton/1.3.mp3 ton/1.5.mp3 ton/2.3.mp3 ton/2.5.mp3 ton/3.4.mp3 ton/4.3.mp3 ton/4.5.mp3 ton/5.1.mp3 ton/w1.mp3 ton/w5.mp3 ton/a4.mp3 ton/a5.mp3 ton/l3.mp3 ton/l5.mp3 ton/h0.mp3 ton/befehl.mp3;das;in Ordnung;noch nicht geprüft
-w:leise;leise;wort;Lesestimme;ton/1.1.mp3 ton/2.0.mp3 ton/befehl.mp3;leise;in Ordnung;noch nicht geprüft
+w:das;Das;wort;Lesestimme;ton/1.1.mp3 ton/1.3.mp3 ton/1.5.mp3 ton/2.3.mp3 ton/2.5.mp3 ton/3.4.mp3 ton/4.3.mp3 ton/4.5.mp3 ton/5.1.mp3 ton/w1.mp3 ton/w5.mp3 ton/a4.mp3 ton/a5.mp3 ton/l3.mp3 ton/l5.mp3 ton/h0.mp3 ton/mini-ufo.mp3 ton/mond.mp3 ton/befehl.mp3;das;in Ordnung;noch nicht geprüft
+w:leise;leise;wort;Lesestimme;ton/1.1.mp3 ton/2.0.mp3 ton/mini-ufo.mp3 ton/eule.mp3 ton/befehl.mp3;leise;in Ordnung;noch nicht geprüft
 f:1.1.2;Da ist ein Löwe!;satz;Lesestimme;ton/1.1.mp3;da ist ein löwe;in Ordnung;noch nicht geprüft
 f:1.1.3;Wer ist da?;satz;Lesestimme;ton/1.1.mp3;wer ist da;in Ordnung;noch nicht geprüft
 f:1.2.0;Nilo mag Bananen.;satz;Lesestimme;ton/1.2.mp3;nilo mag bananen;in Ordnung;noch nicht geprüft
-w:mag;mag;wort;Lesestimme;ton/1.2.mp3 ton/l1.mp3 ton/h2.mp3;mak;in Ordnung;noch nicht geprüft
+w:mag;mag;wort;Lesestimme;ton/1.2.mp3 ton/l1.mp3 ton/h2.mp3 ton/mini-ufo.mp3;mak;in Ordnung;noch nicht geprüft
 w:bananen;Bananen;wort;Lesestimme;ton/1.2.mp3;bananen;in Ordnung;noch nicht geprüft
 f:1.2.1;Er hat eine Melone.;satz;Lesestimme;ton/1.2.mp3;er hat eine melone;in Ordnung;noch nicht geprüft
-w:er;Er;wort;Lesestimme;ton/1.2.mp3 ton/2.0.mp3 ton/2.1.mp3 ton/2.4.mp3 ton/3.0.mp3 ton/3.2.mp3 ton/3.4.mp3 ton/4.4.mp3 ton/5.2.mp3 ton/5.3.mp3 ton/a1.mp3 ton/a3.mp3 ton/a4.mp3 ton/l1.mp3 ton/l2.mp3 ton/h1.mp3 ton/h2.mp3 ton/h5.mp3 ton/befehl.mp3;er;in Ordnung;noch nicht geprüft
+w:er;Er;wort;Lesestimme;ton/1.2.mp3 ton/2.0.mp3 ton/2.1.mp3 ton/2.4.mp3 ton/3.0.mp3 ton/3.2.mp3 ton/3.4.mp3 ton/4.4.mp3 ton/5.2.mp3 ton/5.3.mp3 ton/a1.mp3 ton/a3.mp3 ton/a4.mp3 ton/l1.mp3 ton/l2.mp3 ton/h1.mp3 ton/h2.mp3 ton/h5.mp3 ton/mini-ufo.mp3 ton/roboter.mp3;er;in Ordnung;noch nicht geprüft
 f:1.2.2;Die Melone ist gut.;satz;Lesestimme;ton/1.2.mp3;die melone ist gut;in Ordnung;noch nicht geprüft
 w:gut;gut;wort;Lesestimme;ton/1.2.mp3;gut;in Ordnung;noch nicht geprüft
 f:1.2.3;Was hat Nilo?;satz;Lesestimme;ton/1.2.mp3;was hat nilo;in Ordnung;noch nicht geprüft
@@ -499,46 +499,46 @@ f:1.3.2;Der Hase hat eine Rose.;satz;Lesestimme;ton/1.3.mp3;der hase hat eine ro
 f:1.3.3;Was hat der Hase?;satz;Lesestimme;ton/1.3.mp3;was hat der hase;in Ordnung;noch nicht geprüft
 f:1.4.0;Oma ist auf dem Sofa.;satz;Lesestimme;ton/1.4.mp3;oma ist auf dem sofa;in Ordnung;noch nicht geprüft
 f:1.4.1;Eine Eule ist auch da.;satz;Lesestimme;ton/1.4.mp3;eine eule ist auch da;in Ordnung;noch nicht geprüft
-w:auch;auch;wort;Lesestimme;ton/1.4.mp3 ton/w3.mp3;auch;in Ordnung;noch nicht geprüft
+w:auch;auch;wort;Lesestimme;ton/1.4.mp3 ton/w3.mp3 ton/mini-ufo.mp3 ton/eule.mp3;auch;in Ordnung;noch nicht geprüft
 f:1.4.2;Oma hat eine Kamera.;satz;Lesestimme;ton/1.4.mp3;oma hat eine kamera;in Ordnung;noch nicht geprüft
 f:1.4.3;Was hat Oma?;satz;Lesestimme;ton/1.4.mp3;was hat oma;in Ordnung;noch nicht geprüft
 f:1.5.0;Das Lama hat eine Hose.;satz;Lesestimme;ton/1.5.mp3;das lama hat eine hose;in Ordnung;noch nicht geprüft
 f:1.5.1;Die Hose ist rot.;satz;Lesestimme;ton/1.5.mp3;die hose ist rot;in Ordnung;noch nicht geprüft
 f:1.5.2;Oma lacht laut.;satz;Lesestimme;ton/1.5.mp3;oma lacht laut;in Ordnung;noch nicht geprüft
-w:lacht;lacht;wort;Lesestimme;ton/1.5.mp3;lacht;in Ordnung;noch nicht geprüft
-w:laut;laut;wort;Lesestimme;ton/1.5.mp3 ton/w1.mp3 ton/befehl.mp3;laut;in Ordnung;noch nicht geprüft
+w:lacht;lacht;wort;Lesestimme;ton/1.5.mp3 ton/roboter.mp3;lacht;in Ordnung;noch nicht geprüft
+w:laut;laut;wort;Lesestimme;ton/1.5.mp3 ton/w1.mp3 ton/eule.mp3 ton/befehl.mp3;laut;in Ordnung;noch nicht geprüft
 f:1.5.3;Was hat das Lama?;satz;Lesestimme;ton/1.5.mp3;was hat das lama;in Ordnung;noch nicht geprüft
 f:2.0.0;Der Tiger ist müde.;satz;Lesestimme;ton/2.0.mp3;der tiger ist müde;in Ordnung;noch nicht geprüft
-w:müde;müde;wort;Lesestimme;ton/2.0.mp3;müde;in Ordnung;noch nicht geprüft
+w:müde;müde;wort;Lesestimme;ton/2.0.mp3 ton/roboter.mp3;müde;in Ordnung;noch nicht geprüft
 f:2.0.1;Er liegt auf dem Sofa.;satz;Lesestimme;ton/2.0.mp3;er liegt auf dem sofa;in Ordnung;noch nicht geprüft
 w:liegt;liegt;wort;Lesestimme;ton/2.0.mp3 ton/2.5.mp3;liegt;in Ordnung;noch nicht geprüft
 f:2.0.2;Leise, Nilo!;satz;Lesestimme;ton/2.0.mp3;leise nielo;in Ordnung;noch nicht geprüft
 f:2.0.3;Wo liegt der Tiger?;satz;Lesestimme;ton/2.0.mp3;wo liegt der tiger;in Ordnung;noch nicht geprüft
-w:wo;Wo;wort;Lesestimme;ton/2.0.mp3 ton/2.2.mp3 ton/2.4.mp3 ton/3.2.mp3 ton/4.1.mp3;wo;in Ordnung;noch nicht geprüft
+w:wo;Wo;wort;Lesestimme;ton/2.0.mp3 ton/2.2.mp3 ton/2.4.mp3 ton/3.2.mp3 ton/4.1.mp3 ton/mini-ufo.mp3 ton/eule.mp3;wo;in Ordnung;noch nicht geprüft
 f:2.1.0;Nilo hat einen Besen.;satz;Lesestimme;ton/2.1.mp3;nilo hat einen besen;in Ordnung;noch nicht geprüft
 f:2.1.1;Er will sauber machen.;satz;Lesestimme;ton/2.1.mp3;er will sauber machen;in Ordnung;noch nicht geprüft
-w:will;will;wort;Lesestimme;ton/2.1.mp3 ton/2.3.mp3 ton/4.1.mp3 ton/4.4.mp3 ton/5.3.mp3 ton/w3.mp3 ton/a5.mp3;will;in Ordnung;noch nicht geprüft
-w:sauber;sauber;wort;Lesestimme;ton/2.1.mp3;sauber;in Ordnung;noch nicht geprüft
+w:will;will;wort;Lesestimme;ton/2.1.mp3 ton/2.3.mp3 ton/4.1.mp3 ton/4.4.mp3 ton/5.3.mp3 ton/w3.mp3 ton/a5.mp3 ton/roboter.mp3;will;in Ordnung;noch nicht geprüft
+w:sauber;sauber;wort;Lesestimme;ton/2.1.mp3 ton/roboter.mp3;sauber;in Ordnung;noch nicht geprüft
 w:machen;machen;wort;Lesestimme;ton/2.1.mp3 ton/5.4.mp3;machen;in Ordnung;noch nicht geprüft
 f:2.1.2;Da ist ein Käfer!;satz;Lesestimme;ton/2.1.mp3;da ist ein käfer;in Ordnung;noch nicht geprüft
 f:2.1.3;Was ist da?;satz;Lesestimme;ton/2.1.mp3;was ist da;in Ordnung;noch nicht geprüft
 f:2.2.0;Der Kuchen ist fertig.;satz;Lesestimme;ton/2.2.mp3;der kuchen ist fertig;in Ordnung;noch nicht geprüft
 w:fertig;fertig;wort;Lesestimme;ton/2.2.mp3 ton/l4.mp3;fertig;in Ordnung;noch nicht geprüft
 f:2.2.1;Nilo holt einen Eimer.;satz;Lesestimme;ton/2.2.mp3;nilo holt einen eimer;in Ordnung;noch nicht geprüft
-w:holt;holt;wort;Lesestimme;ton/2.2.mp3 ton/3.3.mp3 ton/w2.mp3 ton/a3.mp3;holt;in Ordnung;noch nicht geprüft
+w:holt;holt;wort;Lesestimme;ton/2.2.mp3 ton/3.3.mp3 ton/w2.mp3 ton/a3.mp3 ton/mini-ufo.mp3 ton/eule.mp3 ton/roboter.mp3;holt;in Ordnung;noch nicht geprüft
 f:2.2.2;Oh nein, der Kuchen ist im Eimer!;satz;Lesestimme;ton/2.2.mp3;oh nein der kuchen ist im eimer;in Ordnung;noch nicht geprüft
-w:oh;Oh;wort;Lesestimme;ton/2.2.mp3;oh;in Ordnung;noch nicht geprüft
-w:nein;nein;wort;Lesestimme;ton/2.2.mp3 ton/2.5.mp3;nein;in Ordnung;noch nicht geprüft
+w:oh;Oh;wort;Lesestimme;ton/2.2.mp3 ton/mini-ufo.mp3;oh;in Ordnung;noch nicht geprüft
+w:nein;nein;wort;Lesestimme;ton/2.2.mp3 ton/2.5.mp3 ton/mini-ufo.mp3;nein;in Ordnung;noch nicht geprüft
 f:2.2.3;Wo ist der Kuchen?;satz;Lesestimme;ton/2.2.mp3;wo ist der kuchen;in Ordnung;noch nicht geprüft
 f:2.3.0;Ein Roboter ruft an.;satz;Lesestimme;ton/2.3.mp3;ein roboter ruft an;in Ordnung;noch nicht geprüft
 w:an;an;wort;Lesestimme;ton/2.3.mp3 ton/w1.mp3 ton/l3.mp3 ton/befehl.mp3;an;in Ordnung;noch nicht geprüft
 f:2.3.1;Nilo nimmt das Telefon.;satz;Lesestimme;ton/2.3.mp3;nilo nimmt das telefon;in Ordnung;noch nicht geprüft
 w:nimmt;nimmt;wort;Lesestimme;ton/2.3.mp3 ton/3.4.mp3 ton/5.0.mp3 ton/l2.mp3;nimmt;in Ordnung;noch nicht geprüft
 f:2.3.2;Der Roboter will den Pokal.;satz;Lesestimme;ton/2.3.mp3;der roboter will den pokal;in Ordnung;noch nicht geprüft
-w:den;den;wort;Lesestimme;ton/2.3.mp3 ton/2.5.mp3 ton/3.2.mp3 ton/3.4.mp3 ton/4.1.mp3 ton/5.0.mp3 ton/5.2.mp3 ton/5.3.mp3 ton/5.5.mp3 ton/a1.mp3 ton/a2.mp3 ton/a3.mp3 ton/a4.mp3 ton/l2.mp3 ton/l3.mp3 ton/l4.mp3 ton/h5.mp3 ton/befehl.mp3;den;in Ordnung;noch nicht geprüft
+w:den;den;wort;Lesestimme;ton/2.3.mp3 ton/2.5.mp3 ton/3.2.mp3 ton/3.4.mp3 ton/4.1.mp3 ton/5.0.mp3 ton/5.2.mp3 ton/5.3.mp3 ton/5.5.mp3 ton/a1.mp3 ton/a2.mp3 ton/a3.mp3 ton/a4.mp3 ton/l2.mp3 ton/l3.mp3 ton/l4.mp3 ton/h5.mp3 ton/mond.mp3 ton/befehl.mp3;den;in Ordnung;noch nicht geprüft
 f:2.3.3;Was will der Roboter?;satz;Lesestimme;ton/2.3.mp3;was will der robota;in Ordnung;noch nicht geprüft
 f:2.4.0;Ein Vogel sitzt auf der Leiter.;satz;Lesestimme;ton/2.4.mp3;ein vogel sitzt auf der leiter;in Ordnung;noch nicht geprüft
-w:sitzt;sitzt;wort;Lesestimme;ton/2.4.mp3 ton/3.3.mp3 ton/4.2.mp3 ton/5.2.mp3 ton/w3.mp3 ton/a5.mp3;sitzt;in Ordnung;noch nicht geprüft
+w:sitzt;sitzt;wort;Lesestimme;ton/2.4.mp3 ton/3.3.mp3 ton/4.2.mp3 ton/5.2.mp3 ton/w3.mp3 ton/a5.mp3 ton/mini-ufo.mp3 ton/eule.mp3;sitzt;in Ordnung;noch nicht geprüft
 f:2.4.1;Er hat eine Feder im Auge.;satz;Lesestimme;ton/2.4.mp3;er hat eine feder im auge;in Ordnung;noch nicht geprüft
 w:auge;Auge;wort;Lesestimme;ton/2.4.mp3;auge;in Ordnung;noch nicht geprüft
 f:2.4.2;Nilo hilft ihm.;satz;Lesestimme;ton/2.4.mp3;nilo hilft ihm;in Ordnung;noch nicht geprüft
@@ -546,7 +546,7 @@ w:hilft;hilft;wort;Lesestimme;ton/2.4.mp3;hilft;in Ordnung;noch nicht geprüft
 w:ihm;ihm;wort;Lesestimme;ton/2.4.mp3;ihm;in Ordnung;noch nicht geprüft
 f:2.4.3;Wo sitzt der Vogel?;satz;Lesestimme;ton/2.4.mp3;wo sitzt der vogel;in Ordnung;noch nicht geprüft
 f:2.5.0;Der Reifen ist weg!;satz;Lesestimme;ton/2.5.mp3;der reifen ist weg;in Ordnung;noch nicht geprüft
-w:weg;weg;wort;Lesestimme;ton/2.5.mp3 ton/4.2.mp3 ton/w4.mp3 ton/a1.mp3 ton/a3.mp3 ton/befehl.mp3;weg;in Ordnung;noch nicht geprüft
+w:weg;weg;wort;Lesestimme;ton/2.5.mp3 ton/4.2.mp3 ton/w4.mp3 ton/a1.mp3 ton/a3.mp3 ton/mini-ufo.mp3 ton/pokal.mp3;weg;in Ordnung;noch nicht geprüft
 f:2.5.1;Hat ihn der Tiger?;satz;Lesestimme;ton/2.5.mp3;hat ihn der tiger;in Ordnung;noch nicht geprüft
 w:ihn;ihn;wort;Lesestimme;ton/2.5.mp3 ton/3.5.mp3 ton/5.5.mp3 ton/a2.mp3 ton/befehl.mp3;ihn;in Ordnung;noch nicht geprüft
 f:2.5.2;Nein, das Lama liegt darin.;satz;Lesestimme;ton/2.5.mp3;nein das lama liegt darin;in Ordnung;noch nicht geprüft
@@ -555,13 +555,13 @@ f:2.5.3;Wer hat den Reifen?;satz;Lesestimme;ton/2.5.mp3;wer hat den reifen;in Or
 f:3.0.0;Der Hund hat Hunger.;satz;Lesestimme;ton/3.0.mp3;der hund hat hunger;in Ordnung;noch nicht geprüft
 w:hunger;Hunger;wort;Lesestimme;ton/3.0.mp3 ton/h3.mp3;hunger;in Ordnung;noch nicht geprüft
 f:3.0.1;Er sucht im Koffer.;satz;Lesestimme;ton/3.0.mp3;er sucht im koffer;in Ordnung;noch nicht geprüft
-w:sucht;sucht;wort;Lesestimme;ton/3.0.mp3 ton/w4.mp3;sucht;in Ordnung;noch nicht geprüft
+w:sucht;sucht;wort;Lesestimme;ton/3.0.mp3 ton/w4.mp3 ton/mini-ufo.mp3;sucht;in Ordnung;noch nicht geprüft
 f:3.0.2;Da ist eine Birne.;satz;Lesestimme;ton/3.0.mp3;da ist eine birne;in Ordnung;noch nicht geprüft
 f:3.0.3;Was findet der Hund?;satz;Lesestimme;ton/3.0.mp3;was findet der hund;in Ordnung;noch nicht geprüft
 w:findet;findet;wort;Lesestimme;ton/3.0.mp3 ton/5.1.mp3;findet;in Ordnung;noch nicht geprüft
 f:3.1.0;Die Ampel ist rot.;satz;Lesestimme;ton/3.1.mp3;die ampel ist rot;in Ordnung;noch nicht geprüft
 f:3.1.1;Alle Autos warten.;satz;Lesestimme;ton/3.1.mp3;alle autos warten;in Ordnung;noch nicht geprüft
-w:alle;Alle;wort;Lesestimme;ton/3.1.mp3 ton/4.0.mp3 ton/5.2.mp3 ton/5.5.mp3 ton/a3.mp3;alle;in Ordnung;noch nicht geprüft
+w:alle;Alle;wort;Lesestimme;ton/3.1.mp3 ton/4.0.mp3 ton/5.2.mp3 ton/5.5.mp3 ton/a3.mp3 ton/mond.mp3;alle;in Ordnung;noch nicht geprüft
 w:autos;Autos;wort;Lesestimme;ton/3.1.mp3;autos;in Ordnung;noch nicht geprüft
 w:warten;warten;wort;Lesestimme;ton/3.1.mp3 ton/5.2.mp3;warten;in Ordnung;noch nicht geprüft
 f:3.1.2;Nur die Katze rennt.;satz;Lesestimme;ton/3.1.mp3;nur die katze rennt;in Ordnung;noch nicht geprüft
@@ -571,7 +571,7 @@ f:3.1.3;Wer rennt?;satz;Lesestimme;ton/3.1.mp3;wer rennt;in Ordnung;noch nicht g
 f:3.2.0;Nilo schießt den Ball.;satz;Lesestimme;ton/3.2.mp3;nilo schiesst den ball;in Ordnung;noch nicht geprüft
 w:schießt;schießt;wort;Lesestimme;ton/3.2.mp3 ton/3.5.mp3 ton/a2.mp3 ton/l4.mp3;schiesst;in Ordnung;noch nicht geprüft
 f:3.2.1;Der Ball fliegt hoch.;satz;Lesestimme;ton/3.2.mp3;der ball fliegt hoch;in Ordnung;noch nicht geprüft
-w:fliegt;fliegt;wort;Lesestimme;ton/3.2.mp3 ton/h2.mp3;fliegt;in Ordnung;noch nicht geprüft
+w:fliegt;fliegt;wort;Lesestimme;ton/3.2.mp3 ton/h2.mp3 ton/eule.mp3;fliegt;in Ordnung;noch nicht geprüft
 w:hoch;hoch;wort;Lesestimme;ton/3.2.mp3 ton/w3.mp3 ton/befehl.mp3;hoch;in Ordnung;noch nicht geprüft
 f:3.2.2;Er landet auf der Palme.;satz;Lesestimme;ton/3.2.mp3;er landet auf der palme;in Ordnung;noch nicht geprüft
 w:landet;landet;wort;Lesestimme;ton/3.2.mp3 ton/a5.mp3 ton/l5.mp3 ton/h5.mp3;landet;in Ordnung;noch nicht geprüft
@@ -579,13 +579,13 @@ f:3.2.3;Wo landet der Ball?;satz;Lesestimme;ton/3.2.mp3;wo landet der ball;in Or
 f:3.3.0;Im Keller ist kein Licht.;satz;Lesestimme;ton/3.3.mp3;im keller ist kein licht;in Ordnung;noch nicht geprüft
 w:keller;Keller;wort;Lesestimme;ton/3.3.mp3 ton/w2.mp3;keller;in Ordnung;noch nicht geprüft
 w:kein;kein;wort;Lesestimme;ton/3.3.mp3;kein;in Ordnung;noch nicht geprüft
-w:licht;Licht;wort;Lesestimme;ton/3.3.mp3 ton/5.1.mp3;licht;in Ordnung;noch nicht geprüft
+w:licht;Licht;wort;Lesestimme;ton/3.3.mp3 ton/5.1.mp3 ton/mond.mp3;licht;in Ordnung;noch nicht geprüft
 f:3.3.1;Nilo holt eine Kerze.;satz;Lesestimme;ton/3.3.mp3;nilo holt eine kerze;in Ordnung;noch nicht geprüft
 f:3.3.2;Da sitzt ein Pinguin!;satz;Lesestimme;ton/3.3.mp3;da sitzt ein pinguin;in Ordnung;noch nicht geprüft
 f:3.3.3;Wer sitzt im Keller?;satz;Lesestimme;ton/3.3.mp3;wer sitzt im keller;in Ordnung;noch nicht geprüft
 f:3.4.0;Der Panda baut eine Kiste.;satz;Lesestimme;ton/3.4.mp3;der pander baut eine kiste;in Ordnung;noch nicht geprüft
 w:baut;baut;wort;Lesestimme;ton/3.4.mp3 ton/5.4.mp3;baut;in Ordnung;noch nicht geprüft
-w:kiste;Kiste;wort;Lesestimme;ton/3.4.mp3;kiste;in Ordnung;noch nicht geprüft
+w:kiste;Kiste;wort;Lesestimme;ton/3.4.mp3 ton/pokal.mp3;kiste;in Ordnung;noch nicht geprüft
 f:3.4.1;Er nimmt den Hammer.;satz;Lesestimme;ton/3.4.mp3;er nimmt den hammer;in Ordnung;noch nicht geprüft
 f:3.4.2;Au, das war der Daumen!;satz;Lesestimme;ton/3.4.mp3;au das war der daumen;in Ordnung;noch nicht geprüft
 w:au;Au;wort;Lesestimme;ton/3.4.mp3;au;in Ordnung;noch nicht geprüft
@@ -594,10 +594,10 @@ w:daumen;Daumen;wort;Lesestimme;ton/3.4.mp3;daumen;in Ordnung;noch nicht geprüf
 f:3.4.3;Was nimmt der Panda?;satz;Lesestimme;ton/3.4.mp3;was nimmt der panda;in Ordnung;noch nicht geprüft
 f:3.5.0;Der Affe ist im Tor.;satz;Lesestimme;ton/3.5.mp3;der affe ist im tor;in Ordnung;noch nicht geprüft
 f:3.5.1;Nilo schießt mit dem Helm.;satz;Lesestimme;ton/3.5.mp3;nilo schiesst mit dem helm;in Ordnung;noch nicht geprüft
-w:mit;mit;wort;Lesestimme;ton/3.5.mp3 ton/5.3.mp3 ton/a4.mp3 ton/befehl.mp3;mit;in Ordnung;noch nicht geprüft
+w:mit;mit;wort;Lesestimme;ton/3.5.mp3 ton/5.3.mp3 ton/a4.mp3 ton/mond.mp3 ton/befehl.mp3;mit;in Ordnung;noch nicht geprüft
 f:3.5.2;Der Affe hält ihn fest.;satz;Lesestimme;ton/3.5.mp3;der affe hält ihn fest;in Ordnung;noch nicht geprüft
-w:hält;hält;wort;Lesestimme;ton/3.5.mp3 ton/w4.mp3 ton/w5.mp3 ton/a2.mp3;hält;in Ordnung;noch nicht geprüft
-w:fest;fest;wort;Lesestimme;ton/3.5.mp3 ton/a2.mp3;fest;in Ordnung;noch nicht geprüft
+w:hält;hält;wort;Lesestimme;ton/3.5.mp3 ton/w4.mp3 ton/w5.mp3 ton/a2.mp3 ton/mini-ufo.mp3;hält;in Ordnung;noch nicht geprüft
+w:fest;fest;wort;Lesestimme;ton/3.5.mp3 ton/a2.mp3 ton/mini-ufo.mp3;fest;in Ordnung;noch nicht geprüft
 f:3.5.3;Wer ist im Tor?;satz;Lesestimme;ton/3.5.mp3;wer ist im tor;in Ordnung;noch nicht geprüft
 f:4.0.0;Der Frosch springt ins Tor.;satz;Lesestimme;ton/4.0.mp3;der frosch springt ins tor;in Ordnung;noch nicht geprüft
 w:springt;springt;wort;Lesestimme;ton/4.0.mp3 ton/a4.mp3;springt;in Ordnung;noch nicht geprüft
@@ -616,7 +616,7 @@ f:4.1.2;Halt, Nilo, schau erst nach!;satz;Lesestimme;ton/4.1.mp3;halt nilo schau
 w:halt;Halt;wort;Lesestimme;ton/4.1.mp3;halt;in Ordnung;noch nicht geprüft
 w:schau;schau;wort;Lesestimme;ton/4.1.mp3;schau;in Ordnung;noch nicht geprüft
 w:erst;erst;wort;Lesestimme;ton/4.1.mp3;erst;in Ordnung;noch nicht geprüft
-w:nach;nach;wort;Lesestimme;ton/4.1.mp3 ton/5.5.mp3;nach;in Ordnung;noch nicht geprüft
+w:nach;nach;wort;Lesestimme;ton/4.1.mp3 ton/5.5.mp3 ton/mini-ufo.mp3;nach;in Ordnung;noch nicht geprüft
 f:4.1.3;Wo schläft die Schlange?;satz;Lesestimme;ton/4.1.mp3;wo schläft die schlange;in Ordnung;noch nicht geprüft
 f:4.2.0;Der Traktor steht im Regen.;satz;Lesestimme;ton/4.2.mp3;der traktor steht im regen;in Ordnung;noch nicht geprüft
 w:steht;steht;wort;Lesestimme;ton/4.2.mp3;steht;in Ordnung;noch nicht geprüft
@@ -627,14 +627,14 @@ f:4.2.3;Wer sitzt auf dem Schlüssel?;satz;Lesestimme;ton/4.2.mp3;wer sitzt auf 
 f:4.3.0;Das Krokodil hat Zahnweh.;satz;Lesestimme;ton/4.3.mp3;das krokodil hat zahnweh;in Ordnung;noch nicht geprüft
 w:zahnweh;Zahnweh;wort;Lesestimme;ton/4.3.mp3;zahnwee;in Ordnung;noch nicht geprüft
 f:4.3.1;Es isst zu viel Schokolade.;satz;Lesestimme;ton/4.3.mp3;es ist zu viel schokolade;in Ordnung;noch nicht geprüft
-w:es;Es;wort;Lesestimme;ton/4.3.mp3 ton/4.4.mp3 ton/w2.mp3 ton/h5.mp3;es;in Ordnung;noch nicht geprüft
+w:es;Es;wort;Lesestimme;ton/4.3.mp3 ton/4.4.mp3 ton/w2.mp3 ton/h5.mp3 ton/mini-ufo.mp3;es;in Ordnung;noch nicht geprüft
 w:isst;isst;wort;Lesestimme;ton/4.3.mp3 ton/l2.mp3;ist;in Ordnung;noch nicht geprüft
-w:zu;zu;wort;Lesestimme;ton/4.3.mp3;zu;in Ordnung;noch nicht geprüft
-w:viel;viel;wort;Lesestimme;ton/4.3.mp3;viel;in Ordnung;noch nicht geprüft
+w:zu;zu;wort;Lesestimme;ton/4.3.mp3 ton/mond.mp3;zu;in Ordnung;noch nicht geprüft
+w:viel;viel;wort;Lesestimme;ton/4.3.mp3 ton/roboter.mp3;viel;in Ordnung;noch nicht geprüft
 f:4.3.2;Jetzt putzt es sich die Zähne.;satz;Lesestimme;ton/4.3.mp3;jetzt putzt es sich die zähne;in Ordnung;noch nicht geprüft
 w:jetzt;Jetzt;wort;Lesestimme;ton/4.3.mp3 ton/w3.mp3 ton/a5.mp3;jetzt;in Ordnung;noch nicht geprüft
 w:putzt;putzt;wort;Lesestimme;ton/4.3.mp3;putzt;in Ordnung;noch nicht geprüft
-w:sich;sich;wort;Lesestimme;ton/4.3.mp3;sich;in Ordnung;noch nicht geprüft
+w:sich;sich;wort;Lesestimme;ton/4.3.mp3 ton/mini-ufo.mp3;sich;in Ordnung;noch nicht geprüft
 w:zähne;Zähne;wort;Lesestimme;ton/4.3.mp3;zähne;in Ordnung;noch nicht geprüft
 f:4.3.3;Was isst das Krokodil?;satz;Lesestimme;ton/4.3.mp3;was ist das krokodil;in Ordnung;noch nicht geprüft
 f:4.4.0;Der Drache will Feuer spucken.;satz;Lesestimme;ton/4.4.mp3;der drache will feuer spucken;in Ordnung;noch nicht geprüft
@@ -650,7 +650,7 @@ f:4.4.3;Was hat er gegessen?;satz;Lesestimme;ton/4.4.mp3;was hat er gegessen;in 
 f:4.5.0;Die Spinne braucht eine Brille.;satz;Lesestimme;ton/4.5.mp3;die spinne braucht eine brille;in Ordnung;noch nicht geprüft
 w:braucht;braucht;wort;Lesestimme;ton/4.5.mp3;braucht;in Ordnung;noch nicht geprüft
 f:4.5.1;Sie hat acht Augen.;satz;Lesestimme;ton/4.5.mp3;sie hat acht augen;in Ordnung;noch nicht geprüft
-w:sie;Sie;wort;Lesestimme;ton/4.5.mp3 ton/5.4.mp3 ton/w4.mp3 ton/l5.mp3 ton/h4.mp3;sie;in Ordnung;noch nicht geprüft
+w:sie;Sie;wort;Lesestimme;ton/4.5.mp3 ton/5.4.mp3 ton/w4.mp3 ton/l5.mp3 ton/h4.mp3 ton/mini-ufo.mp3 ton/eule.mp3;sie;in Ordnung;noch nicht geprüft
 w:acht;acht;wort;Lesestimme;ton/4.5.mp3;acht;in Ordnung;noch nicht geprüft
 f:4.5.2;Das wird eine große Brille!;satz;Lesestimme;ton/4.5.mp3;das wird eine grosse brille;in Ordnung;noch nicht geprüft
 w:wird;wird;wort;Lesestimme;ton/4.5.mp3;wert;bitte anhören;noch nicht geprüft
@@ -659,9 +659,9 @@ f:4.5.3;Was braucht die Spinne?;satz;Lesestimme;ton/4.5.mp3;was braucht die spin
 f:5.0.0;Die Feuerwehr fährt schnell los.;satz;Lesestimme;ton/5.0.mp3;die feuerwehr fährt schnell los;in Ordnung;noch nicht geprüft
 w:fährt;fährt;wort;Lesestimme;ton/5.0.mp3 ton/5.3.mp3 ton/w3.mp3;fährt;in Ordnung;noch nicht geprüft
 w:schnell;schnell;wort;Lesestimme;ton/5.0.mp3;schnell;in Ordnung;noch nicht geprüft
-w:los;los;wort;Lesestimme;ton/5.0.mp3 ton/befehl.mp3;los;in Ordnung;noch nicht geprüft
+w:los;los;wort;Lesestimme;ton/5.0.mp3 ton/eule.mp3 ton/befehl.mp3;los;in Ordnung;noch nicht geprüft
 f:5.0.1;In der Schule brennt ein Papierkorb.;satz;Lesestimme;ton/5.0.mp3;in der schule brennt ein papierkorb;in Ordnung;noch nicht geprüft
-w:in;In;wort;Lesestimme;ton/5.0.mp3 ton/5.3.mp3 ton/befehl.mp3;in;in Ordnung;noch nicht geprüft
+w:in;In;wort;Lesestimme;ton/5.0.mp3 ton/5.3.mp3 ton/pokal.mp3 ton/befehl.mp3;in;in Ordnung;noch nicht geprüft
 w:schule;Schule;wort;Lesestimme;ton/5.0.mp3;schule;in Ordnung;noch nicht geprüft
 w:brennt;brennt;wort;Lesestimme;ton/5.0.mp3;brent;in Ordnung;noch nicht geprüft
 w:papierkorb;Papierkorb;wort;Lesestimme;ton/5.0.mp3;papierkorb;in Ordnung;noch nicht geprüft
@@ -689,7 +689,7 @@ f:5.3.0;Der Schneemann will in den Süden.;satz;Lesestimme;ton/5.3.mp3;der schne
 w:süden;Süden;wort;Lesestimme;ton/5.3.mp3;süden;in Ordnung;noch nicht geprüft
 f:5.3.1;Er fährt mit dem Fahrrad.;satz;Lesestimme;ton/5.3.mp3;er fährt mit dem fahrrad;in Ordnung;noch nicht geprüft
 f:5.3.2;Am Abend ist er nur noch Wasser.;satz;Lesestimme;ton/5.3.mp3;am abend ist er nur noch wasser;in Ordnung;noch nicht geprüft
-w:am;Am;wort;Lesestimme;ton/5.3.mp3;am;in Ordnung;noch nicht geprüft
+w:am;Am;wort;Lesestimme;ton/5.3.mp3 ton/mini-ufo.mp3;am;in Ordnung;noch nicht geprüft
 w:abend;Abend;wort;Lesestimme;ton/5.3.mp3;abend;in Ordnung;noch nicht geprüft
 w:noch;noch;wort;Lesestimme;ton/5.3.mp3;noch;in Ordnung;noch nicht geprüft
 w:wasser;Wasser;wort;Lesestimme;ton/5.3.mp3;wasser;in Ordnung;noch nicht geprüft
@@ -730,11 +730,11 @@ w:baum;Baum;wort;Lesestimme;ton/w3.mp3;baum;in Ordnung;noch nicht geprüft
 f:w3.1;Nilo fährt die Leiter hoch.;satz;Lesestimme;ton/w3.mp3;nilo fährt die leiter hoch;in Ordnung;noch nicht geprüft
 f:w3.2;Jetzt sitzt auch Nilo im Baum.;satz;Lesestimme;ton/w3.mp3;jetzt sitzt auch nilo im baum;in Ordnung;noch nicht geprüft
 f:w3.3;Wen will Nilo retten?;satz;Lesestimme;ton/w3.mp3;wen will nilo retten;in Ordnung;noch nicht geprüft
-w:wen;Wen;wort;Lesestimme;ton/w3.mp3 ton/l4.mp3;wen;in Ordnung;noch nicht geprüft
+w:wen;Wen;wort;Lesestimme;ton/w3.mp3 ton/l4.mp3 ton/mini-ufo.mp3;wen;in Ordnung;noch nicht geprüft
 w:retten;retten;wort;Lesestimme;ton/w3.mp3;retten;in Ordnung;noch nicht geprüft
 f:w4.0;Die Schläuche sind weg!;satz;Lesestimme;ton/w4.mp3;die schläuche sind weg;in Ordnung;noch nicht geprüft
 w:schläuche;Schläuche;wort;Lesestimme;ton/w4.mp3;schläuche;in Ordnung;noch nicht geprüft
-w:sind;sind;wort;Lesestimme;ton/w4.mp3;sind;in Ordnung;noch nicht geprüft
+w:sind;sind;wort;Lesestimme;ton/w4.mp3 ton/pokal.mp3 ton/mond.mp3;sind;in Ordnung;noch nicht geprüft
 f:w4.1;Nilo sucht überall.;satz;Lesestimme;ton/w4.mp3;nilo sucht überall;in Ordnung;noch nicht geprüft
 w:überall;überall;wort;Lesestimme;ton/w4.mp3;überall;in Ordnung;noch nicht geprüft
 f:w4.2;Die Schlange hält sie für Freunde.;satz;Lesestimme;ton/w4.mp3;die schlange hält sie für freunde;in Ordnung;noch nicht geprüft
@@ -800,7 +800,7 @@ f:l1.3;Was mag der Roboter?;satz;Lesestimme;ton/l1.mp3;was mag der robota;in Ord
 f:l2.0;Der Roboter soll Kuchen backen.;satz;Lesestimme;ton/l2.mp3;der roboter soll kuchen backen;in Ordnung;noch nicht geprüft
 w:backen;backen;wort;Lesestimme;ton/l2.mp3;backen;in Ordnung;noch nicht geprüft
 f:l2.1;Er nimmt Seife und eine Feder.;satz;Lesestimme;ton/l2.mp3;er nimmt seife und eine feder;in Ordnung;noch nicht geprüft
-w:und;und;wort;Lesestimme;ton/l2.mp3 ton/l3.mp3 ton/h2.mp3 ton/befehl.mp3;und;in Ordnung;noch nicht geprüft
+w:und;und;wort;Lesestimme;ton/l2.mp3 ton/l3.mp3 ton/h2.mp3 ton/pokal.mp3;und;in Ordnung;noch nicht geprüft
 f:l2.2;Den Kuchen isst keiner.;satz;Lesestimme;ton/l2.mp3;den kuchen ist keiner;in Ordnung;noch nicht geprüft
 w:keiner;keiner;wort;Lesestimme;ton/l2.mp3;keiner;in Ordnung;noch nicht geprüft
 f:l2.3;Was soll er backen?;satz;Lesestimme;ton/l2.mp3;was soll er backen;in Ordnung;noch nicht geprüft
@@ -828,12 +828,12 @@ w:fliegende;fliegende;wort;Lesestimme;ton/l5.mp3;fliegende;in Ordnung;noch nicht
 f:l5.1;Sie flattern durch das Labor.;satz;Lesestimme;ton/l5.mp3;sie flattern durch das labor;in Ordnung;noch nicht geprüft
 w:flattern;flattern;wort;Lesestimme;ton/l5.mp3;flattern;in Ordnung;noch nicht geprüft
 w:durch;durch;wort;Lesestimme;ton/l5.mp3 ton/befehl.mp3;durch;in Ordnung;noch nicht geprüft
-w:labor;Labor;wort;Lesestimme;ton/l5.mp3;labor;in Ordnung;noch nicht geprüft
+w:labor;Labor;wort;Lesestimme;ton/l5.mp3 ton/roboter.mp3;labor;in Ordnung;noch nicht geprüft
 f:l5.2;Einer landet im Kuchen.;satz;Lesestimme;ton/l5.mp3;einer landet im kuchen;in Ordnung;noch nicht geprüft
 w:einer;Einer;wort;Lesestimme;ton/l5.mp3;einer;in Ordnung;noch nicht geprüft
 f:l5.3;Was kann fliegen?;satz;Lesestimme;ton/l5.mp3;was kann fliegen;in Ordnung;noch nicht geprüft
-w:kann;kann;wort;Lesestimme;ton/l5.mp3;kann;in Ordnung;noch nicht geprüft
-w:fliegen;fliegen;wort;Lesestimme;ton/l5.mp3;fliegen;in Ordnung;noch nicht geprüft
+w:kann;kann;wort;Lesestimme;ton/l5.mp3 ton/mini-ufo.mp3;kann;in Ordnung;noch nicht geprüft
+w:fliegen;fliegen;wort;Lesestimme;ton/l5.mp3 ton/mini-ufo.mp3;fliegen;in Ordnung;noch nicht geprüft
 f:h0.0;Das Ufo ist rot.;satz;Lesestimme;ton/h0.mp3;das ufo ist rot;in Ordnung;noch nicht geprüft
 f:h0.1;Was ist rot?;satz;Lesestimme;ton/h0.mp3;was ist rot;in Ordnung;noch nicht geprüft
 f:h1.0;Nilo ist im Ufo.;satz;Lesestimme;ton/h1.mp3;nilo ist im ufo;in Ordnung;noch nicht geprüft
@@ -842,7 +842,7 @@ f:h1.2;Die Banane ist für Oma.;satz;Lesestimme;ton/h1.mp3;die banane ist für o
 f:h1.3;Was ist für Oma?;satz;Lesestimme;ton/h1.mp3;was ist für oma;in Ordnung;noch nicht geprüft
 f:h2.0;Nilo fliegt zum Mond.;satz;Lesestimme;ton/h2.mp3;nilo fliegt zum mond;in Ordnung;noch nicht geprüft
 w:zum;zum;wort;Lesestimme;ton/h2.mp3;zum;in Ordnung;noch nicht geprüft
-w:mond;Mond;wort;Lesestimme;ton/h2.mp3;mond;in Ordnung;noch nicht geprüft
+w:mond;Mond;wort;Lesestimme;ton/h2.mp3 ton/mond.mp3;mond;in Ordnung;noch nicht geprüft
 f:h2.1;Da wohnt ein Tiger.;satz;Lesestimme;ton/h2.mp3;da wohnt ein tiger;in Ordnung;noch nicht geprüft
 w:wohnt;wohnt;wort;Lesestimme;ton/h2.mp3 ton/h4.mp3;wohnt;in Ordnung;noch nicht geprüft
 f:h2.2;Er mag Kuchen und Tee.;satz;Lesestimme;ton/h2.mp3;er mag kuchen und tee;in Ordnung;noch nicht geprüft
@@ -872,7 +872,7 @@ w:regnet;regnet;wort;Lesestimme;ton/h5.mp3;regnet;in Ordnung;noch nicht geprüft
 f:h5.2;Er macht den Mund ganz weit auf.;satz;Lesestimme;ton/h5.mp3;er macht den mund ganz weit auf;in Ordnung;noch nicht geprüft
 w:macht;macht;wort;Lesestimme;ton/h5.mp3;macht;in Ordnung;noch nicht geprüft
 w:mund;Mund;wort;Lesestimme;ton/h5.mp3;mund;in Ordnung;noch nicht geprüft
-w:ganz;ganz;wort;Lesestimme;ton/h5.mp3 ton/befehl.mp3;ganz;in Ordnung;noch nicht geprüft
+w:ganz;ganz;wort;Lesestimme;ton/h5.mp3 ton/mini-ufo.mp3 ton/befehl.mp3;ganz;in Ordnung;noch nicht geprüft
 w:weit;weit;wort;Lesestimme;ton/h5.mp3;weit;in Ordnung;noch nicht geprüft
 f:h5.3;Was fällt vom Himmel?;satz;Lesestimme;ton/h5.mp3;was fällt vom himmel;in Ordnung;noch nicht geprüft
 w:fällt;fällt;wort;Lesestimme;ton/h5.mp3;fellt;bitte anhören;noch nicht geprüft
@@ -885,7 +885,7 @@ b:b1;Sei ein Hase. Hüpfe los!;satz;Lesestimme;ton/befehl.mp3;sei ein hase hüpf
 w:hüpfe;Hüpfe;wort;Lesestimme;ton/befehl.mp3;hüpfe;in Ordnung;noch nicht geprüft
 b:b2;Gehe leise wie Oma.;satz;Lesestimme;ton/befehl.mp3;gehe leise wie oma;in Ordnung;noch nicht geprüft
 w:gehe;Gehe;wort;Lesestimme;ton/befehl.mp3;gehe;in Ordnung;noch nicht geprüft
-w:wie;wie;wort;Lesestimme;ton/befehl.mp3;wie;in Ordnung;noch nicht geprüft
+w:wie;Wie;wort;Lesestimme;ton/roboter.mp3 ton/befehl.mp3;wie;in Ordnung;noch nicht geprüft
 b:b3;Sei eine Rakete. Fliege los!;satz;Lesestimme;ton/befehl.mp3;sei eine rakete fliege los;in Ordnung;noch nicht geprüft
 w:fliege;Fliege;wort;Lesestimme;ton/befehl.mp3;fliege;in Ordnung;noch nicht geprüft
 b:b4;Sei eine Ameise. Krabbele!;satz;Lesestimme;ton/befehl.mp3;sei eine ameise krabbele;in Ordnung;noch nicht geprüft
@@ -911,7 +911,7 @@ w:wand;Wand;wort;Lesestimme;ton/befehl.mp3;wand;in Ordnung;noch nicht geprüft
 b:b13;Tu nur so: Schieß den Ball ins Tor!;satz;Lesestimme;ton/befehl.mp3;tu nur so schiess den ball ins tor;in Ordnung;noch nicht geprüft
 w:schieß;Schieß;wort;Lesestimme;ton/befehl.mp3;schiess;in Ordnung;noch nicht geprüft
 b:b14;Sei ein Affe. Hüpfe auf der Stelle!;satz;Lesestimme;ton/befehl.mp3;sei ein affe hüpfe auf der stelle;in Ordnung;noch nicht geprüft
-w:um;um;wort;Lesestimme;ton/befehl.mp3;um;in Ordnung;noch nicht geprüft
+w:um;um;wort;Lesestimme;ton/mini-ufo.mp3 ton/befehl.mp3;um;in Ordnung;noch nicht geprüft
 w:tisch;Tisch;wort;Lesestimme;ton/befehl.mp3;tisch;in Ordnung;noch nicht geprüft
 b:b15;Sei ein Hund. Lauf auf allen Vieren!;satz;Lesestimme;ton/befehl.mp3;sei ein hund lauf auf allen vieren;in Ordnung;noch nicht geprüft
 w:lauf;Lauf;wort;Lesestimme;ton/befehl.mp3;lauf;in Ordnung;noch nicht geprüft
@@ -1259,3 +1259,203 @@ p:gross;Ein großer Einsatz! Du schaffst das.;ansage;Nilo;ton/satz.mp3;ein gross
 w:Lumi;Lumi;wort;Nilo;ton/satz.mp3;lumi;in Ordnung;noch nicht geprüft
 w:Mafu;Mafu;wort;Nilo;ton/satz.mp3;mafuh;in Ordnung;noch nicht geprüft
 w:Panu;Panu;wort;Nilo;ton/satz.mp3;pano;bitte anhören;noch nicht geprüft
+w:foto;Foto;wort;Nilo;ton/mini-ufo.mp3 ton/befehl.mp3;foto;in Ordnung;noch nicht geprüft
+b:b30;Tu nur so: Mache ein Foto!;satz;Nilo;ton/befehl.mp3;tu nur so mache ein foto;in Ordnung;noch nicht geprüft
+w:mache;Mache;wort;Nilo;ton/befehl.mp3;mache;in Ordnung;noch nicht geprüft
+b:b31;Tu nur so: Iss eine Banane!;satz;Nilo;ton/befehl.mp3;tu nur so ist eine banane;bitte anhören;noch nicht geprüft
+w:iss;Iss;wort;Nilo;ton/befehl.mp3;is;bitte anhören;noch nicht geprüft
+b:b32;Tu nur so: Bade mit Seife!;satz;Nilo;ton/befehl.mp3;tu nur so bayde mit seife;bitte anhören;noch nicht geprüft
+w:bade;Bade;wort;Nilo;ton/befehl.mp3;bade;in Ordnung;noch nicht geprüft
+b:b33;Sei ein Ufo. Fliege leise los!;satz;Nilo;ton/befehl.mp3;sei ein ufo fliege leise los;in Ordnung;noch nicht geprüft
+p:ab_eule-01;Auf der Feuerwache ist heute etwas los. Da ruft doch jemand!;ansage;Nilo;ton/eule.mp3;auf der feuerwache ist heute etwas los da ruft doch jemand;in Ordnung;noch nicht geprüft
+p:ab_eule-02;Die Eule sitzt ganz oben fest. Was macht Nilo jetzt?;ansage;Nilo;ton/eule.mp3;die eule sitzt ganz oben fest was macht nilo jetzt;in Ordnung;noch nicht geprüft
+p:ab_eule-03;Nilo läuft zur Wache. Wie kommt er nach oben?;ansage;Nilo;ton/eule.mp3;nilo läuft zur wache wie kommt er nach oben;in Ordnung;noch nicht geprüft
+p:ab_eule-04;Nilo schaut vorsichtig nach. Wo ist die Eule?;ansage;Nilo;ton/eule.mp3;nilo schaut vorsichtig nach wo ist die eule;in Ordnung;noch nicht geprüft
+p:ab_eule-05;Der Eule geht es gut. Was passiert jetzt?;ansage;Nilo;ton/eule.mp3;der eule geht es gut was passiert jetzt;in Ordnung;noch nicht geprüft
+p:ab_eule;Die Eule ist wieder frei. Danke, dass du geholfen hast!;ansage;Nilo;ton/eule.mp3;die eule ist wieder frei danke dass du geholfen hast;in Ordnung;noch nicht geprüft
+f:eule-01.1.0;Da ist eine Eule.;satz;Nilo;ton/eule.mp3;da ist eine eule;in Ordnung;noch nicht geprüft
+f:eule-01.1.1;Die Eule ist im Turm.;satz;Nilo;ton/eule.mp3;die eule ist im turm;in Ordnung;noch nicht geprüft
+w:turm;Turm;wort;Nilo;ton/eule.mp3;turm;in Ordnung;noch nicht geprüft
+f:eule-01.1.2;Wer ist im Turm?;satz;Nilo;ton/eule.mp3;wer ist im turm;in Ordnung;noch nicht geprüft
+f:eule-01.2.0;Nilo hört eine Eule.;satz;Nilo;ton/eule.mp3;nilo hört eine eule;in Ordnung;noch nicht geprüft
+w:hört;hört;wort;Nilo;ton/eule.mp3;hört;in Ordnung;noch nicht geprüft
+f:eule-01.2.1;Die Eule ist im Turm.;satz;Nilo;ton/eule.mp3;die eule ist im turm;in Ordnung;noch nicht geprüft
+f:eule-01.2.2;Wer ist im Turm?;satz;Nilo;ton/eule.mp3;wer ist im turm;in Ordnung;noch nicht geprüft
+f:eule-02.1.0;Die Eule ruft.;satz;Nilo;ton/eule.mp3;die eule ruft;in Ordnung;noch nicht geprüft
+f:eule-02.1.1;Nilo holt Hilfe.;satz;Nilo;ton/eule.mp3;nilo holt hilfe;in Ordnung;noch nicht geprüft
+w:hilfe;Hilfe;wort;Nilo;ton/eule.mp3;hilfe;in Ordnung;noch nicht geprüft
+f:eule-02.1.2;Was holt Nilo?;satz;Nilo;ton/eule.mp3;was holt nielo;in Ordnung;noch nicht geprüft
+w:eis;Eis;wort;Nilo;ton/eule.mp3;eis;in Ordnung;noch nicht geprüft
+f:eule-02.2.0;Die Eule ruft laut.;satz;Nilo;ton/eule.mp3;die eule ruft laut;in Ordnung;noch nicht geprüft
+f:eule-02.2.1;Nilo holt Hilfe.;satz;Nilo;ton/eule.mp3;nilo holt hilfe;in Ordnung;noch nicht geprüft
+f:eule-02.2.2;Was holt Nilo?;satz;Nilo;ton/eule.mp3;was holt nielo;in Ordnung;noch nicht geprüft
+f:eule-03.1.0;Da ist eine Leiter.;satz;Nilo;ton/eule.mp3;da ist eine leiter;in Ordnung;noch nicht geprüft
+f:eule-03.1.1;Nilo ist auch da.;satz;Nilo;ton/eule.mp3;nilo ist auch da;in Ordnung;noch nicht geprüft
+f:eule-03.1.2;Was ist da?;satz;Nilo;ton/eule.mp3;was ist da;in Ordnung;noch nicht geprüft
+w:wache;Wache;wort;Nilo;ton/eule.mp3;wache;in Ordnung;noch nicht geprüft
+f:eule-03.2.0;Da ist eine Leiter.;satz;Nilo;ton/eule.mp3;da ist eine leiter;in Ordnung;noch nicht geprüft
+f:eule-03.2.1;Nilo ist bei der Wache.;satz;Nilo;ton/eule.mp3;nilo ist bei der wache;in Ordnung;noch nicht geprüft
+w:bei;bei;wort;Nilo;ton/eule.mp3;bei;in Ordnung;noch nicht geprüft
+f:eule-03.2.2;Was ist da?;satz;Nilo;ton/eule.mp3;was ist da;in Ordnung;noch nicht geprüft
+f:eule-04.1.0;Die Eule ist im Nest.;satz;Nilo;ton/eule.mp3;die eule ist im nest;in Ordnung;noch nicht geprüft
+w:nest;Nest;wort;Nilo;ton/eule.mp3;nest;in Ordnung;noch nicht geprüft
+f:eule-04.1.1;Nilo ist leise.;satz;Nilo;ton/eule.mp3;nilo ist leise;in Ordnung;noch nicht geprüft
+f:eule-04.1.2;Wo sitzt die Eule?;satz;Nilo;ton/eule.mp3;wo sitzt die eule;in Ordnung;noch nicht geprüft
+f:eule-04.2.0;Die Eule sitzt im Nest.;satz;Nilo;ton/eule.mp3;die eule sitzt im nest;in Ordnung;noch nicht geprüft
+f:eule-04.2.1;Nilo sieht sie.;satz;Nilo;ton/eule.mp3;nilo siet si;in Ordnung;noch nicht geprüft
+w:sieht;sieht;wort;Nilo;ton/eule.mp3 ton/pokal.mp3 ton/mond.mp3;sieht;in Ordnung;noch nicht geprüft
+f:eule-04.2.2;Wo sitzt die Eule?;satz;Nilo;ton/eule.mp3;wo sitzt die eule;in Ordnung;noch nicht geprüft
+f:eule-05.1.0;Die Eule fliegt los.;satz;Nilo;ton/eule.mp3;die eule fliegt los;in Ordnung;noch nicht geprüft
+f:eule-05.1.1;Nilo ist froh.;satz;Nilo;ton/eule.mp3;nilo ist froh;in Ordnung;noch nicht geprüft
+w:froh;froh;wort;Nilo;ton/eule.mp3 ton/pokal.mp3 ton/mond.mp3;froh;in Ordnung;noch nicht geprüft
+f:eule-05.1.2;Wer fliegt los?;satz;Nilo;ton/eule.mp3;wer fliegt los;in Ordnung;noch nicht geprüft
+p:ab_mini-ufo-01;Nilo hat ein neues Spielzeug. Lies, was es ist!;ansage;Nilo;ton/mini-ufo.mp3;nilo hat ein neues spielzeug lies was es ist;in Ordnung;noch nicht geprüft
+p:ab_mini-ufo-02;Nilo war kurz draußen. Und jetzt ist etwas passiert!;ansage;Nilo;ton/mini-ufo.mp3;nilo war kurz draussen und jetzt ist etwas passiert;in Ordnung;noch nicht geprüft
+p:ab_mini-ufo-03;Oma hat eine Idee. Vielleicht gibt es eine Spur.;ansage;Nilo;ton/mini-ufo.mp3;oma hat eine idee vielleicht gibt es eine spur;in Ordnung;noch nicht geprüft
+p:ab_mini-ufo-04;Ein Hase! Wo steckt er nur?;ansage;Nilo;ton/mini-ufo.mp3;ein hase wo steckt der nur;bitte anhören;noch nicht geprüft
+p:ab_mini-ufo-05;Der Hase will das Ufo behalten. Nilo denkt nach.;ansage;Nilo;ton/mini-ufo.mp3;der hase will das ufo behalten nilo denkt nach;in Ordnung;noch nicht geprüft
+p:ab_mini-ufo-06;Der Hase schaut die Banane an. Ob der Plan klappt?;ansage;Nilo;ton/mini-ufo.mp3;der hase schaut die banane an ob der plan klappt;in Ordnung;noch nicht geprüft
+p:ab_mini-ufo;Das Mini-Ufo ist wieder da. Du hast Nilo geholfen!;ansage;Nilo;ton/mini-ufo.mp3;das miniufo ist wieder da du hast nilo geholfen;in Ordnung;noch nicht geprüft
+f:mini-ufo-01.1.0;Nilo hat ein Ufo.;satz;Nilo;ton/mini-ufo.mp3;nilo hat ein ufo;in Ordnung;noch nicht geprüft
+f:mini-ufo-01.1.1;Das Ufo ist rot.;satz;Nilo;ton/mini-ufo.mp3;das ufo ist rot;in Ordnung;noch nicht geprüft
+f:mini-ufo-01.1.2;Was ist rot?;satz;Nilo;ton/mini-ufo.mp3;was ist rot;in Ordnung;noch nicht geprüft
+f:mini-ufo-01.3.0;Nilo hat ein kleines Ufo.;satz;Nilo;ton/mini-ufo.mp3;nilo hat ein kleines ufo;in Ordnung;noch nicht geprüft
+w:kleines;kleines;wort;Nilo;ton/mini-ufo.mp3;kleines;in Ordnung;noch nicht geprüft
+f:mini-ufo-01.3.1;Das Ufo ist rot.;satz;Nilo;ton/mini-ufo.mp3;das ufo ist rot;in Ordnung;noch nicht geprüft
+f:mini-ufo-01.3.2;Es kann ganz leise fliegen.;satz;Nilo;ton/mini-ufo.mp3;es kann ganz leise fliegen;in Ordnung;noch nicht geprüft
+f:mini-ufo-01.3.3;Was ist rot?;satz;Nilo;ton/mini-ufo.mp3;was ist rot;in Ordnung;noch nicht geprüft
+f:mini-ufo-02.1.0;Das Ufo ist weg.;satz;Nilo;ton/mini-ufo.mp3;das ufo ist weg;in Ordnung;noch nicht geprüft
+f:mini-ufo-02.1.1;Nilo ruft Oma.;satz;Nilo;ton/mini-ufo.mp3;nilo ruft oma;in Ordnung;noch nicht geprüft
+f:mini-ufo-02.1.2;Wen ruft Nilo?;satz;Nilo;ton/mini-ufo.mp3;wen ruft nilo;in Ordnung;noch nicht geprüft
+f:mini-ufo-02.2.0;Oh nein!;satz;Nilo;ton/mini-ufo.mp3;oh nein;in Ordnung;noch nicht geprüft
+f:mini-ufo-02.2.1;Das Ufo ist weg.;satz;Nilo;ton/mini-ufo.mp3;das ufo ist weg;in Ordnung;noch nicht geprüft
+f:mini-ufo-02.2.2;Nilo ruft Oma.;satz;Nilo;ton/mini-ufo.mp3;nilo ruft oma;in Ordnung;noch nicht geprüft
+f:mini-ufo-02.2.3;Wen ruft Nilo?;satz;Nilo;ton/mini-ufo.mp3;wen ruft nilo;in Ordnung;noch nicht geprüft
+f:mini-ufo-02.3.0;Nilo sucht das rote Ufo.;satz;Nilo;ton/mini-ufo.mp3;nilo sucht das rote ufo;in Ordnung;noch nicht geprüft
+w:rote;rote;wort;Nilo;ton/mini-ufo.mp3;rote;in Ordnung;noch nicht geprüft
+f:mini-ufo-02.3.1;Es ist weg!;satz;Nilo;ton/mini-ufo.mp3;es ist weg;in Ordnung;noch nicht geprüft
+f:mini-ufo-02.3.2;Er ruft Oma.;satz;Nilo;ton/mini-ufo.mp3;er ruft oma;in Ordnung;noch nicht geprüft
+f:mini-ufo-02.3.3;Wen ruft Nilo?;satz;Nilo;ton/mini-ufo.mp3;wen ruft nilo;in Ordnung;noch nicht geprüft
+f:mini-ufo-03.1.0;Oma hat ein Foto.;satz;Nilo;ton/mini-ufo.mp3;oma hat ein foto;in Ordnung;noch nicht geprüft
+f:mini-ufo-03.1.1;Auf dem Foto ist ein Hase.;satz;Nilo;ton/mini-ufo.mp3;auf dem foto ist ein hase;in Ordnung;noch nicht geprüft
+f:mini-ufo-03.1.2;Wer ist auf dem Foto?;satz;Nilo;ton/mini-ufo.mp3;wer ist auf dem foto;in Ordnung;noch nicht geprüft
+f:mini-ufo-03.2.0;Oma hat eine Kamera.;satz;Nilo;ton/mini-ufo.mp3;oma hat eine kamera;in Ordnung;noch nicht geprüft
+f:mini-ufo-03.2.1;Auf dem Foto ist ein Hase.;satz;Nilo;ton/mini-ufo.mp3;auf dem foto ist ein hase;in Ordnung;noch nicht geprüft
+f:mini-ufo-03.2.2;Wer ist auf dem Foto?;satz;Nilo;ton/mini-ufo.mp3;wer ist auf dem foto;in Ordnung;noch nicht geprüft
+f:mini-ufo-03.3.0;Oma holt ihre Kamera.;satz;Nilo;ton/mini-ufo.mp3;oma holt ihre kamera;in Ordnung;noch nicht geprüft
+w:ihre;ihre;wort;Nilo;ton/mini-ufo.mp3;ihre;in Ordnung;noch nicht geprüft
+f:mini-ufo-03.3.1;Sie hat ein Foto gemacht.;satz;Nilo;ton/mini-ufo.mp3;sie hat ein foto gemacht;in Ordnung;noch nicht geprüft
+w:gemacht;gemacht;wort;Nilo;ton/mini-ufo.mp3;gemacht;in Ordnung;noch nicht geprüft
+f:mini-ufo-03.3.2;Auf dem Foto ist ein Hase.;satz;Nilo;ton/mini-ufo.mp3;auf dem foto ist ein hase;in Ordnung;noch nicht geprüft
+f:mini-ufo-03.3.3;Wer ist auf dem Foto?;satz;Nilo;ton/mini-ufo.mp3;wer ist auf dem foto;in Ordnung;noch nicht geprüft
+f:mini-ufo-04.1.0;Der Hase ist am Sofa.;satz;Nilo;ton/mini-ufo.mp3;der hase ist am sofa;in Ordnung;noch nicht geprüft
+f:mini-ufo-04.1.1;Da ist das Ufo!;satz;Nilo;ton/mini-ufo.mp3;da ist das ufo;in Ordnung;noch nicht geprüft
+f:mini-ufo-04.1.2;Wo ist der Hase?;satz;Nilo;ton/mini-ufo.mp3;wo ist der hase;in Ordnung;noch nicht geprüft
+f:mini-ufo-04.3.0;Nilo schaut sich um.;satz;Nilo;ton/mini-ufo.mp3;nilo schaut sich um;in Ordnung;noch nicht geprüft
+w:schaut;schaut;wort;Nilo;ton/mini-ufo.mp3;schaut;in Ordnung;noch nicht geprüft
+f:mini-ufo-04.3.1;Der Hase sitzt am Sofa.;satz;Nilo;ton/mini-ufo.mp3;der hase sitzt am sofa;in Ordnung;noch nicht geprüft
+f:mini-ufo-04.3.2;Da ist auch das rote Ufo!;satz;Nilo;ton/mini-ufo.mp3;da ist auch das rote ufo;in Ordnung;noch nicht geprüft
+f:mini-ufo-04.3.3;Wo ist der Hase?;satz;Nilo;ton/mini-ufo.mp3;wo ist der hase;in Ordnung;noch nicht geprüft
+f:mini-ufo-05.1.0;Der Hase hat das Ufo.;satz;Nilo;ton/mini-ufo.mp3;der hase hat das ufo;in Ordnung;noch nicht geprüft
+f:mini-ufo-05.1.1;Nilo hat eine Banane.;satz;Nilo;ton/mini-ufo.mp3;nilo hat eine banane;in Ordnung;noch nicht geprüft
+f:mini-ufo-05.1.2;Was hat Nilo?;satz;Nilo;ton/mini-ufo.mp3;was hat nilo;in Ordnung;noch nicht geprüft
+f:mini-ufo-05.3.0;Der Hase hält das Ufo fest.;satz;Nilo;ton/mini-ufo.mp3;der hase hält das ufo fest;in Ordnung;noch nicht geprüft
+f:mini-ufo-05.3.1;Nilo denkt nach.;satz;Nilo;ton/mini-ufo.mp3;nilo denkt nach;in Ordnung;noch nicht geprüft
+w:denkt;denkt;wort;Nilo;ton/mini-ufo.mp3;denkt;in Ordnung;noch nicht geprüft
+f:mini-ufo-05.3.2;Er hat eine Banane.;satz;Nilo;ton/mini-ufo.mp3;er hat eine banane;in Ordnung;noch nicht geprüft
+f:mini-ufo-05.3.3;Was hat Nilo?;satz;Nilo;ton/mini-ufo.mp3;was hat nilo;in Ordnung;noch nicht geprüft
+f:mini-ufo-06.1.0;Der Hase mag die Banane.;satz;Nilo;ton/mini-ufo.mp3;der hase mag die banane;in Ordnung;noch nicht geprüft
+f:mini-ufo-06.1.1;Nilo hat sein Ufo.;satz;Nilo;ton/mini-ufo.mp3;nilo hat sein ufo;in Ordnung;noch nicht geprüft
+w:sein;sein;wort;Nilo;ton/mini-ufo.mp3;sein;in Ordnung;noch nicht geprüft
+f:mini-ufo-06.1.2;Was hat Nilo nun?;satz;Nilo;ton/mini-ufo.mp3;was hat nilo nun;in Ordnung;noch nicht geprüft
+w:nun;nun;wort;Nilo;ton/mini-ufo.mp3;nun;in Ordnung;noch nicht geprüft
+f:mini-ufo-06.3.0;Der Hase mag die Banane.;satz;Nilo;ton/mini-ufo.mp3;der hase mag die banane;in Ordnung;noch nicht geprüft
+f:mini-ufo-06.3.1;Er gibt das Ufo zurück.;satz;Nilo;ton/mini-ufo.mp3;er gibt das ufo zurück;in Ordnung;noch nicht geprüft
+w:gibt;gibt;wort;Nilo;ton/mini-ufo.mp3;gibt;in Ordnung;noch nicht geprüft
+w:zurück;zurück;wort;Nilo;ton/mini-ufo.mp3;zurück;in Ordnung;noch nicht geprüft
+f:mini-ufo-06.3.2;Nilo hat sein Ufo wieder.;satz;Nilo;ton/mini-ufo.mp3;nilo hat sein ufo wieder;in Ordnung;noch nicht geprüft
+w:wieder;wieder;wort;Nilo;ton/mini-ufo.mp3 ton/pokal.mp3;wieder;in Ordnung;noch nicht geprüft
+f:mini-ufo-06.3.3;Was hat Nilo nun?;satz;Nilo;ton/mini-ufo.mp3;was hat nilo nun;in Ordnung;noch nicht geprüft
+p:ab_mond-01;Es ist Abend im Hangar. Am Himmel leuchtet etwas.;ansage;Nilo;ton/mond.mp3;es ist abend im hangar am himmel leuchtet etwas;in Ordnung;noch nicht geprüft
+p:ab_mond-02;Das Licht blinkt. Wer kann Nilo helfen?;ansage;Nilo;ton/mond.mp3;das licht blinkt wer kann nilo helfen;in Ordnung;noch nicht geprüft
+p:ab_mond-03;Lumi will das Licht auch sehen. Wie kommen die beiden dorthin?;ansage;Nilo;ton/mond.mp3;lumi will das licht auch sehen wie kommen die beiden dorthin;in Ordnung;noch nicht geprüft
+p:ab_mond-04;Die beiden sind gelandet. Wer wartet denn da?;ansage;Nilo;ton/mond.mp3;die beiden sind gelandet wer wartet denn da;in Ordnung;noch nicht geprüft
+p:ab_mond-05;Endlich sind alle zusammen!;ansage;Nilo;ton/mond.mp3;endlich sind alle zusammen;in Ordnung;noch nicht geprüft
+p:ab_mond;Jetzt weißt du, wer das Licht gemacht hat. Es war Panu!;ansage;Nilo;ton/mond.mp3;jetzt weisst du wer das licht gemacht hat es war panu;in Ordnung;noch nicht geprüft
+w:panu;Panu;wort;Nilo;ton/pokal.mp3 ton/mond.mp3;pano;bitte anhören;noch nicht geprüft
+f:mond-01.1.0;Nilo sieht den Mond.;satz;Nilo;ton/mond.mp3;nilo sieht den mond;in Ordnung;noch nicht geprüft
+f:mond-01.1.1;Da ist ein Licht.;satz;Nilo;ton/mond.mp3;da ist ein licht;in Ordnung;noch nicht geprüft
+f:mond-01.1.2;Was sieht Nilo?;satz;Nilo;ton/mond.mp3;was sieht nilo;in Ordnung;noch nicht geprüft
+f:mond-02.1.0;Das Licht ist blau.;satz;Nilo;ton/mond.mp3;das licht ist blau;in Ordnung;noch nicht geprüft
+w:blau;blau;wort;Nilo;ton/mond.mp3;blau;in Ordnung;noch nicht geprüft
+f:mond-02.1.1;Nilo ruft Lumi.;satz;Nilo;ton/mond.mp3;nilo ruft lumi;in Ordnung;noch nicht geprüft
+w:lumi;Lumi;wort;Nilo;ton/mond.mp3;lumi;in Ordnung;noch nicht geprüft
+f:mond-02.1.2;Welche Farbe hat das Licht?;satz;Nilo;ton/mond.mp3;welche farbe hat das licht;in Ordnung;noch nicht geprüft
+w:welche;Welche;wort;Nilo;ton/mond.mp3;welche;in Ordnung;noch nicht geprüft
+w:farbe;Farbe;wort;Nilo;ton/mond.mp3;farbe;in Ordnung;noch nicht geprüft
+w:gelb;gelb;wort;Nilo;ton/mond.mp3;gelb;in Ordnung;noch nicht geprüft
+f:mond-03.1.0;Lumi hat ein Ufo.;satz;Nilo;ton/mond.mp3;lumi hat ein ufo;in Ordnung;noch nicht geprüft
+f:mond-03.1.1;Nilo darf mit.;satz;Nilo;ton/mond.mp3;nilo darf mit;in Ordnung;noch nicht geprüft
+w:darf;darf;wort;Nilo;ton/mond.mp3;darf;in Ordnung;noch nicht geprüft
+f:mond-03.1.2;Was hat Lumi?;satz;Nilo;ton/mond.mp3;was hat lumi;in Ordnung;noch nicht geprüft
+f:mond-04.1.0;Da ist der Mond.;satz;Nilo;ton/mond.mp3;da ist der mond;in Ordnung;noch nicht geprüft
+f:mond-04.1.1;Auf dem Mond ist Panu.;satz;Nilo;ton/mond.mp3;auf dem mond is pano;bitte anhören;noch nicht geprüft
+f:mond-04.1.2;Wer ist auf dem Mond?;satz;Nilo;ton/mond.mp3;wer ist auf dem mond;in Ordnung;noch nicht geprüft
+f:mond-05.1.0;Nilo winkt Panu zu.;satz;Nilo;ton/mond.mp3;nilo winkt panu zu;in Ordnung;noch nicht geprüft
+w:winkt;winkt;wort;Nilo;ton/mond.mp3;winkt;in Ordnung;noch nicht geprüft
+f:mond-05.1.1;Alle sind froh.;satz;Nilo;ton/mond.mp3;alle sind froh;in Ordnung;noch nicht geprüft
+f:mond-05.1.2;Wem winkt Nilo zu?;satz;Nilo;ton/mond.mp3;wem winkt nilo zu;in Ordnung;noch nicht geprüft
+w:wem;Wem;wort;Nilo;ton/mond.mp3;wem;in Ordnung;noch nicht geprüft
+p:ab_pokal-01;In der Arena ist heute ein großes Spiel. Panu ist auch da!;ansage;Nilo;ton/pokal.mp3;in der arena ist heute ein grosses spiel panu ist auch da;in Ordnung;noch nicht geprüft
+p:ab_pokal-02;Das Spiel ist aus. Aber etwas stimmt nicht!;ansage;Nilo;ton/pokal.mp3;das spiel ist aus aber etwas stimmt nicht;in Ordnung;noch nicht geprüft
+p:ab_pokal-03;Nilo und Panu laufen los. Wohin geht es?;ansage;Nilo;ton/pokal.mp3;nilo und panu laufen los wohin geht es;in Ordnung;noch nicht geprüft
+p:ab_pokal-04;Nilo macht die Kiste auf. Was da wohl drin ist?;ansage;Nilo;ton/pokal.mp3;nilo macht die kiste auf was da wohl drin ist;in Ordnung;noch nicht geprüft
+p:ab_pokal-05;Jetzt ist die Freude groß!;ansage;Nilo;ton/pokal.mp3;jetzt ist die freude gross;in Ordnung;noch nicht geprüft
+p:ab_pokal;Der Pokal steht wieder an seinem Platz. Das habt ihr toll gemacht!;ansage;Nilo;ton/pokal.mp3;der pokal steht wieder an seinem platz das habt ihr toll gemacht;in Ordnung;noch nicht geprüft
+f:pokal-01.1.0;Panu hat einen Ball.;satz;Nilo;ton/pokal.mp3;panu hat einen ball;in Ordnung;noch nicht geprüft
+f:pokal-01.1.1;Nilo hat einen Pokal.;satz;Nilo;ton/pokal.mp3;nilo hat einen pokal;in Ordnung;noch nicht geprüft
+f:pokal-01.1.2;Was hat Panu?;satz;Nilo;ton/pokal.mp3;was hat panu;in Ordnung;noch nicht geprüft
+f:pokal-02.1.0;Der Pokal ist weg.;satz;Nilo;ton/pokal.mp3;der pokal ist weg;in Ordnung;noch nicht geprüft
+f:pokal-02.1.1;Panu sieht eine Spur.;satz;Nilo;ton/pokal.mp3;panu sieht eine spur;in Ordnung;noch nicht geprüft
+w:spur;Spur;wort;Nilo;ton/pokal.mp3;spur;in Ordnung;noch nicht geprüft
+f:pokal-02.1.2;Was sieht Panu?;satz;Nilo;ton/pokal.mp3;was sieht pano;bitte anhören;noch nicht geprüft
+f:pokal-03.1.0;Die Spur ist im Sand.;satz;Nilo;ton/pokal.mp3;die spur ist im sand;in Ordnung;noch nicht geprüft
+w:sand;Sand;wort;Nilo;ton/pokal.mp3;sand;in Ordnung;noch nicht geprüft
+f:pokal-03.1.1;Da ist eine Kiste.;satz;Nilo;ton/pokal.mp3;da ist eine kiste;in Ordnung;noch nicht geprüft
+f:pokal-03.1.2;Was ist im Sand?;satz;Nilo;ton/pokal.mp3;was ist im sand;in Ordnung;noch nicht geprüft
+f:pokal-04.1.0;In der Kiste ist der Pokal.;satz;Nilo;ton/pokal.mp3;in der kiste ist der pokal;in Ordnung;noch nicht geprüft
+f:pokal-04.1.1;Nilo ruft Panu.;satz;Nilo;ton/pokal.mp3;nilo ruft pano;bitte anhören;noch nicht geprüft
+f:pokal-04.1.2;Was ist in der Kiste?;satz;Nilo;ton/pokal.mp3;was ist in der kiste;in Ordnung;noch nicht geprüft
+f:pokal-05.1.0;Nilo und Panu sind froh.;satz;Nilo;ton/pokal.mp3;nilo und panu sind froh;in Ordnung;noch nicht geprüft
+f:pokal-05.1.1;Da ist der Pokal!;satz;Nilo;ton/pokal.mp3;da ist der pokal;in Ordnung;noch nicht geprüft
+f:pokal-05.1.2;Was ist wieder da?;satz;Nilo;ton/pokal.mp3;was ist wieder da;in Ordnung;noch nicht geprüft
+p:ab_roboter-01;Im Labor klappert etwas. Wer ist denn da?;ansage;Nilo;ton/roboter.mp3;im labor klappert etwas wer ist denn da;in Ordnung;noch nicht geprüft
+p:ab_roboter-02;Der Roboter ist ganz schmutzig. Was hat er vor?;ansage;Nilo;ton/roboter.mp3;der roboter ist ganz schmutzig was hat er vor;in Ordnung;noch nicht geprüft
+p:ab_roboter-03;Der Roboter will baden! Wer hilft ihm?;ansage;Nilo;ton/roboter.mp3;der roboter will baden wer hilft ihm;in Ordnung;noch nicht geprüft
+p:ab_roboter-04;Der Roboter springt hinein. Wie sieht er jetzt aus?;ansage;Nilo;ton/roboter.mp3;der roboter springt hinein wie sieht er jetzt aus;in Ordnung;noch nicht geprüft
+p:ab_roboter-05;Der Schaum ist weg. Hat es geklappt?;ansage;Nilo;ton/roboter.mp3;der schaum ist weg hat es geklappt;in Ordnung;noch nicht geprüft
+p:ab_roboter;Der Roboter glänzt wieder. Das war gute Arbeit!;ansage;Nilo;ton/roboter.mp3;der roboter glänzt wieder das war gute arbeit;in Ordnung;noch nicht geprüft
+f:roboter-01.1.0;Mafu ist im Labor.;satz;Nilo;ton/roboter.mp3;mafu ist im labor;in Ordnung;noch nicht geprüft
+w:mafu;Mafu;wort;Nilo;ton/roboter.mp3;mafuh;in Ordnung;noch nicht geprüft
+f:roboter-01.1.1;Da ist ein Roboter.;satz;Nilo;ton/roboter.mp3;da ist ein robotar;in Ordnung;noch nicht geprüft
+f:roboter-01.1.2;Wer ist im Labor?;satz;Nilo;ton/roboter.mp3;wer ist im labor;in Ordnung;noch nicht geprüft
+f:roboter-02.1.0;Der Roboter hat einen Plan.;satz;Nilo;ton/roboter.mp3;der roboter hat einen plan;in Ordnung;noch nicht geprüft
+w:plan;Plan;wort;Nilo;ton/roboter.mp3;plan;in Ordnung;noch nicht geprüft
+f:roboter-02.1.1;Er will Seife.;satz;Nilo;ton/roboter.mp3;er will seife;in Ordnung;noch nicht geprüft
+f:roboter-02.1.2;Was will der Roboter?;satz;Nilo;ton/roboter.mp3;was will der roboter;in Ordnung;noch nicht geprüft
+f:roboter-03.1.0;Mafu holt Seife.;satz;Nilo;ton/roboter.mp3;mafu holt seife;in Ordnung;noch nicht geprüft
+f:roboter-03.1.1;Nilo holt eine Wanne.;satz;Nilo;ton/roboter.mp3;nilo holt eine wanne;in Ordnung;noch nicht geprüft
+w:wanne;Wanne;wort;Nilo;ton/roboter.mp3;wanne;in Ordnung;noch nicht geprüft
+f:roboter-03.1.2;Was holt Nilo?;satz;Nilo;ton/roboter.mp3;was holt nielo;in Ordnung;noch nicht geprüft
+f:roboter-04.1.0;Der Roboter ist nass.;satz;Nilo;ton/roboter.mp3;der rohboter ist nass;in Ordnung;noch nicht geprüft
+w:nass;nass;wort;Nilo;ton/roboter.mp3;nas;bitte anhören;noch nicht geprüft
+f:roboter-04.1.1;Da ist viel Schaum.;satz;Nilo;ton/roboter.mp3;da ist viel schaum;in Ordnung;noch nicht geprüft
+w:schaum;Schaum;wort;Nilo;ton/roboter.mp3;schaum;in Ordnung;noch nicht geprüft
+f:roboter-04.1.2;Wie ist der Roboter?;satz;Nilo;ton/roboter.mp3;wie ist der roboter;in Ordnung;noch nicht geprüft
+f:roboter-05.1.0;Der Roboter ist sauber.;satz;Nilo;ton/roboter.mp3;der roboter ist sauber;in Ordnung;noch nicht geprüft
+f:roboter-05.1.1;Mafu lacht.;satz;Nilo;ton/roboter.mp3;mafu lacht;in Ordnung;noch nicht geprüft
+f:roboter-05.1.2;Wer lacht?;satz;Nilo;ton/roboter.mp3;wer lacht;in Ordnung;noch nicht geprüft
+p:bib_kap;Hier sind die Kapitel. Du kannst weiterlesen, oder ein Kapitel noch einmal lesen.;ansage;Nilo;ton/satz.mp3;hier sind die kapitel du kannst weiterlesen oder ein kapitel noch einmal lesen;in Ordnung;noch nicht geprüft
+p:antwort;Lies die Frage und die Wörter. Welches Wort passt?;ansage;Nilo;ton/satz.mp3;lies die frage und die wörter welches wort passt;in Ordnung;noch nicht geprüft
+p:k_bib_kap;Welches Kapitel?;ansage;Nilo;ton/satz.mp3;welches kapitel;in Ordnung;noch nicht geprüft
+p:k_antwort;Welches Wort passt?;ansage;Nilo;ton/satz.mp3;welches wort passt;in Ordnung;noch nicht geprüft

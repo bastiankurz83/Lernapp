@@ -334,3 +334,17 @@ body[data-fokus=an] .kind .mitte{animation:none;background:#f3f5f7}body[data-fok
 .tz [data-a=pause]{width:auto;padding:0 12px;font-size:16px}
 button.sil{min-width:46px}
 @media(max-height:700px){.hoerbild{min-height:70px}}@media(max-width:400px){.freunde{gap:4px}.freunde button{min-width:74px}.freunde .freund{width:74px}.reihe.fest .hoer.nur{width:52px;padding:0}}
+
+/* ---------- Phase C: Abenteuer ---------- */
+.kap{margin:0;font-size:clamp(23px,6vw,32px);line-height:1.2;text-align:center;letter-spacing:.02em}.kap small{display:block;font-size:17px;font-weight:400;color:#445264}
+.kap .silb .a,.kapitel .silb .a,.ab .silb .a{color:var(--blau)}.kap .silb .b,.kapitel .silb .b,.ab .silb .b{color:var(--rot);opacity:1}
+.kpunkte{display:flex;gap:6px;justify-content:center;min-height:34px}.kpunkte img{width:34px;height:34px}
+.ende{display:block;width:100%;max-width:560px;aspect-ratio:16/9;object-fit:contain;border-radius:12px;background:#e6ebf1}
+.abliste{display:grid;gap:10px;width:100%;max-width:620px}.karte.ab{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:14px;min-height:84px;padding:8px 14px;text-align:left;font-size:21px;line-height:1.25}
+.ab small{display:block;font-size:17px;font-weight:400;color:#445264}.ab .ende{width:104px}.ab .foto,.ab .foto .pic{width:72px;height:72px;margin:auto}.ab>i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--akzent);margin:auto}.ab>i svg{width:36px;height:36px}
+.kapitel .karte{display:flex;align-items:center;gap:14px;min-height:60px;padding:6px 16px;font-size:21px;text-align:left}.kapitel b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--akzent);display:grid;place-items:center;font-size:19px}
+.antw .karte{padding:8px 4px}.antw .wort{font-size:clamp(22px,6.4vw,36px)}.antw .karte.dran{outline:4px solid var(--akzent)}
+@media(max-width:360px){.karte.ab{grid-template-columns:76px 1fr;gap:8px;padding:8px;font-size:18px}.ab .ende{width:76px}}
+.kapzeile{margin:0;padding:7px 14px;font-size:18px;line-height:1.25;background:#fff;border-bottom:2px solid #0002}.kapzeile .silb .a{color:var(--blau)}.kapzeile .silb .b{color:var(--rot);opacity:1}
+@media(max-height:700px){.kapzeile{padding:3px 14px;font-size:16px}.kap{font-size:22px}.kap small{font-size:15px}.kpunkte{min-height:26px}.kpunkte img{width:26px;height:26px}}
+.kpunkte .aus{opacity:.35;filter:grayscale(1)}@media(max-width:400px){.reihe.fest{gap:10px 7px}.reihe.fest .hoer:not(.nur){padding:6px 12px;font-size:19px}}

@@ -1,5 +1,57 @@
 # Änderungsbericht
 
+## Phase C: Nilos Abenteuer (Dezember 2026)
+
+### Neu für das Kind
+
+- Fünf fortlaufende Abenteuer mit zusammen 26 Kapiteln. Jeder Einsatz mit Geschichte erzählt das nächste Kapitel.
+- Zuerst kommt „Das verschwundene Mini-Ufo“ mit 6 Kapiteln, egal an welchem Ort. Danach hat jeder Ort sein eigenes Abenteuer mit 5 Kapiteln: die Eule im Turm (Feuerwache), der verschwundene Pokal (Arena), der Roboter im Labor und ein Freund auf dem Mond (Hangar).
+- Vor dem Text stehen bis zu drei wichtige Wörter in Silben. Sie kommen möglichst auch in den Übungen davor vor.
+- Nach der Frage folgt eine kleine Vorschau auf das nächste Kapitel. Das Titelbild zeigt sich erst nach dem letzten Kapitel, weil es die Lösung verrät.
+- Gibt es zu den Antworten keine Bilder, stehen Wörter zur Wahl. „Antworten hören“ liest sie vor.
+- In der Bibliothek darf das Kind weiterlesen und Kapitel wiederholen, ohne Einsatz und ohne Marken.
+- Kommt ein Freund in der Geschichte vor, den das Kind noch nicht kennt, liest es vorher seinen Namen.
+
+### Neu für Eltern
+
+- Der Lernstand zeigt, wie weit jedes Abenteuer gelesen ist.
+- „Mehr“, „Einzelnes löschen“: alle Abenteuer von vorn beginnen.
+
+### Abweichungen von der Vorlage
+
+- „Mofa“ heißt überall „Mafu“, wie in Phase B.
+- „Was will er?“ heißt jetzt „Was will der Roboter?“, damit klar ist, wer gemeint ist.
+- Kapiteltitel und Vorschauen der Abenteuer 2 bis 5 sind neu, in der Vorlage gab es keine.
+- Zu jedem Kapitel des Mini-Ufos gibt es zusätzlich eine etwas längere Fassung ab Lesestufe 3. Handlung und Frage bleiben gleich.
+
+### Auch geändert
+
+- Dieselbe Aufgabe mischt ihre Antworten nach dem Neuladen gleich. Neu laden hilft also nicht beim Raten.
+- Vier neue Befehle, zum Beispiel „Tu nur so: Mache ein Foto!“.
+
+### Gespeicherte Daten
+
+`lesewache1` und alle alten Felder bleiben, `schema` ist jetzt 4. Vor der ersten Umstellung wird der alte Stand als `lesewache1-vor-c` abgelegt. Neu sind:
+
+- `abenteuer`: je Abenteuer die Version und die gelesenen Kapitel mit Anzahl, erstem Tag und Art der Lösung. Das hängt nicht am Einsatz. Ein neuer Einsatz setzt die Geschichte nicht zurück.
+- im Einsatz: `kap`, das Kapitel, zu dem er gehört
+
+`funk` zählt weiter nur die einzelnen Geschichten.
+
+### Zurück zur Fassung aus Phase B
+
+Den vorigen Commit bei GitHub wiederherstellen und in `sw.js` die Nummer auf 10 erhöhen. Vorher den laufenden Einsatz beenden. Die alte Fassung ignoriert `abenteuer`.
+
+### Prüfen
+
+`node pruefung/phase_c.js 8123` testet Abenteuer, Fortschritt und Bibliothek. `pruefe.js` prüft jedes Kapitel: eindeutige Nummern, drei verschiedene Antworten, richtige Antwort in jeder Fassung im Text, Aufnahmen, Silben und Bilder.
+
+### Noch von einem Menschen zu prüfen
+
+- Die neuen Aufnahmen anhören, siehe `pruefung/HOERLISTE.md`
+- Ob Länge und Schwierigkeit der Kapitel zum Kind passen
+- Safari auf dem Gerät des Kindes, getestet wurde nur Chromium
+
 ## Phase B: Lernlogik, Lesehilfen, Freunde, Elternbereich (Dezember 2026)
 
 ### Bestandsaufnahme

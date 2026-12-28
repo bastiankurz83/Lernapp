@@ -94,12 +94,13 @@ function taufe() { // Name und Farbe
 
 // ---------- Einsatzbesprechung ----------
 const SCHRITT = { befehl: ['lauf', 'Lies und mach'], laut: ['ohr', 'Laut-ra-dar'], zwilling: ['lupe', 'Ge-nau le-sen'], echo: ['buch', 'Noch mal le-sen'], wahl: ['zwei', 'Du be-stimmst'], sprung: ['hops', 'Sil-ben hüp-fen'], loeschen: ['tropfen', 'Feu-er lö-schen'], koenig: ['krone', 'Kö-nig fin-den'], bauen: ['bau', 'Wort bau-en'], diktat: ['stift', 'Lauf-dik-tat'], funk: ['funk', 'Funk-spruch le-sen'], elf: ['ball', 'Elf-me-ter'] };
-const einsatzkarte = (m, k = '') => `<div class="ekarte ${k}"><header><b>Einsatz ${m.nr ?? S.einsaetze + 1}</b><span>${silben(ORTE[m.ort])}</span></header><ol>${m.plan.map((s, i) => `<li style="--i:${i}" class="${i < m.i ? 'erledigt' : ''}"><i>${I[SCHRITT[s.t][0]]()}</i>${silben(SCHRITT[s.t][1])}<em>${B.haken()}</em></li>`).join('')}</ol>${k ? '<strong class="stempel">Geschafft</strong>' : ''}</div>`;
+const kapZeile = m => { const k = KAPITEL.find(k => k.id === m.kap); return k ? `<p class="kapzeile"><b>${m.plan.some(s => s.t === 'funk') ? '' : 'Üben für '}Kapitel ${k.nr}</b> ${silben(k.titel)}</p>` : ''; };
+const einsatzkarte = (m, k = '') => `<div class="ekarte ${k}"><header><b>Einsatz ${m.nr ?? S.einsaetze + 1}</b><span>${silben(ORTE[m.ort])}</span></header>${kapZeile(m)}<ol>${m.plan.map((s, i) => `<li style="--i:${i}" class="${i < m.i ? 'erledigt' : ''}"><i>${I[SCHRITT[s.t][0]]()}</i>${silben(SCHRITT[s.t][1])}<em>${B.haken()}</em></li>`).join('')}</ol>${k ? '<strong class="stempel">Geschafft</strong>' : ''}</div>`;
 function briefing(ort) {
   let art = UMFANG[S.umfang] ? S.umfang : 'voll'; const plaene = Object.fromEntries(Object.keys(UMFANG).map(k => [k, macheEinsatz(k, ort)]));
   kleide(ort); zeige(`<section class="raum besprechung"><div class="szene"></div><div class="rkopf"><button class="rund" id="heim" aria-label="Zurück">${B.haus()}</button><h1>Einsatzbesprechung</h1><button class="rund" id="ansage" aria-label="Vorlesen">${B.ton()}</button></div><div class="tisch">${figur(ort, 'winkt')}<div class="karten">${einsatzkarte(plaene[art])}<div class="umfang" role="group" aria-label="Wie groß soll der Einsatz sein?">${Object.entries(UMFANG).map(([k, [n, z]]) => `<button class="neben" id="${k}" aria-pressed="${k === art}">${n}<small>${z} ${z > 1 ? 'Aufgaben' : 'Aufgabe'}</small></button>`).join('')}</div><button class="alarm" id="los">Los!</button></div></div></section>`);
   Buehne.zeige($('.szene'), ort, inhalt(ort), { von: { z: 1.05, x: .5, y: .5 }, kamera: { z: 1.35, x: .5, y: .45 } }); $('#heim').onclick = () => heim();
-  $('#ansage').onclick = () => sprich('m_' + ort); sprich('m_' + ort);
+  const worum = plaene.voll.kap ? 'ab_' + plaene.voll.kap : 'm_' + ort; $('#ansage').onclick = () => sprich(worum); sprich(worum);
   Object.keys(UMFANG).forEach(k => $('#' + k).onclick = () => { art = k; Object.keys(UMFANG).forEach(x => $('#' + x).setAttribute('aria-pressed', x === k)); $('.ekarte').outerHTML = einsatzkarte(plaene[k]); Klang.tipp(); sprich({ mini: 'mini', kurz: 'kurz', voll: 'gross' }[k]); });
   $('#los').onclick = () => { S.mission = plaene[art]; if (S.halb) { S.mission.halb = 1; S.halb = 0; } S.nochmal = false; S.ort = ort; sichere(); alarm(() => einsatz()); };
 }
@@ -171,7 +172,7 @@ async function schuss(e) { // Ball fliegt ins Tor. Tippen ins Netz bestimmt die 
   b.remove(); Buehne.verstecke('ball', false); zustand.schuss = false;
 }
 function tafelbild(c, p) { // echte Zahlen aus dem Lernstand auf der Anzeigetafel
-  const x = p.x + p.w * .13, y = p.y + p.h * .33, w = p.w * .74, h = p.h * .46, S4 = [['EINSÄTZE', S.einsaetze], ['WÖRTER GELESEN', sichereWoerter('l').length], ['TEXTE', Object.values(S.funk).reduce((a, b) => a + b, 0)], ['TORE', S.tore || 0]], k = (zustand.seite || 0) % 2 * 2;
+  const x = p.x + p.w * .13, y = p.y + p.h * .33, w = p.w * .74, h = p.h * .46, S4 = [['EINSÄTZE', S.einsaetze], ['WÖRTER GELESEN', sichereWoerter('l').length], ['TEXTE', Object.values(S.funk).reduce((a, b) => a + b, 0) + KAPITEL.reduce((a, k) => a + (kapStand(k)?.n || 0), 0)], ['TORE', S.tore || 0]], k = (zustand.seite || 0) % 2 * 2;
   c.save(); c.textAlign = 'center'; c.shadowColor = '#ffb020'; c.shadowBlur = 14;
   S4.slice(k, k + 2).forEach(([t, n], i) => { const m = x + w * (.25 + i * .5); c.fillStyle = '#ffd36b'; c.font = `700 ${h * .19}px Andika,sans-serif`; c.fillText(t, m, y + h * .24, w * .47); c.fillStyle = '#fff3cf'; c.font = `700 ${h * .62}px Andika,sans-serif`; c.fillText(n, m, y + h * .86, w * .45); });
   c.shadowBlur = 0; c.fillStyle = '#ffd36b66'; c.fillRect(x + w / 2 - 1, y + 4, 2, h - 4); c.fillStyle = '#0003'; for (let i = 0; i < h; i += 4) c.fillRect(x, y + i, w, 1.4); c.restore();

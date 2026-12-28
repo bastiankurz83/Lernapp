@@ -86,7 +86,7 @@ Object.assign(ue, {
       rahmen(['befehl', 'haken'], `<div class="funk befehl">${textHTML(b.text)}</div>${figur(S.mission?.ort || S.ort, 'jubelt', 'stehend')}<div class="reihe"><button class="hoer" id="hoer">${B.ton()} Vorlesen</button>${haken('Gemacht!', 'spaeter')}</div><button class="neben rand" id="sitz">Im Sitzen</button>`, nr > 0);
       $('#hoer').onclick = () => { hilfeAn(); sprich(() => mitlesen($('.satz'), 'b:' + b.id, b.text)); }; $('#sitz').onclick = () => tipp('sitz');
       antippbar(hilfeAn); danach(5000, () => $('#ok')?.classList.remove('spaeter')); await klick('#ok');
-      const opt = misch([w, ...andere(w, wieviele('l') - 1)]);
+      platzDa(); const opt = misch([w, ...andere(w, wieviele('l') - 1)]);
       rahmen(['waswars'], `<div class="funk befehl" id="z"></div>${bildWahl(opt.map(o => o.bild))}`);
       const zeigB = () => { $('#z').innerHTML = textHTML(b.text); antippbar(); }, vor = () => mitlesen($('#z .satz'), 'b:' + b.id, b.text);
       const art = await auswahl(opt.indexOf(w), { eins: () => { zeigB(); tipp('tipp_text'); }, zwei: () => { zeigB(); tipp('befehl2', '', vor); }, drei: () => { zeigB(); tipp('zusammen', '', vor); } });
@@ -95,14 +95,14 @@ Object.assign(ue, {
   },
   // Noch mal lesen: Eine bekannte Geschichte wird ein zweites Mal vorgelesen. Wiederholtes Lesen macht flüssiger.
   async echo([id]) {
-    if (platzDa()) return; const g = GESCHICHTEN.find(x => x.id === id) || GESCHICHTEN[0], saetze = g.zeilen.slice(0, -1); if (AC) await nurJetzt(ladeText(g.id));
+    if (platzDa()) return; const g = textVon(id) || GESCHICHTEN[0], saetze = g.zeilen.slice(0, -1); if (AC) await nurJetzt(ladeText(g.ton || g.id));
     const wie = misch([['🦁', 'laut wie ein Lö-we'], ['🐞', 'lei-se wie ein Kä-fer'], ['🤖', 'wie ein Ro-bo-ter'], ['👵', 'wie O-ma']]).slice(0, 3);
     rahmen(['echo'], `<div class="wahl arten" style="--n:3">${wie.map(([b, t]) => `<button class="karte bildk">${B.pic(b)}${silben(t)}</button>`).join('')}</div>`);
     const i = await nurJetzt(new Promise(r => $$('.karte').forEach((e, i) => e.onclick = () => r(i))));
     rahmen(['echo2', 'haken'], `<div class="funk echo ${ohneFarbe(true)}"><b class="art">${B.pic(wie[i][0])} ${silben(wie[i][1])}</b>${saetze.map(z => textHTML(z)).join('')}</div><div class="reihe">${leserHTML('Vorlesen')}${haken('Gelesen', 'spaeter')}</div>`);
     let geholfen = false; const gh = () => { geholfen = true; }; antippbar(gh); $('#hoer').addEventListener('click', gh); leser(...saetze.map((z, j) => () => mitlesen($$('.satz')[j], `f:${g.id}.${j}`, z)));
     danach(1500 + saetze.join(' ').split(' ').length * 450, () => $('#ok')?.classList.remove('spaeter')); await klick('#ok');
-    buche('t', 'echo', g.id, geholfen ? 'hilfe' : 'gelesen'); S.funk[g.id] = (S.funk[g.id] || 0) + 1; S.letzte = (S.letzte || []).filter(x => x !== g.id); erledigt(1); await lob(); await ausklang(250);
+    buche('t', 'echo', g.id, geholfen ? 'hilfe' : 'gelesen'); zaehleText(g); S.letzte = (S.letzte || []).filter(x => x !== g.id); erledigt(1); await lob(); await ausklang(250);
   }
 });
 // "Du bestimmst": zwei Übungen zur Wahl. Danach steht die gewählte fest im Plan.
@@ -117,19 +117,21 @@ async function bestimme(m) {
 const UMFANG = { mini: ['Mini', 1], kurz: ['Kurz', 3], voll: ['Groß', 5] };
 function macheEinsatz(art, ort = S.ort) {
   const lies = w => !w.eigen, kurz = w => [...w.id].length <= 4 + S.stufeS * 1.4, voll = art === 'voll', nr = S.einsaetze, n = voll ? 4 : art === 'kurz' ? 3 : 2, weg = []; // weg: kein Wort zweimal im Einsatz
-  const nimm = (n, f, darf) => { const l = waehle(n, f, darf, weg); weg.push(...l); return l; };
-  const befehle = misch(BEFEHLE.filter(b => b.stufe <= S.stufe && (b.leise || S.bewegung !== 'leise'))).sort((a, b) => (S.funk[a.id] || 0) - (S.funk[b.id] || 0) || b.stufe - a.stufe);
+  const K = naechstesKapitel(ort), text = K ? kapitelText(K).id : naechsterText(ort), thema = K ? K.ueben.map(x => x.replace(/-/g, '')).filter(id => WOERTER.some(w => w.id === id)) : [];
+  // Wörter aus dem nächsten Kapitel kommen zuerst, aber nur, wenn sie zur Stufe und zur Übung passen
+  const nimm = (n, f, darf = () => true) => { const vor = thema.filter(id => !weg.includes(id) && wort(id).stufe <= stufeVon(f) && darf(wort(id))).slice(0, n > 2 ? 2 : 1), l = misch([...vor, ...(n > vor.length ? waehle(n - vor.length, f, darf, [...weg, ...vor]) : [])]); weg.push(...l); return l; };
+  const befehle = misch(BEFEHLE.filter(b => b.stufe <= S.stufe && (b.leise || S.bewegung !== 'leise'))).sort((a, b) => (S.funk[a.id] || 0) - (S.funk[b.id] || 0) || b.stufe - a.stufe); if (K?.mach) befehle.sort((a, b) => (b.id === K.mach) - (a.id === K.mach));
   const LESEN = { zwilling: () => ({ t: 'zwilling', w: nimm(n, 'l', w => !!ZWILLINGE[w.id]) }), elf: () => ({ t: 'elf', w: nimm(n, 'l', lies) }), loeschen: () => ({ t: 'loeschen', w: nimm(n, 'l', w => lies(w) && hoerbar(w).length > 0) }) };
   const SCHREIBEN = { koenig: () => ({ t: 'koenig', w: nimm(2, 's', w => w.silben.every(s => VOKAL.test(s))) }), bauen: () => ({ t: 'bauen', w: nimm(2, 's', w => w.silben.length > 1) }), diktat: () => ({ t: 'diktat', w: nimm(1, 's', kurz) }), sprung: () => ({ t: 'sprung', w: nimm(1, 'l') }) };
-  const zwei = (q, l) => ({ t: 'wahl', w: [], o: l[nr % l.length].map(k => q[k]()) });
+  const zwei = (q, l) => { const vorher = weg.length, neu = [], o = l[nr % l.length].map(k => { const s = q[k](); neu.push(...weg.splice(vorher)); return s; }); weg.push(...neu); return { t: 'wahl', w: [], o }; }; // nur eine von beiden wird gespielt
   const lesen = () => zwei(LESEN, [['zwilling', 'elf'], ['zwilling', 'loeschen'], ['elf', 'loeschen']]);
-  const packe = plan => ({ art, ort, plan: plan.map(s => s.t !== 'wahl' ? s : (o => o.length > 1 ? { ...s, o } : o[0])(s.o.filter(x => x.w.length))).filter(s => s && (s.t === 'wahl' || s.w.length)), i: 0, j: 0, nr: S.einsaetze + 1, tag: tagText() }); // Station ohne passende Wörter fällt weg
-  if (art === 'mini') return packe([nr % 2 ? { t: 'funk', w: [naechsterText(ort)] } : lesen()]);
+  const packe = plan => ({ art, ort, ...(K ? { kap: K.id } : {}), plan: plan.map(s => s.t !== 'wahl' ? s : (o => o.length > 1 ? { ...s, o } : o[0])(s.o.filter(x => x.w.length))).filter(s => s && (s.t === 'wahl' || s.w.length)), i: 0, j: 0, nr: S.einsaetze + 1, tag: tagText() }); // Station ohne passende Wörter fällt weg
+  if (art === 'mini') return packe([nr % 2 ? { t: 'funk', w: [text] } : lesen()]);
   const plan = [{ t: 'befehl', w: befehle.slice(0, voll ? 2 : 1).map(b => b.id) }];
   if (voll || nr % 2 === 0) plan.push({ t: 'laut', w: macheLaut(voll ? 4 : 3) });
   if (voll || nr % 2) plan.push(lesen());
   if (voll) plan.push(nr % 2 && S.letzte?.length ? { t: 'echo', w: [S.letzte[0]] } : zwei(SCHREIBEN, [['bauen', 'diktat'], ['koenig', 'diktat'], ['sprung', 'bauen'], ['koenig', 'bauen']]));
-  plan.push({ t: 'funk', w: [naechsterText(ort)] });
+  plan.push({ t: 'funk', w: [text] });
   return packe(plan);
 }
 

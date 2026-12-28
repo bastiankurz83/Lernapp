@@ -10,10 +10,11 @@ const leer = () => ({
     { id: 5, bild: '🔧', name: 'Zusammen bauen', preis: 4 }, { id: 6, bild: '🍕', name: 'Essen aussuchen', preis: 6 }, { id: 7, bild: '🚒', name: 'Ausflug aussuchen', preis: 16 }],
   eigene: [], bewegung: 'normal', mission: null, spielOffen: false, eingeloest: [], begruesst: false, mikro: null, funk: {},
   bau: [], ort: 'wache', name: '', farbe: 'gelb', klang: true, ruhig: false, socken: 0, tore: 0,
-  g: {}, letzte: [], check: [], probe: 0, farben: 'auto', tempo: 'normal', proTag: 3, plaudern: 'normal', gesagt: [], ansagen: {}, geraet: '', gehoert: {}, tonStand: '', schema: 3, neben: [], diagnose: false,
+  g: {}, letzte: [], check: [], probe: 0, farben: 'auto', tempo: 'normal', proTag: 3, plaudern: 'normal', gesagt: [], ansagen: {}, geraet: '', gehoert: {}, tonStand: '', schema: 4, neben: [], diagnose: false,
   // seit Phase B: Schreibstufe, feste Stufen, ausführlicher Verlauf, Trainingswörter, Freunde, Leseansicht
   stufeS: 1, fest: { l: false, s: false }, abNr: { l: 0, s: 0 }, pnr: 0, prot: [], training: {}, freunde: {}, echeck: [], probeErg: null,
-  fokus: false, umfang: 'voll', fenster: 'aus', fensterArt: 'satz', schrift: 'andika', groesse: 'normal', zeile: 'normal', boegen: true
+  fokus: false, umfang: 'voll', fenster: 'aus', fensterArt: 'satz', schrift: 'andika', groesse: 'normal', zeile: 'normal', boegen: true,
+  abenteuer: {} // seit Phase C: { Abenteuer-ID: { v: Version, kap: { Kapitel-ID: { n, tag, art } } } }, unabhängig vom laufenden Einsatz
 });
 let S = leer(), speicherOk = true;
 // Prüft einen Spielstand und ergänzt, was fehlt. Unbekannte Felder bleiben stehen, nichts wird gelöscht.
@@ -21,18 +22,19 @@ function pruefeStand(n) {
   if (!n || typeof n !== 'object' || n.v !== 1) throw new Error('kein Spielstand'); const l = leer(), s = Object.assign(leer(), n);
   for (const k in l) { if (Array.isArray(l[k]) !== Array.isArray(s[k]) || (l[k] && typeof l[k] === 'object' && (!s[k] || typeof s[k] !== 'object'))) s[k] = l[k]; if (typeof l[k] === 'number' && !Number.isFinite(s[k])) s[k] = l[k]; }
   if (n.stufeS === undefined) s.stufeS = s.stufe; // vorher gab es nur eine Stufe
-  for (const k of ['stufe', 'stufeS']) s[k] = Math.max(1, Math.min(5, Math.round(s[k]))); s.schema = 3; const m = s.mission; if (m && (!Array.isArray(m.plan) || !m.plan.length || !Number.isInteger(m.i) || m.i < 0 || m.plan.some(x => !x || (x.t !== 'wahl' && !ue[x.t]) || !Array.isArray(x.w)))) s.mission = null; return s;
+  for (const k of ['stufe', 'stufeS']) s[k] = Math.max(1, Math.min(5, Math.round(s[k]))); s.schema = 4; const m = s.mission; if (m && (!Array.isArray(m.plan) || !m.plan.length || !Number.isInteger(m.i) || m.i < 0 || m.plan.some(x => !x || (x.t !== 'wahl' && !ue[x.t]) || !Array.isArray(x.w)))) s.mission = null; return s;
 }
 function lade() {
   let t = null; try { t = localStorage.getItem(SCHLUESSEL); } catch { speicherOk = false; } if (!t) return;
-  try { const n = JSON.parse(t); if (n.schema === undefined && !localStorage.getItem(SCHLUESSEL + '-vorher')) try { localStorage.setItem(SCHLUESSEL + '-vorher', t); } catch { /* kein Platz */ } if (n.schema === 2 && !localStorage.getItem(SCHLUESSEL + '-vor-b')) try { localStorage.setItem(SCHLUESSEL + '-vor-b', t); } catch { /* kein Platz */ } S = pruefeStand(n); } // Kopie vom Stand vor der Umstellung
+  try { const n = JSON.parse(t); if (n.schema === undefined && !localStorage.getItem(SCHLUESSEL + '-vorher')) try { localStorage.setItem(SCHLUESSEL + '-vorher', t); } catch { /* kein Platz */ } for (const [nr, name] of [[2, '-vor-b'], [3, '-vor-c']]) if (n.schema === nr && !localStorage.getItem(SCHLUESSEL + name)) try { localStorage.setItem(SCHLUESSEL + name, t); } catch { /* kein Platz */ } S = pruefeStand(n); } // Kopie vom Stand vor der Umstellung
   catch { try { localStorage.setItem(SCHLUESSEL + '-defekt', t); } catch { /* egal */ } } // unlesbaren Stand aufheben statt überschreiben
 }
 function sichere() { try { localStorage.setItem(SCHLUESSEL, JSON.stringify(S)); speicherOk = true; } catch { speicherOk = false; } }
 
 const tagText = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const zufall = n => Math.floor(Math.random() * n);
+let wuerfel = Math.random;
+const zufall = n => Math.floor(wuerfel() * n);
 const misch = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = zufall(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const eins = a => a[zufall(a.length)];
 
@@ -140,7 +142,11 @@ function satzTreffer(texte, woerter) {
 
 // ---------- Zwischenstand ----------
 // Jede fertige Aufgabe einer Station ist sofort gespeichert. Nach Pause oder Neuladen geht es mit der nächsten weiter.
-const platzDa = () => (frei || S.mission)?.j || 0;
+// Dieselbe Aufgabe würfelt immer gleich: Auch nach dem Neuladen stehen die Antworten an derselben Stelle.
+function saat(t) { let h = 2166136261; for (const c of t) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => { h = h + 0x6D2B79F5 | 0; let x = Math.imul(h ^ h >>> 15, 1 | h); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }
+function platzDa() {
+  const m = frei || S.mission, j = m?.j || 0; if (m?.nr) { wuerfel = saat(`${m.nr}|${m.i}|${j}|${m.plan[m.i]?.w.join()}`); queueMicrotask(() => { wuerfel = Math.random; }); } return j;
+}
 function erledigt(n, z) { const m = frei || S.mission; if (!m) return; m.j = n; if (z) m.z = z; sichere(); }
 // Silben, die einzeln gesprochen eindeutig klingen (dritter Wert in verz.silben = zu kurz oder undeutlich)
 const hoerbar = w => w.silben.map((s, i) => i).filter(i => w.silben[i].length > 1 && !/^ck/i.test(w.silben[i]) && !verz.silben[w.id]?.[i]?.[2]);
@@ -238,7 +244,7 @@ async function lesen(w, geholfen) {
     if (wie === 'gut') return merke(w, 'l', geholfen ? 'hilfe' : 'selbst', 'lesen');
     if (wie !== 'bild') return nebenbei('lesen', w.id, unklar ? 'unsicher' : 'gelesen'); // zählt als geübt, nicht als Fehler
   }
-  if (!w.bild) return;
+  if (!w.bild) return; platzDa();
   const opt = misch([w, ...andere(w, wieviele('l') - 1)]);
   rahmen(['bild'], `${wortHTML(w)}${bildWahl(opt.map(o => o.bild))}`);
   merke(w, 'l', mitH(await auswahl(opt.indexOf(w), wortHilfe(w)), geholfen), 'lesen');
@@ -309,7 +315,7 @@ const ue = {
   async koenig(ids) {
     for (const [nr, id] of ids.entries()) {
       if (nr < platzDa()) continue; const w = wort(id), mitE = w.silben.length - 1, letzte = w.silben[mitE].match(VOKAL)?.[0].toLowerCase();
-      const i = letzte === 'e' && mitE && Math.random() < .7 ? mitE : zufall(w.silben.length), t = w.silben[i], m = t.match(VOKAL), k = m[0];
+      const i = letzte === 'e' && mitE && wuerfel() < .7 ? mitE : zufall(w.silben.length), t = w.silben[i], m = t.match(VOKAL), k = m[0];
       const doppel = k.length > 1, sperr = { e: 'ä', 'ä': 'e', ie: 'i', ee: 'e', i: 'ie', eu: 'äu', 'äu': 'eu', ei: 'ai', ai: 'ei' }[k.toLowerCase()];
       const falsch = misch((doppel ? ['au', 'ei', 'eu', 'ie', 'a', 'o'] : ['a', 'e', 'i', 'o', 'u']).filter(x => x !== k.toLowerCase() && x !== sperr)).slice(0, wieviele('s') - 1);
       const gross = x => k[0] !== k[0].toLowerCase() ? x[0].toUpperCase() + x.slice(1) : x, opt = misch([k, ...falsch.map(gross)]);
@@ -377,7 +383,7 @@ function naechsterText(ort = S.ort) {
 }
 function vorladen(plan) { // Bilder des Einsatzes schon mal holen
   ['nilo-hechtet', 'grund-stadion', 'grund-feuer', 'haus4-1', 'haus4-0', 'feuer', 'stadion', 'ball'].forEach(n => new Image().src = `bild/${n}.webp`);
-  plan.flatMap(s => s.o || [s]).forEach(s => s.w.forEach(id => (s.t === 'befehl' ? [BEFEHLE.find(b => b.id === id)?.bild] : s.t === 'laut' ? [lautWort(id.split('|')[1])?.bild] : s.t === 'funk' || s.t === 'echo' ? GESCHICHTEN.find(g => g.id === id)?.bilder || [] : [wort(id).bild]).forEach(b => b && (new Image().src = `bild/w/${hex(b)}.webp`))));
+  plan.flatMap(s => s.o || [s]).forEach(s => s.w.forEach(id => (s.t === 'befehl' ? [BEFEHLE.find(b => b.id === id)?.bild] : s.t === 'laut' ? [lautWort(id.split('|')[1])?.bild] : s.t === 'funk' || s.t === 'echo' ? textVon(id)?.bilder || [] : [wort(id).bild]).forEach(b => b && (new Image().src = `bild/w/${hex(b)}.webp`))));
 }
 async function einsatz(art = 'voll') {
   await tonAn();
@@ -385,7 +391,7 @@ async function einsatz(art = 'voll') {
   const m = S.mission; m.ort ??= S.ort; m.nr ??= S.einsaetze + 1; sichere(); vorladen(m.plan);
   while (m.i < m.plan.length) {
     if (m.plan[m.i].t === 'wahl') await bestimme(m);
-    if (m.plan[m.i].t === 'funk' && !m.fr) { await freundTreff(); m.fr = 1; sichere(); }
+    if (m.plan[m.i].t === 'funk' && !m.fr) { await freundTreff(textVon(m.plan[m.i].w[0])?.kapitel?.freund); m.fr = 1; sichere(); }
     const s = m.plan[m.i]; await ue[s.t](s.w); if (s.t === 'funk') S.letzte = [...new Set([...s.w, ...(S.letzte || [])])].slice(0, 4); m.i++; m.j = 0; delete m.z; sichere();
     if (m.i < m.plan.length) {
       const halb = m.art === 'voll' && !m.halb && m.i >= m.plan.length / 2; if (halb) { m.halb = 1; S.marken++; sichere(); } // die erste Marke schon unterwegs

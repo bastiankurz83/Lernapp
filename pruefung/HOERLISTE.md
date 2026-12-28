@@ -37,6 +37,9 @@ Bei diesen Wörtern fehlte früher der letzte Laut. Ist er jetzt deutlich zu hö
 - [ ] „Krabbele“ (Prüfprogramm verstand: „krabele“)
 - [ ] „Tu nur so: Fege mit dem Besen!“ (Prüfprogramm verstand: „tu nur so fäge mit dem besen“)
 - [ ] „schweren“ (Prüfprogramm verstand: „schwer'n“)
+- [ ] „Tu nur so: Iss eine Banane!“ (Prüfprogramm verstand: „tu nur so ist eine banane“)
+- [ ] „Iss“ (Prüfprogramm verstand: „is“)
+- [ ] „Tu nur so: Bade mit Seife!“ (Prüfprogramm verstand: „tu nur so bayde mit seife“)
 - [ ] „Ihr“ (Prüfprogramm verstand: „ea“)
 - [ ] „Mars“ (Prüfprogramm verstand: „mass“)
 - [ ] „fällt“ (Prüfprogramm verstand: „fellt“)
@@ -45,6 +48,12 @@ Bei diesen Wörtern fehlte früher der letzte Laut. Ist er jetzt deutlich zu hö
 - [ ] „Panu“ (Prüfprogramm verstand: „pano“)
 - [ ] „Tippe es mal an!“ (Prüfprogramm verstand: „tipp es mal an“)
 - [ ] „Beeren“ (Prüfprogramm verstand: „behren“)
+- [ ] „Ein Hase! Wo steckt er nur?“ (Prüfprogramm verstand: „ein hase wo steckt der nur“)
+- [ ] „Panu“ (Prüfprogramm verstand: „pano“)
+- [ ] „Auf dem Mond ist Panu.“ (Prüfprogramm verstand: „auf dem mond is pano“)
+- [ ] „Was sieht Panu?“ (Prüfprogramm verstand: „was sieht pano“)
+- [ ] „Nilo ruft Panu.“ (Prüfprogramm verstand: „nilo ruft pano“)
+- [ ] „nass“ (Prüfprogramm verstand: „nas“)
 
 ## 4. Einzelne Laute (44)
 

@@ -1,6 +1,6 @@
 // Schreibt pruefung/HOERLISTE.md: was ein Mensch anhören sollte, das Wichtigste zuerst. Aufruf: node pruefung/hoerliste.js
 const fs = require('fs'), path = require('path'), W = path.join(__dirname, '..'), lies = f => fs.readFileSync(path.join(W, f), 'utf8');
-const D = new Function(['woerter.js', 'bilder.js', 'welt.js'].map(lies).join('\n').replace(/'use strict';/g, '') + '\nreturn { WOERTER, LAUTWOERTER, SAETZE, BILDER };')(), V = JSON.parse(lies('sprache.json'));
+const D = new Function(['woerter.js', 'abenteuer.js', 'bilder.js', 'welt.js'].map(lies).join('\n').replace(/'use strict';/g, '') + '\nreturn { WOERTER, LAUTWOERTER, SAETZE, BILDER };')(), V = JSON.parse(lies('sprache.json'));
 const csv = Object.fromEntries(lies('aufnahmen.csv').replace(/^\uFEFF/, '').split(/\r?\n/).filter(Boolean).slice(1).map(z => { const t = z.split(';'); return [t[0], t]; }));
 const offen = new Set(Object.values(V.dateien).flatMap(d => Object.entries(d.clips).filter(([, c]) => c[2]).map(([k]) => k))), kurz = Object.entries(V.silben).flatMap(([w, s]) => s.map((x, i) => x[2] ? [w, i] : null).filter(Boolean));
 const hoerwort = new Set([...D.LAUTWOERTER.map(w => 'w:' + w.id), ...D.WOERTER.map(w => 'w:' + w.id)]);

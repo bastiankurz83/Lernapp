@@ -23,7 +23,7 @@ Dort lassen sich auch Geräusche abschalten und die Bilder auf „Ruhig“ stell
   2. Laut-Radar: ein Laut und seine Buchstaben, zum Beispiel ei, sch oder b
   3. Du bestimmst: Genau lesen, Elfmeter oder Feuer löschen
   4. Du bestimmst beim Schreiben, oder eine bekannte Geschichte noch einmal vorlesen
-  5. Eine kurze Geschichte mit Frage
+  5. Das nächste Kapitel aus Nilos Abenteuer, mit Frage
 - Pause geht jederzeit mit dem Knopf oben links. Jede fertige Aufgabe ist gespeichert, auch über Nacht.
 - Zur Halbzeit gibt es die erste Marke. Falsche Antworten kosten nie etwas.
 - Hilfe kommt in Schritten: Hinweis, gezielte Hilfe, zusammen lösen. Gelöst mit Hilfe zählt nicht als allein gekonnt.
@@ -58,15 +58,20 @@ Beim Aktualisieren: Nur den Inhalt des Ordners `hochladen` aus dem Update-Paket 
 
 ## Inhalte ändern
 
-- Wörter und gesprochene Sätze stehen in `woerter.js`, dort auch die Funksprüche. Der Ton liegt im Ordner `ton`. `sprache.json` ist das zentrale Verzeichnis: Es ordnet jedem Satz, Wort und Laut seine Tondatei und die Zeitmarken zu. `aufnahmen.csv` listet alle Aufnahmen mit Text, Stimme und Prüfergebnis auf.
+- Wörter und gesprochene Sätze stehen in `woerter.js`, dort auch die einzelnen Geschichten. Der Ton liegt im Ordner `ton`. `sprache.json` ist das zentrale Verzeichnis: Es ordnet jedem Satz, Wort und Laut seine Tondatei und die Zeitmarken zu. `aufnahmen.csv` listet alle Aufnahmen mit Text, Stimme und Prüfergebnis auf.
 - Vor dem Hochladen `node pruefung/pruefe.js` ausführen. Es findet fehlende Aufnahmen und Dateien, die nicht zusammenpassen.
 - Nach jeder Änderung in `sw.js` die Nummer im Namen erhöhen, sonst zeigen die Geräte die alte Fassung.
+
+## Ein neues Abenteuer schreiben
+
+Alle Abenteuer stehen in `abenteuer.js`, oben in der Datei ist erklärt, was jedes Feld bedeutet. Ein neues Abenteuer hängst du unten in der Liste an, die App selbst musst du nicht ändern. Die `id` eines veröffentlichten Abenteuers darf sich nie ändern, daran hängt der Fortschritt. Danach fehlen noch die Aufnahmen. Ohne sie spricht die Stimme des Geräts, und `pruefe.js` meldet, was fehlt.
 
 ## Lizenzen
 
 - Stimmen: computererzeugt mit Supertonic 3 von Supertone (Modell: Lizenz OpenRAIL-M). Der Hinweis „computererzeugt“ muss in der App bleiben.
 - Schrift: Andika (SIL Open Font License), siehe `andika-lizenz.txt`
 - Wortbilder: Fotos unter CC BY 2.0, Urheber und Quellen in `bildnachweis.txt`. Diese Datei muss dabei bleiben. Was dort nicht steht, ist selbst gerendert.
+- Lumi, Mafu, Panu und das Titelbild zum Mini-Ufo: computererzeugt für diese App
 - Nilo, die Zentrale mit allen Räumen, Fahrzeugen und Maschinen: eigens für diese App gerendert
 
 ## Technik
@@ -75,7 +80,7 @@ Beim Aktualisieren: Nur den Inhalt des Ordners `hochladen` aus dem Update-Paket 
 - `zentrale.js` enthält den Platz, die vier Räume, die Einsatzbesprechung, das Bauen und was beim Antippen passiert.
 - `buehne.js` zeichnet die Räume mit WebGL. Jeder Raum in `bild/z` hat ein Bild und ein Tiefenbild (`-t`). Jedes Teil ist ein eigener Bildstreifen mit Licht und Schatten, dazu die Maße in `welt.js`. Ein Raum lädt nur die Teile, die schon gebaut sind. Wird das Gerät langsam, sinkt die Auflösung von selbst. Ohne WebGL wird flach gezeichnet.
 - `lernen.js` enthält Laut-Radar, Genau lesen, Lies und mach, Noch mal lesen, die Zusammenstellung der Einsätze, Probeflug und Lese-Check. Laute, ähnliche Wörter und Befehle stehen in `woerter.js`.
-- `lernstand.js` enthält Verlauf, Wortauswahl, Trainingswörter und Stufen. `lesen.js` enthält Geschichten, Lesefenster, Freunde und Bibliothek.
+- `lernstand.js` enthält Verlauf, Wortauswahl, Trainingswörter und Stufen. `lesen.js` enthält Geschichten, Abenteuer, Lesefenster, Freunde und Bibliothek. `abenteuer.js` enthält nur die Texte der Abenteuer.
 - `effekte.js` enthält Wasser, Funken, Blitze, Konfetti, Nilos Bewegungen und alle Geräusche.
 - Neue Teile und Geschichten der vier Orte stehen am Ende von `woerter.js`.
 - Der Spielstand liegt im localStorage unter `lesewache1`. Stände der früheren Fassung werden übernommen: Für jeden alten Einsatz gibt es ein Teil zum Bauen.

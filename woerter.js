@@ -378,7 +378,11 @@ Flat-te-re wie ein Schmet-ter-ling durch das Zim-mer.|🦋|5|leise
 Sei ei-ne Ei-sen-bahn. Dampf laut durch das Zim-mer!|🚂|5|
 Zieh dir un-sicht-ba-re Hand-schu-he an.|🧤|5|leise
 Steh ganz steif wie ein Schnee-mann. Zäh-le bis zehn!|⛄|5|leise
-Tu nur so: Lösch ein Feu-er mit dem Feu-er-lö-scher!|🧯|5|leise`.trim().split('\n').map((z, i) => { const [text, bild, stufe, leise] = z.split('|'); return { id: 'b' + i, text, bild, stufe: +stufe, leise: !!leise }; });
+Tu nur so: Lösch ein Feu-er mit dem Feu-er-lö-scher!|🧯|5|leise
+Tu nur so: Ma-che ein Fo-to!|📷|1|leise
+Tu nur so: Iss ei-ne Ba-na-ne!|🍌|1|leise
+Tu nur so: Ba-de mit Sei-fe!|🧼|1|leise
+Sei ein U-fo. Flie-ge lei-se los!|🛸|1|leise`.trim().split('\n').map((z, i) => { const [text, bild, stufe, leise] = z.split('|'); return { id: 'b' + i, text, bild, stufe: +stufe, leise: !!leise }; });
 
 // ---------- Lese-Check für Eltern ----------
 // Vier gleich schwere Listen mit Wörtern, die in der App nicht geübt werden. So zeigt sich, ob das Lesen selbst besser wird.
@@ -411,10 +415,10 @@ Object.assign(SAETZE, {
   sitz: 'Das geht auch im Sitzen. Mach es einfach mit deinen Händen.', vorwoerter: 'Diese Wörter kommen gleich vor. Lies sie schon mal. Wenn du Hilfe brauchst, tippe darauf.',
   wechsel_ich: 'Ich bin dran. Tippe auf den gelben Knopf, dann lese ich.', wechsel_du: 'Jetzt bist du dran.', nachlesen: 'Und jetzt liest du.',
   freund: 'Hier wartet ein neuer Freund! Lies seinen Namen. Dann zeigt er sich.', freund_lumi: 'Das ist Lumi. Lumi will das ganze Weltall erkunden.', freund_mafu: 'Das ist Mafu. Mafu bastelt gern und findet tolle Sachen.', freund_panu: 'Das ist Panu. Panu löst gern Rätsel.',
-  bib: 'Das sind deine Geschichten. Such dir eine aus.', bib_wie: 'Wie willst du lesen?', mini: 'Heute nur eine Aufgabe? Auch das zählt!', gross: 'Ein großer Einsatz! Du schaffst das.',
+  bib: 'Das sind deine Geschichten. Such dir eine aus.', bib_wie: 'Wie willst du lesen?', bib_kap: 'Hier sind die Kapitel. Du kannst weiterlesen, oder ein Kapitel noch einmal lesen.', antwort: 'Lies die Frage und die Wörter. Welches Wort passt?', mini: 'Heute nur eine Aufgabe? Auch das zählt!', gross: 'Ein großer Einsatz! Du schaffst das.',
   probeende: 'Der Probeflug ist geschafft! Jetzt weiß ich, welche Wörter gut für dich sind.'
 });
-Object.assign(KURZTEXT, { vorwoerter: 'Diese Wörter kommen gleich vor.', freund: 'Ein neuer Freund! Lies den Namen.', laut_h: 'Steckt dein Laut in dem Wort?', pausiert: 'Pause! Alles ist gespeichert.', neustart: 'Weitermachen, oder neu anfangen?', laut0: 'Dein Laut für heute.', laut: 'Was fehlt in dem Wort?', zwilling: 'Wo steht das Wort? Lies genau!', befehl: 'Lies und mach mit!', waswars: 'Welches Bild passt?', echo: 'Wie willst du vorlesen?', echo2: 'Lies laut vor.', wahl: 'Du bestimmst!', halbzeit: 'Halbzeit! Eine Marke!', probe: 'Lies das Wort. Welches Bild passt?', probeende: 'Probeflug geschafft!' });
+Object.assign(KURZTEXT, { vorwoerter: 'Diese Wörter kommen gleich vor.', bib_kap: 'Welches Kapitel?', antwort: 'Welches Wort passt?', freund: 'Ein neuer Freund! Lies den Namen.', laut_h: 'Steckt dein Laut in dem Wort?', pausiert: 'Pause! Alles ist gespeichert.', neustart: 'Weitermachen, oder neu anfangen?', laut0: 'Dein Laut für heute.', laut: 'Was fehlt in dem Wort?', zwilling: 'Wo steht das Wort? Lies genau!', befehl: 'Lies und mach mit!', waswars: 'Welches Bild passt?', echo: 'Wie willst du vorlesen?', echo2: 'Lies laut vor.', wahl: 'Du bestimmst!', halbzeit: 'Halbzeit! Eine Marke!', probe: 'Lies das Wort. Welches Bild passt?', probeende: 'Probeflug geschafft!' });
 
 // Kurze Ansagen: Wer eine Anleitung schon dreimal gehört hat, hört nur noch die kurze Fassung.
 for (const [k, t] of Object.entries(KURZTEXT)) if (SAETZE[k] && SAETZE[k] !== t && !['pausiert', 'neustart', 'vorwoerter', 'freund', 'laut_h'].includes(k)) SAETZE['k_' + k] = t;
