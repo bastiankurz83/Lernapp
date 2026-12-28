@@ -1,7 +1,7 @@
 // Prüft vor jeder Veröffentlichung, ob Texte, Tondateien und Verzeichnis zusammenpassen.
 // Aufruf im Projektordner: node pruefung/pruefe.js        (braucht nur Node, keine weiteren Pakete)
 const fs = require('fs'), path = require('path'), W = path.join(__dirname, '..'), lies = f => fs.readFileSync(path.join(W, f), 'utf8');
-const D = new Function(['woerter.js', 'bilder.js', 'welt.js'].map(lies).join('\n').replace(/'use strict';/g, '') + '\nreturn { WOERTER, SAETZE, GESCHICHTEN, BEFEHLE, ZWILLINGE, LAUTWOERTER, KURZTEXT, DINGE, WELT, BILDER };')();
+const D = new Function(['woerter.js', 'bilder.js', 'welt.js'].map(lies).join('\n').replace(/'use strict';/g, '') + '\nreturn { WOERTER, SAETZE, GESCHICHTEN, BEFEHLE, ZWILLINGE, LAUTWOERTER, KURZTEXT, DINGE, WELT, BILDER, FREUNDE, ELTERNCHECK, CHECK, LAUTE, lautStelle };')();
 const V = JSON.parse(lies('sprache.json')), fehler = [], hinweis = [], F = t => fehler.push(t);
 // MP3-Länge aus den Rahmen lesen
 function dauer(b) {
@@ -30,10 +30,18 @@ const einzel = (t, d) => { for (const x of t.split(' ')) { const w = nur(x); if 
 for (const g of D.GESCHICHTEN) g.zeilen.forEach((z, i) => { const k = `f:${g.id}.${i}`; braucht(k, z, g.id); marken(k, z); einzel(z, g.id); });
 for (const b of D.BEFEHLE) { braucht('b:' + b.id, b.text, 'befehl'); marken('b:' + b.id, b.text); einzel(b.text, 'befehl'); }
 // 3. Offline-Fassung und Startseite: Gibt es jede genannte Datei?
-const sw = lies('sw.js'), S = new Function('WELT', 'DINGE', 'GESCHICHTEN', 'BILDER', 'caches', 'self', sw.replace(/importScripts\(.*\);/, '') + '\nreturn { KERN, REST };')(D.WELT, D.DINGE, D.GESCHICHTEN, D.BILDER, {}, { addEventListener() {} });
+const sw = lies('sw.js'), S = new Function('WELT', 'DINGE', 'GESCHICHTEN', 'BILDER', 'FREUNDE', 'caches', 'self', sw.replace(/importScripts\(.*\);/, '') + '\nreturn { KERN, REST };')(D.WELT, D.DINGE, D.GESCHICHTEN, D.BILDER, D.FREUNDE, {}, { addEventListener() {} });
 for (const f of [...S.KERN, ...S.REST]) if (f !== './' && !fs.existsSync(path.join(W, f))) F(`sw.js nennt ${f}, die Datei gibt es nicht`);
 for (const d of Object.keys(V.dateien)) if (![...S.KERN, ...S.REST].includes(`ton/${d}.mp3`)) F(`ton/${d}.mp3 fehlt in sw.js, offline wäre es dort still`);
 for (const m of lies('index.html').matchAll(/src="([^"]+)"/g)) { if (!fs.existsSync(path.join(W, m[1]))) F(`index.html nennt ${m[1]}`); if (!S.KERN.includes(m[1])) F(`${m[1]} fehlt in sw.js`); }
+// 4. Lerninhalte: Jede Stufe hat genug eigene Wörter, niemand bekommt heimlich schwerere
+for (let s = 1; s <= 5; s++) { const l = D.WOERTER.filter(w => w.stufe <= s), n = { 'Genau lesen': l.filter(w => D.ZWILLINGE[w.id]).length, 'Wort bauen': l.filter(w => w.silben.length > 1).length }; for (const [k, z] of Object.entries(n)) if (z < 10) F(`Stufe ${s}: nur ${z} Wörter für ${k}`); }
+for (const [g, v] of Object.entries(D.LAUTE)) { if (v.includes(g)) F(`Laut ${g} steht bei seinen eigenen Ablenkern`); if (![...D.WOERTER, ...D.LAUTWOERTER].some(w => D.lautStelle(w, g))) F(`Laut ${g} hat kein Wort`); }
+for (const b of D.BEFEHLE) { if (!D.WOERTER.some(w => w.bild === b.bild)) F(`${b.id}: kein Wort zum Bild`); const x = b.text.replace(/-/g, ''); if (/Leiter|Koffer|Hammer|Feuerlöscher/.test(x) && !/Tu nur so/.test(x)) F(`${b.id}: Handlung ohne „Tu nur so“`); }
+for (const f of D.FREUNDE) { braucht('w:' + f.name, f.name); if (D.WOERTER.some(w => w.id === f.name)) F(`${f.name} ist kein neuer Name`); }
+const geuebt = new Set([...D.WOERTER, ...D.LAUTWOERTER].map(w => w.id).concat(D.CHECK.flat(), Object.values(D.ZWILLINGE).flat().map(w => w.replace(/-/g, '')), D.GESCHICHTEN.flatMap(g => g.zeilen).join(' ').replace(/-/g, '').split(/[^A-Za-zÄÖÜäöüß]+/)));
+for (const w of D.ELTERNCHECK.flat().flatMap(e => e.w)) if (geuebt.has(w)) F(`Elterncheck: ${w} kommt in der App schon vor`);
+for (const g of D.GESCHICHTEN) if (new Set(g.bilder).size !== 3) F(`${g.id}: Bilder nicht verschieden`);
 const offen = Object.keys(wo).filter(k => wo[k].some(d => V.dateien[d].clips[k][2]));
 console.log(`${Object.keys(V.dateien).length} Tondateien, ${clips} Schnitte, ${Object.keys(wo).length} Aufnahmen, Stand ${V.stand}`); console.log(`Zum Anhören vorgemerkt: ${offen.length} (davon ${offen.filter(k => k[0] === 'l').length} einzelne Laute)`);
 hinweis.forEach(h => console.log('Hinweis:', h)); fehler.forEach(f => console.log('FEHLER:', f)); console.log(fehler.length ? `${fehler.length} Fehler` : 'Alles in Ordnung'); process.exit(fehler.length ? 1 : 0);

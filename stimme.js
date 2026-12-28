@@ -342,6 +342,7 @@ function antippbar(beiTipp) { // einmal tippen: normal, noch mal tippen: langsam
     beiTipp?.(); const nochmal = getippt === e && Date.now() - getipptAm < 5000; getippt = nochmal ? null : e; getipptAm = Date.now();
     sprich(async () => { $$('.w.dran').forEach(x => x.classList.remove('dran')); e.classList.add('dran'); const x = await wortTon(nurWort(e.textContent), { tempo: nochmal ? LANGSAM : 1 }); e.classList.remove('dran'); return x; });
   });
+  lesefenster(beiTipp);
 }
 // Liest einen Satz vor und markiert jedes Wort genau dann, wenn es klingt
 function mitlesen(e, key, text) {
@@ -349,10 +350,10 @@ function mitlesen(e, key, text) {
   return nurJetzt(spiele(key, text.replace(/-/g, ''), { tempo: tempo(), laengen: w.map(x => x.textContent.length + 1.5), wort: j => w.forEach((x, i) => x.classList.toggle('dran', i === j)) }));
 }
 // Vorleseleiste: Hören/Pause/Weiter, von vorn, Schnecke für langsam
-const leserHTML = t => `<button class="hoer" id="hoer"></button><button class="hoer nur" id="neu" aria-label="Noch mal von vorn" hidden>${B.nochmal()}</button><button class="hoer nur" id="tempo" aria-label="Langsam vorlesen" aria-pressed="${S.tempo === 'langsam'}" data-t="${esc(t)}">${B.pic('🐌')}</button>`;
+const leserHTML = t => `<button class="hoer" id="hoer"></button><button class="hoer nur" id="neu" aria-label="Noch mal von vorn">${B.nochmal()}</button><button class="hoer nur" id="tempo" aria-label="Langsam vorlesen" aria-pressed="${S.tempo === 'langsam'}" data-t="${esc(t)}">${B.pic('🐌')}</button>`;
 function leser(...teile) {
   const h = $('#hoer'), neu = $('#neu'), t = $('#tempo'), name = t.dataset.t; let lauf1 = 0, an = false;
-  const zeig = () => { if (!h.isConnected) return beiPause.delete(zeig); h.innerHTML = !an ? `${B.ton()} ${esc(name)}` : pausiert ? `${B.start()} Weiter` : `${B.pause()} Pause`; neu.hidden = !an; };
+  const zeig = () => { if (!h.isConnected) return beiPause.delete(zeig); h.innerHTML = !an ? `${B.ton()} ${esc(name)}` : pausiert ? `${B.start()} Weiter` : `${B.pause()} Pause`; };
   const los = async () => {
     const nr = ++lauf1; an = true; const p = sprich(...teile.map(f => async () => { const x = await f(); await warte(220); return x; })); beiPause.clear(); beiPause.add(zeig); zeig();
     await p; if (nr === lauf1) { an = false; beiPause.delete(zeig); zeig(); }

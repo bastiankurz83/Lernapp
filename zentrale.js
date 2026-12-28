@@ -15,7 +15,7 @@ const stufeOrt = o => { const n = S.bau.filter(i => ding(i)?.ort === o).length; 
 const FARBEN = { gelb: '#ffc21a', rot: '#ff5340', blau: '#3aa0ff', gruen: '#3ddc84', lila: '#b07cff' };
 const NAMEN = ['Ni-los Zen-tra-le', 'Zen-tra-le Blitz', 'Zen-tra-le Dra-che', 'Zen-tra-le Ko-met', 'Ge-hei-me Zen-tra-le'];
 const nameZ = () => S.name || 'Nilos Zentrale';
-const kleide = o => { document.body.dataset.ort = o || 'platz'; document.documentElement.style.setProperty('--akzent', FARBEN[S.farbe] || FARBEN.gelb); };
+const kleide = o => { const b = document.body.dataset; b.ort = o || 'platz'; b.fokus = S.fokus ? 'an' : ''; b.schrift = S.schrift; b.groesse = S.groesse; b.zeile = S.zeile; b.farben = S.farben; b.boegen = S.boegen ? '' : 'aus'; document.documentElement.style.setProperty('--akzent', FARBEN[S.farbe] || FARBEN.gelb); };
 const hoch = () => innerWidth / innerHeight < 1;
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 
@@ -29,7 +29,7 @@ function spruch(ort) {
   if (!neu.length) { const zuletzt = S.gesagt.filter(k => alle.includes(k)).slice(-3); S.gesagt = S.gesagt.filter(k => !alle.includes(k)).concat(zuletzt); neu = alle.filter(k => !zuletzt.includes(k)); }
   const k = eins(neu); S.gesagt.push(k); sichere(); return k;
 }
-const vonSelbst = ort => { if (S.plaudern !== 'aus' && !schonHeute('von_' + ort)) return sage(spruch(ort)); };
+const vonSelbst = ort => { if (S.plaudern !== 'aus' && !S.fokus && !schonHeute('von_' + ort)) return sage(spruch(ort)); };
 function sage(k, tut, dauer = 0, rang = PLAUDERN) { // rang: Ansagen sind wichtiger als Sprüche
   const b = $('.blase'); if (!b) return;
   if (/^i_/.test(k) && !/^i_(schiff|teil)$/.test(k) && (S.plaudern === 'aus' || schonHeute(k))) { if (tut) tue($('.nfigur'), tut); return; } b.querySelector('span').textContent = SAETZE[k]; b.classList.add('da'); clearTimeout(blasenUhr);
@@ -96,11 +96,11 @@ function taufe() { // Name und Farbe
 const SCHRITT = { befehl: ['lauf', 'Lies und mach'], laut: ['ohr', 'Laut-ra-dar'], zwilling: ['lupe', 'Ge-nau le-sen'], echo: ['buch', 'Noch mal le-sen'], wahl: ['zwei', 'Du be-stimmst'], sprung: ['hops', 'Sil-ben hüp-fen'], loeschen: ['tropfen', 'Feu-er lö-schen'], koenig: ['krone', 'Kö-nig fin-den'], bauen: ['bau', 'Wort bau-en'], diktat: ['stift', 'Lauf-dik-tat'], funk: ['funk', 'Funk-spruch le-sen'], elf: ['ball', 'Elf-me-ter'] };
 const einsatzkarte = (m, k = '') => `<div class="ekarte ${k}"><header><b>Einsatz ${m.nr ?? S.einsaetze + 1}</b><span>${silben(ORTE[m.ort])}</span></header><ol>${m.plan.map((s, i) => `<li style="--i:${i}" class="${i < m.i ? 'erledigt' : ''}"><i>${I[SCHRITT[s.t][0]]()}</i>${silben(SCHRITT[s.t][1])}<em>${B.haken()}</em></li>`).join('')}</ol>${k ? '<strong class="stempel">Geschafft</strong>' : ''}</div>`;
 function briefing(ort) {
-  let art = 'voll'; const plaene = { voll: macheEinsatz('voll', ort), kurz: macheEinsatz('kurz', ort) };
-  kleide(ort); zeige(`<section class="raum besprechung"><div class="szene"></div><div class="rkopf"><button class="rund" id="heim" aria-label="Zurück">${B.haus()}</button><h1>Einsatzbesprechung</h1><button class="rund" id="ansage" aria-label="Vorlesen">${B.ton()}</button></div><div class="tisch">${figur(ort, 'winkt')}<div class="karten">${einsatzkarte(plaene.voll)}<div class="reihe"><button class="alarm" id="los">Los!</button><button class="neben" id="kurz" aria-pressed="false">${B.uhr()} Kurz</button></div></div></div></section>`);
+  let art = UMFANG[S.umfang] ? S.umfang : 'voll'; const plaene = Object.fromEntries(Object.keys(UMFANG).map(k => [k, macheEinsatz(k, ort)]));
+  kleide(ort); zeige(`<section class="raum besprechung"><div class="szene"></div><div class="rkopf"><button class="rund" id="heim" aria-label="Zurück">${B.haus()}</button><h1>Einsatzbesprechung</h1><button class="rund" id="ansage" aria-label="Vorlesen">${B.ton()}</button></div><div class="tisch">${figur(ort, 'winkt')}<div class="karten">${einsatzkarte(plaene[art])}<div class="umfang" role="group" aria-label="Wie groß soll der Einsatz sein?">${Object.entries(UMFANG).map(([k, [n, z]]) => `<button class="neben" id="${k}" aria-pressed="${k === art}">${n}<small>${z} ${z > 1 ? 'Aufgaben' : 'Aufgabe'}</small></button>`).join('')}</div><button class="alarm" id="los">Los!</button></div></div></section>`);
   Buehne.zeige($('.szene'), ort, inhalt(ort), { von: { z: 1.05, x: .5, y: .5 }, kamera: { z: 1.35, x: .5, y: .45 } }); $('#heim').onclick = () => heim();
   $('#ansage').onclick = () => sprich('m_' + ort); sprich('m_' + ort);
-  $('#kurz').onclick = () => { art = art === 'voll' ? 'kurz' : 'voll'; $('#kurz').setAttribute('aria-pressed', art === 'kurz'); $('.ekarte').outerHTML = einsatzkarte(plaene[art]); Klang.tipp(); if (art === 'kurz') sprich('kurz'); };
+  Object.keys(UMFANG).forEach(k => $('#' + k).onclick = () => { art = k; Object.keys(UMFANG).forEach(x => $('#' + x).setAttribute('aria-pressed', x === k)); $('.ekarte').outerHTML = einsatzkarte(plaene[k]); Klang.tipp(); sprich({ mini: 'mini', kurz: 'kurz', voll: 'gross' }[k]); });
   $('#los').onclick = () => { S.mission = plaene[art]; if (S.halb) { S.mission.halb = 1; S.halb = 0; } S.nochmal = false; S.ort = ort; sichere(); alarm(() => einsatz()); };
 }
 
@@ -171,16 +171,16 @@ async function schuss(e) { // Ball fliegt ins Tor. Tippen ins Netz bestimmt die 
   b.remove(); Buehne.verstecke('ball', false); zustand.schuss = false;
 }
 function tafelbild(c, p) { // echte Zahlen aus dem Lernstand auf der Anzeigetafel
-  const x = p.x + p.w * .13, y = p.y + p.h * .33, w = p.w * .74, h = p.h * .46, S4 = [['EINSÄTZE', S.einsaetze], ['WÖRTER SICHER', WOERTER.filter(w => fach(w.id, 'l') >= 3 || fach(w.id, 's') >= 3).length], ['TEXTE', Object.values(S.funk).reduce((a, b) => a + b, 0)], ['TORE', S.tore || 0]], k = (zustand.seite || 0) % 2 * 2;
+  const x = p.x + p.w * .13, y = p.y + p.h * .33, w = p.w * .74, h = p.h * .46, S4 = [['EINSÄTZE', S.einsaetze], ['WÖRTER GELESEN', sichereWoerter('l').length], ['TEXTE', Object.values(S.funk).reduce((a, b) => a + b, 0)], ['TORE', S.tore || 0]], k = (zustand.seite || 0) % 2 * 2;
   c.save(); c.textAlign = 'center'; c.shadowColor = '#ffb020'; c.shadowBlur = 14;
   S4.slice(k, k + 2).forEach(([t, n], i) => { const m = x + w * (.25 + i * .5); c.fillStyle = '#ffd36b'; c.font = `700 ${h * .19}px Andika,sans-serif`; c.fillText(t, m, y + h * .24, w * .47); c.fillStyle = '#fff3cf'; c.font = `700 ${h * .62}px Andika,sans-serif`; c.fillText(n, m, y + h * .86, w * .45); });
   c.shadowBlur = 0; c.fillStyle = '#ffd36b66'; c.fillRect(x + w / 2 - 1, y + 4, 2, h - 4); c.fillStyle = '#0003'; for (let i = 0; i < h; i += 4) c.fillRect(x, y + i, w, 1.4); c.restore();
 }
 function raum(ort, { neu, nachEinsatz } = {}) {
   zustand = {}; kleide(ort); S.ort = ort; const v = vonOrt(ort), nr = Object.keys(ORTE), bau = S.bau.filter(i => i !== neu), M = WELT[ort], l0 = lauf + 1;
-  zeige(`<section class="raum ${neu ? 'baut' : ''}"><div class="szene"></div><div class="tippen"></div><div class="rkopf"><button class="rund" id="heim" aria-label="Zurück zum Platz">${B.haus()}</button><h1>${silben(ORTE[ort])}<b class="lichter" role="img" aria-label="${v.filter(d => hat(d.id)).length} von ${v.length} gebaut">${v.map(d => `<i class="${hat(d.id) ? 'an' : ''}" data-l="${d.id}"></i>`).join('')}</b></h1><button class="rund" id="next" aria-label="Zum nächsten Ort">${I.weiter()}</button></div>${figur(ort, neu ? '' : 'winkt', 'tipp ecke')}${blase}<div class="unten">${nachEinsatz ? haken('Weiter', 'spaeter') : `<button class="neben" id="buch">${I.buch()} Geschichte</button>${offen() && !neu ? `<button class="neben bau" id="bau">${I.bau()} Bauen<em>${offen()}</em></button>` : ''}`}</div></section>`);
+  zeige(`<section class="raum ${neu ? 'baut' : ''}"><div class="szene"></div><div class="tippen"></div><div class="rkopf"><button class="rund" id="heim" aria-label="Zurück zum Platz">${B.haus()}</button><h1>${silben(ORTE[ort])}<b class="lichter" role="img" aria-label="${v.filter(d => hat(d.id)).length} von ${v.length} gebaut">${v.map(d => `<i class="${hat(d.id) ? 'an' : ''}" data-l="${d.id}"></i>`).join('')}</b></h1><button class="rund" id="next" aria-label="Zum nächsten Ort">${I.weiter()}</button></div>${figur(ort, neu ? '' : 'winkt', 'tipp ecke')}${blase}<div class="unten">${nachEinsatz ? haken('Weiter', 'spaeter') : `<button class="neben" id="buch">${I.buch()} Geschichten</button>${offen() && !neu ? `<button class="neben bau" id="bau">${I.bau()} Bauen<em>${offen()}</em></button>` : ''}`}</div></section>`);
   $('#heim').onclick = () => heim(); $('#next').onclick = () => { Klang.fahrt(); raum(nr[(nr.indexOf(ort) + 1) % 4]); };
-  if ($('#bau')) $('#bau').onclick = () => bauWahl(ort); if ($('#buch')) $('#buch').onclick = () => lesestunde(ort); if (nachEinsatz) $('#ok').onclick = () => spielwahl();
+  if ($('#bau')) $('#bau').onclick = () => bauWahl(ort); if ($('#buch')) $('#buch').onclick = () => bibliothek(ort); if (nachEinsatz) $('#ok').onclick = () => spielwahl();
   const drin = inhalt(ort, bau), ziel = neu && kasten(ort, neu), wo = $('.szene'), feld = $('.tippen');
   const halt = z => ({ x: (z[0] + z[2] / 2) / M.b, y: 1 - (z[1] + z[3] / 2) / M.h });
   // Tippflächen
@@ -214,10 +214,3 @@ function raum(ort, { neu, nachEinsatz } = {}) {
   setTimeout(() => { const n = nr[(nr.indexOf(ort) + 1) % 4]; if (l0 === lauf) Buehne.vorladen(n); }, 5000);
 }
 setInterval(() => { if (!document.hidden && typeof S !== 'undefined' && document.body.dataset.ort === 'arena' && hat('tafel') && $('.raum')) { zustand.seite = (zustand.seite || 0) + 1; Buehne.male('tafel'); } }, 6000);
-
-// Freiwillig noch eine Geschichte lesen, so oft das Kind mag
-async function lesestunde(ort) {
-  await tonAn(); frei = { ort, art: 'buch', plan: [{ t: 'funk', w: [naechsterText(ort)] }], i: 0 };
-  await ue.funk(frei.plan[0].w); frei = null;
-  Effekt.konfetti(70); raum(ort);
-}

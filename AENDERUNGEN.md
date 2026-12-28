@@ -1,5 +1,64 @@
 # Änderungsbericht
 
+## Phase B: Lernlogik, Lesehilfen, Freunde, Elternbereich (Dezember 2026)
+
+### Bestandsaufnahme
+
+Auch hier wurde jeder Punkt zuerst am alten Stand nachgestellt.
+
+| Befund im alten Stand | Jetzt |
+|---|---|
+| Wert 0 galt als „nie geübt“ | 0 und „nie geübt“ sind getrennt |
+| Ein Wort galt als sicher, wenn Lesen oder Schreiben klappte | Lesen und Schreiben zählen getrennt |
+| Ein Stufenwechsel schrieb den alten Verlauf um | der Verlauf wird nie verändert |
+| Bei knappem Vorrat kamen schwerere Wörter, im Lautradar bis Stufe 4 | es wiederholt sich lieber ein Wort |
+| Im Lautradar war die richtige Antwort beim Hören immer Ja | gleich viele Ja und Nein |
+| Bei „Genau lesen“ verriet das Bild die Lösung | das Bild kommt erst nach der Antwort |
+
+### Neu für das Kind
+
+- Drei Größen: Mini (1 Aufgabe), Kurz (3), Groß (5). Oben steht zum Beispiel „2 von 5“. Mini und Kurz bringen 1 Marke, Groß 2.
+- Zwischen den Aufgaben: „Kurz bewegen“ und „Für heute fertig“, beides freiwillig.
+- Hilfe in drei Schritten: Hinweis, gezielte Hilfe, zusammen lösen. Niemand bleibt stecken.
+- Wort bauen: „Zurück“ nimmt eine Silbe weg und zählt nicht als Fehler.
+- Lies und mach: „Tu nur so“ bei Leiter und Co., dazu „Im Sitzen“ und „Vorlesen“.
+- Geschichten: schwere Wörter vorher in Silben, abwechselnd lesen, nachlesen, Lesefenster.
+- Neue Freunde: Lumi, Mafu und Panu. Das Kind liest zuerst den Namen, dann erscheint das Bild. In der Vorgabe hieß Mafu an einigen Stellen „Mofa“.
+- Bibliothek: Gelesene Geschichten lassen sich jederzeit noch einmal lesen.
+
+### Neu für Eltern
+
+- Lernstand: Lesen und Schreiben mit eigener Stufe, Verlauf und Vorschlag, was als Nächstes dran ist.
+- „Wörter“: Trainingswörter (pausieren, herausnehmen, hinzufügen) und Schulwörter mit Vorschau.
+- „Lesen einstellen“: Stufen festhalten, Lesefenster, Schrift, Größe, Abstand, Silbenbögen, Fokusmodus.
+- „Prüfen“: Lese-Check, Elterncheck mit ungeübten Wörtern, Probeflug. Der Probeflug legt die Stufe nur beim allerersten Start fest, danach ist er ein Hinweis.
+- „Mehr“: Bericht ohne Namen, eigene Wörter und PIN. Eine Sicherung wird vor dem Laden gezeigt und erst nach Bestätigung übernommen. Verlauf und anderes lassen sich einzeln löschen.
+
+### Gespeicherte Daten
+
+`lesewache1` und alle alten Felder bleiben, `schema` ist jetzt 3. Vor der ersten Umstellung wird der alte Stand als `lesewache1-vor-b` abgelegt. Neu sind:
+
+- `prot`, `pnr`, `abNr`: Verlauf mit Tag, Bereich, Übung, Wort, Art und Stufe, höchstens 1500 Einträge
+- `stufeS`, `fest`: Schreibstufe (beginnt mit der bisherigen Stufe) und festgehaltene Stufen
+- `training`, `freunde`, `echeck`, `probeErg`
+- `umfang`, `fokus`, `fenster`, `fensterArt`, `schrift`, `groesse`, `zeile`, `boegen`
+
+Für die Stufenempfehlung zählen nur Versuche ab Phase B. Die erste Empfehlung kommt deshalb erst nach mehreren Übungstagen.
+
+### Zurück zur Fassung aus Phase A
+
+Den vorigen Commit bei GitHub wiederherstellen und in `sw.js` die Nummer auf 9 erhöhen. Vorher den laufenden Einsatz beenden. Die alte Fassung liest den neuen Stand und ignoriert die neuen Felder.
+
+### Prüfen
+
+`node pruefung/phase_b.js 8123` testet Lernlogik, Übungen, Lesen und Elternbereich. `pruefe.js` prüft jetzt auch Wortvorrat, Laute, Freunde und Elterncheck.
+
+### Noch von einem Menschen zu prüfen
+
+- Neue Aufnahmen anhören: Panu, Lumi, „Tu nur so“-Sätze, siehe `pruefung/HOERLISTE.md`
+- Safari auf dem Gerät des Kindes, getestet wurde nur Chromium
+- Ob Lesefenster, Schrift und Länge zum Kind passen
+
 ## Phase A: Ton, Mikrofon, Einsatz speichern (Dezember 2026)
 
 ### Bestandsaufnahme

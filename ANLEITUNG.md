@@ -16,9 +16,9 @@ Dort lassen sich auch Geräusche abschalten und die Bilder auf „Ruhig“ stell
 
 ## So ist der Lernweg aufgebaut
 
-- Probeflug: Beim ersten Start sucht die App mit höchstens 20 Wörtern die passende Stufe. Wer schon übt, startet ihn unter „Eltern“, „Lese-Check“.
+- Probeflug: Beim ersten Start sucht die App mit höchstens 20 Wörtern die passende Stufe. Später ist er nur ein Hinweis. Er steht unter „Eltern“, „Prüfen“.
 - Einer am Tag reicht. Wer Lust hat, darf mehr: Unter „Eltern“, „Mehr“ steht, wie viele Einsätze am Tag möglich sind (voreingestellt 3).
-- Ein ganzer Einsatz hat 5 kurze Stationen, ein kurzer 3:
+- Drei Größen vor jedem Einsatz: Mini mit 1 Station, Kurz mit 3, Groß mit 5. Groß besteht aus:
   1. Lies und mach: einen Befehl lesen und sich dazu bewegen
   2. Laut-Radar: ein Laut und seine Buchstaben, zum Beispiel ei, sch oder b
   3. Du bestimmst: Genau lesen, Elfmeter oder Feuer löschen
@@ -26,7 +26,9 @@ Dort lassen sich auch Geräusche abschalten und die Bilder auf „Ruhig“ stell
   5. Eine kurze Geschichte mit Frage
 - Pause geht jederzeit mit dem Knopf oben links. Jede fertige Aufgabe ist gespeichert, auch über Nacht.
 - Zur Halbzeit gibt es die erste Marke. Falsche Antworten kosten nie etwas.
-- Hilfe kommt in Schritten: erst selbst lesen, dann Wörter antippen, dann vorlesen lassen.
+- Hilfe kommt in Schritten: Hinweis, gezielte Hilfe, zusammen lösen. Gelöst mit Hilfe zählt nicht als allein gekonnt.
+- Wörter, bei denen Hilfe nötig war, kommen als Trainingswörter an anderen Tagen wieder.
+- Lesen und Schreiben haben eigene Stufen. Unter „Eltern“, „Lesen einstellen“ lassen sie sich festhalten.
 - Lese-Check: Alle zwei Wochen liest das Kind 15 ungeübte Wörter vor. Das zeigt, ob das Lesen selbst besser wird.
 
 Die App ersetzt keine Lerntherapie.
@@ -73,6 +75,7 @@ Beim Aktualisieren: Nur den Inhalt des Ordners `hochladen` aus dem Update-Paket 
 - `zentrale.js` enthält den Platz, die vier Räume, die Einsatzbesprechung, das Bauen und was beim Antippen passiert.
 - `buehne.js` zeichnet die Räume mit WebGL. Jeder Raum in `bild/z` hat ein Bild und ein Tiefenbild (`-t`). Jedes Teil ist ein eigener Bildstreifen mit Licht und Schatten, dazu die Maße in `welt.js`. Ein Raum lädt nur die Teile, die schon gebaut sind. Wird das Gerät langsam, sinkt die Auflösung von selbst. Ohne WebGL wird flach gezeichnet.
 - `lernen.js` enthält Laut-Radar, Genau lesen, Lies und mach, Noch mal lesen, die Zusammenstellung der Einsätze, Probeflug und Lese-Check. Laute, ähnliche Wörter und Befehle stehen in `woerter.js`.
+- `lernstand.js` enthält Verlauf, Wortauswahl, Trainingswörter und Stufen. `lesen.js` enthält Geschichten, Lesefenster, Freunde und Bibliothek.
 - `effekte.js` enthält Wasser, Funken, Blitze, Konfetti, Nilos Bewegungen und alle Geräusche.
 - Neue Teile und Geschichten der vier Orte stehen am Ende von `woerter.js`.
 - Der Spielstand liegt im localStorage unter `lesewache1`. Stände der früheren Fassung werden übernommen: Für jeden alten Einsatz gibt es ein Teil zum Bauen.

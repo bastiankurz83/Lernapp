@@ -1,5 +1,7 @@
 'use strict';
 // Bewegung und Effekte: Wasser, Dampf, Funken, Konfetti und Nilos sprechender Kopf. Alles auf einer Zeichenfläche.
+// Fokusmodus: Während der Aufgaben kein Konfetti und keine Funken, die Stimme bleibt
+const leise = () => ruhig.matches || (S.fokus && !!document.querySelector('.stat.kind'));
 const Effekt = (() => {
   let cv, c, teile = [], an = false, vorher = 0;
   const z = (a, b) => a + Math.random() * (b - a), PAPIER = ['#ffc21a', '#c8231a', '#e4ff3a', '#ffffff', '#1f9fb0', '#0f55b8'];
@@ -38,7 +40,7 @@ const Effekt = (() => {
       start();
     },
     konfetti(n = 90) {
-      if (ruhig.matches) return;
+      if (leise()) return;
       for (let i = 0; i < n; i++) { const l = i % 2; dazu({ art: 'papier', x: l ? -10 : innerWidth + 10, y: innerHeight * z(.35, .7), vx: (l ? 1 : -1) * z(120, 620) * Math.min(1.4, innerWidth / 600), vy: z(-720, -260), g: 760, br: .9, r: z(4, 8), w: z(0, 6), dw: z(-9, 9), leben: z(1.6, 2.7), f: PAPIER[i % 6] }); }
       start();
     },
@@ -57,7 +59,7 @@ const Effekt = (() => {
       for (let i = 0; i < 16; i++) dazu({ art: 'dampf', x, y: y + 70 * m, vx: z(-190, 190) * m, vy: z(-26, 8), br: 1, r: z(20, 44) * m, leben: z(.8, 1.6), warte: z(.1, 1), f: '#cfe4eeff' }); start();
     },
     funken(x, y, n = 26) {
-      if (ruhig.matches) return;
+      if (leise()) return;
       for (let i = 0; i < n; i++) { const w = z(0, 6.28), v = z(60, 330); dazu({ art: 'funke', x, y, vx: Math.cos(w) * v, vy: Math.sin(w) * v - 60, g: 320, br: 1.6, r: z(3, 8), leben: z(.4, .95), f: i % 3 ? '#ffc21aff' : '#fff6cfff' }); }
       start();
     }

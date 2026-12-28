@@ -10,18 +10,22 @@ const leer = () => ({
     { id: 5, bild: '🔧', name: 'Zusammen bauen', preis: 4 }, { id: 6, bild: '🍕', name: 'Essen aussuchen', preis: 6 }, { id: 7, bild: '🚒', name: 'Ausflug aussuchen', preis: 16 }],
   eigene: [], bewegung: 'normal', mission: null, spielOffen: false, eingeloest: [], begruesst: false, mikro: null, funk: {},
   bau: [], ort: 'wache', name: '', farbe: 'gelb', klang: true, ruhig: false, socken: 0, tore: 0,
-  g: {}, letzte: [], check: [], probe: 0, farben: 'auto', tempo: 'normal', proTag: 3, plaudern: 'normal', gesagt: [], ansagen: {}, geraet: '', gehoert: {}, tonStand: '', schema: 2, neben: [], diagnose: false
+  g: {}, letzte: [], check: [], probe: 0, farben: 'auto', tempo: 'normal', proTag: 3, plaudern: 'normal', gesagt: [], ansagen: {}, geraet: '', gehoert: {}, tonStand: '', schema: 3, neben: [], diagnose: false,
+  // seit Phase B: Schreibstufe, feste Stufen, ausführlicher Verlauf, Trainingswörter, Freunde, Leseansicht
+  stufeS: 1, fest: { l: false, s: false }, abNr: { l: 0, s: 0 }, pnr: 0, prot: [], training: {}, freunde: {}, echeck: [], probeErg: null,
+  fokus: false, umfang: 'voll', fenster: 'aus', fensterArt: 'satz', schrift: 'andika', groesse: 'normal', zeile: 'normal', boegen: true
 });
 let S = leer(), speicherOk = true;
 // Prüft einen Spielstand und ergänzt, was fehlt. Unbekannte Felder bleiben stehen, nichts wird gelöscht.
 function pruefeStand(n) {
   if (!n || typeof n !== 'object' || n.v !== 1) throw new Error('kein Spielstand'); const l = leer(), s = Object.assign(leer(), n);
   for (const k in l) { if (Array.isArray(l[k]) !== Array.isArray(s[k]) || (l[k] && typeof l[k] === 'object' && (!s[k] || typeof s[k] !== 'object'))) s[k] = l[k]; if (typeof l[k] === 'number' && !Number.isFinite(s[k])) s[k] = l[k]; }
-  s.stufe = Math.max(1, Math.min(5, Math.round(s.stufe))); s.schema = 2; const m = s.mission; if (m && (!Array.isArray(m.plan) || !m.plan.length || !Number.isInteger(m.i) || m.i < 0)) s.mission = null; return s;
+  if (n.stufeS === undefined) s.stufeS = s.stufe; // vorher gab es nur eine Stufe
+  for (const k of ['stufe', 'stufeS']) s[k] = Math.max(1, Math.min(5, Math.round(s[k]))); s.schema = 3; const m = s.mission; if (m && (!Array.isArray(m.plan) || !m.plan.length || !Number.isInteger(m.i) || m.i < 0 || m.plan.some(x => !x || (x.t !== 'wahl' && !ue[x.t]) || !Array.isArray(x.w)))) s.mission = null; return s;
 }
 function lade() {
   let t = null; try { t = localStorage.getItem(SCHLUESSEL); } catch { speicherOk = false; } if (!t) return;
-  try { const n = JSON.parse(t); if (n.schema === undefined && !localStorage.getItem(SCHLUESSEL + '-vorher')) try { localStorage.setItem(SCHLUESSEL + '-vorher', t); } catch { /* kein Platz */ } S = pruefeStand(n); } // Kopie vom Stand vor der Umstellung
+  try { const n = JSON.parse(t); if (n.schema === undefined && !localStorage.getItem(SCHLUESSEL + '-vorher')) try { localStorage.setItem(SCHLUESSEL + '-vorher', t); } catch { /* kein Platz */ } if (n.schema === 2 && !localStorage.getItem(SCHLUESSEL + '-vor-b')) try { localStorage.setItem(SCHLUESSEL + '-vor-b', t); } catch { /* kein Platz */ } S = pruefeStand(n); } // Kopie vom Stand vor der Umstellung
   catch { try { localStorage.setItem(SCHLUESSEL + '-defekt', t); } catch { /* egal */ } } // unlesbaren Stand aufheben statt überschreiben
 }
 function sichere() { try { localStorage.setItem(SCHLUESSEL, JSON.stringify(S)); speicherOk = true; } catch { speicherOk = false; } }
@@ -45,8 +49,8 @@ const danach = (ms, f) => { const l = lauf; setTimeout(() => { if (l === lauf) f
 const ohneFarbe = wieder => S.farben === 'aus' || (S.farben !== 'an' && wieder && S.stufe >= 3) ? 'ohnefarbe' : '';
 // ---------- Töne (gesprochen wird in stimme.js) ----------
 function pieps(gut) {
-  if (S.klang === false || !AC || AC.state !== 'running') return;
-  (gut ? [523, 784] : [262]).forEach((f, i) => {
+  if (!gut || S.klang === false || !AC || AC.state !== 'running') return; // nichts, was nach „falsch“ klingt
+  [523, 784].forEach((f, i) => {
     const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + i * .11;
     o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .22);
     o.connect(g).connect(Mixer.ein()); o.start(t); o.stop(t + .24);
@@ -134,49 +138,12 @@ function satzTreffer(texte, woerter) {
   return best;
 }
 
-// ---------- Wortauswahl und Lernstand ----------
-const alleWoerter = () => WOERTER.concat(S.eigene.map(e => ({ id: e.silben.join(''), silben: e.silben, bild: '', stufe: S.stufe, laute: null, gruppe: '', eigen: true })));
-const wort = id => alleWoerter().find(w => w.id === id) || WOERTER[0];
-const fach = (id, art) => S.w[id]?.[art] ?? 0;
-function quote(n = 20) { const l = S.log.slice(-n); return l.length < 8 ? .8 : l.filter(x => x[3]).length / l.length; }
-// art: 'l' = lesen, 's' = schreiben. Fach 0 bis 4 wie im Karteikasten.
-function merke(w, art, richtig, uebung) {
-  const e = S.w[w.id] ??= { l: 0, s: 0 };
-  e[art] = richtig ? Math.min(4, e[art] + 1) : Math.max(0, e[art] - 1); e.t = tagText();
-  if (!richtig) e.f = (e.f || 0) + 1;
-  S.log.push([tagText(), uebung, w.id, richtig ? 1 : 0, w.stufe]); S.log = S.log.slice(-900); sichere();
-}
-// Was nicht als richtig oder falsch zählt: 'technik' (Ton fehlte), 'uebersprungen', 'unsicher' (Erkennung), 'selbst' (Kind sagt: gelesen)
-function nebenbei(uebung, id, art) { S.neben.push([tagText(), uebung, id, art]); S.neben = S.neben.slice(-300); sichere(); }
-// Zwischenstand: Jede fertige Aufgabe einer Station ist sofort gespeichert. Nach Pause oder Neuladen geht es mit der nächsten weiter.
+// ---------- Zwischenstand ----------
+// Jede fertige Aufgabe einer Station ist sofort gespeichert. Nach Pause oder Neuladen geht es mit der nächsten weiter.
 const platzDa = () => (frei || S.mission)?.j || 0;
 function erledigt(n, z) { const m = frei || S.mission; if (!m) return; m.j = n; if (z) m.z = z; sichere(); }
-// Ergebnis einer Höraufgabe eintragen. null = übersprungen. Fehlte der Ton, zählt es weder richtig noch falsch.
-function werte(w, art, gut, uebung) { if (gut === null) nebenbei(uebung, w.id, 'uebersprungen'); else if (technisch()) nebenbei(uebung, w.id, 'technik'); else merke(w, art, gut, uebung); }
-function waehle(n, art, darf = () => true, ohne = []) {
-  const heute = tagText(), leicht = quote() < .65;
-  let pool = alleWoerter().filter(w => w.stufe <= S.stufe && darf(w) && !ohne.includes(w.id));
-  if (pool.length < n) pool = WOERTER.filter(w => w.stufe <= Math.min(5, S.stufe + 1) && darf(w));
-  return pool.map(w => {
-    let g = w.eigen ? 3 : w.stufe === S.stufe ? (leicht ? 1 : 2.4) : .8;
-    g *= [2, 1.8, 1.2, .6, .3][fach(w.id, art)]; if (S.w[w.id]?.t === heute) g *= .4;
-    return [Math.random() ** (1 / g), w];
-  }).sort((a, b) => b[0] - a[0]).slice(0, n).map(x => x[1].id);
-}
-function pruefeStufe() { // nach 20 Antworten auf dieser Stufe: ab 85 % höher, unter 55 % leichter. Wer lange dabei ist, kommt schon ab 70 % weiter, damit es nicht langweilig wird
-  const alle = S.log.filter(x => x[4] === S.stufe), l = alle.slice(-20), q = l.filter(x => x[3]).length / l.length;
-  if (l.length < 20) return 0;
-  const alt = S.stufe;
-  if (q >= .85 || (alle.length >= 45 && q >= .7)) setzeStufe(Math.min(5, alt + 1)); else if (q < .55) setzeStufe(Math.max(1, alt - 1));
-  return S.stufe - alt;
-}
-function setzeStufe(s) { // auf der neuen Stufe beginnt das Zählen von vorn
-  if (s === S.stufe) return;
-  S.stufe = s; S.log.forEach(x => { if (x[4] === s) x[4] = 0; }); sichere();
-}
 // Silben, die einzeln gesprochen eindeutig klingen (dritter Wert in verz.silben = zu kurz oder undeutlich)
 const hoerbar = w => w.silben.map((s, i) => i).filter(i => w.silben[i].length > 1 && !/^ck/i.test(w.silben[i]) && !verz.silben[w.id]?.[i]?.[2]);
-const wieviele = () => quote() < .65 ? 2 : 3;
 
 // ---------- Bausteine ----------
 const wortHTML = (w, knopf) => `<div class="wort ${w.id.length > 9 ? 'lang' : ''}" lang="de">${w.silben.map((s, i) => knopf ? `<button class="sil" data-s="${i}">${esc(s)}</button>` : `<span class="sil">${esc(s)}</span>`).join('')}</div>`;
@@ -196,7 +163,7 @@ function seite(teile, innen, { kopf = '<span></span>', stumm = false, zurueck = 
 }
 function rahmen(teile, innen, stumm) {
   const m = frei || S.mission, ort = { loeschen: 'glut', elf: 'stadion' }[teile[0]] || '';
-  seite(teile, innen, { stumm, ort, zurueck: frei ? () => { const o = frei.ort; frei = null; raum(o); } : pauseSeite, pause: !frei, kopf: m.art === 'buch' ? `<b>${esc('Freie Geschichte')}</b>` : `<div class="sterne" role="img" aria-label="${m.i} von ${m.plan.length} Sternen">${m.plan.map((_, i) => B.stern(i < m.i)).join('')}</div>` });
+  seite(teile, innen, { stumm, ort, zurueck: frei ? () => { const o = frei.ort; frei = null; bibliothek(o); } : pauseSeite, pause: !frei, kopf: m.art === 'buch' ? '<b>Nilos Geschichten</b>' : `<div class="fort"><b>${Math.min(m.i + 1, m.plan.length)} von ${m.plan.length}</b><div class="sterne" role="img" aria-label="${m.i} von ${m.plan.length} Sternen">${m.plan.map((_, i) => B.stern(i < m.i)).join('')}</div></div>` });
 }
 const $ = s => app.querySelector(s), $$ = (s, wo = app) => [...wo.querySelectorAll(s)];
 // Pause geht auf jeder Seite eines Einsatzes. Der Stand ist da schon gespeichert.
@@ -211,22 +178,27 @@ let letztesLob = [];
 const lobKey = () => { const k = eins([0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11].filter(n => !letztesLob.includes(n))); letztesLob = [k, ...letztesLob].slice(0, 6); return 'gut' + k; };
 const lob = () => sprichAls(LOB, lobKey());
 
-// Auswahl mit Hilfe: erst ein neuer Versuch, dann zeigt Nilo die Lösung. Endet immer mit der richtigen Antwort.
-// tippe(i) nimmt eine Antwort an, egal ob getippt oder gesprochen. hilfe(fehler) kann eigene Hinweise geben.
+// Tipp unter der Aufgabe: steht da und wird gesprochen
+function tipp(key, html = '', ...dann) {
+  let e = $('#tipp'); if (!$('.mitte')) return; if (!e) { $('.mitte').insertAdjacentHTML('beforeend', '<p class="tipp" id="tipp" aria-live="polite"></p>'); e = $('#tipp'); }
+  e.innerHTML = html || esc(SAETZE[key]); e.scrollIntoView({ block: 'nearest' }); return sprich(key, ...dann);
+}
+// Auswahl mit Hilfe in drei Schritten: 1. ein genauer Hinweis, 2. gezielte Hilfe, 3. zusammen lösen. Niemand bleibt stecken.
+// Ergebnis: 'selbst', 'korr' (allein verbessert), 'hilfe', 'geloest' oder null (wegen Tonstörung übersprungen).
+// tippe(i) nimmt eine Antwort an, egal ob getippt oder gesprochen. eins(i), zwei(i), drei() sind die Hilfen der Übung.
 let tippe = () => {};
-function auswahl(ok, beiFehler, hilfe) {
+function auswahl(ok, { eins = () => tipp('tipp_bild'), zwei = () => {}, drei } = {}) {
   const wo = $('.wahl'), k = $$('.wahl .karte'); let fehler = 0;
   return nurJetzt(new Promise(fertig => {
     if (hoerziel) hoerziel.raus = () => { wo.classList.add('gesperrt'); schweig(); fertig(null); }; // Überspringen bei Tonstörung
     tippe = async i => {
       if (!wo.isConnected || wo.classList.contains('gesperrt')) return;
-      const e = k[i];
-      if (i === ok) { wo.classList.add('gesperrt'); e.classList.remove('zeig'); e.classList.add('ok'); $('.tonweg')?.remove(); schweig(); pieps(1); Effekt.funken(...Effekt.stelle(e)); return fertig(fehler === 0); }
-      fehler++; wo.classList.add('gesperrt'); e?.classList.add('wackel', 'weg'); schweig(); pieps(0);
-      await warte(350);
-      if (hilfe && fehler < 3) await hilfe(fehler, i);
-      else { if (fehler > 1 || k.length < 3) { k[ok].classList.add('zeig'); await sprich('loesung'); } else await sprich('nochmal'); await beiFehler?.(); }
-      wo.classList.remove('gesperrt');
+      const e = k[i], knapp = k.length < 3; // bei zwei Antworten verrät die erste schon die Lösung
+      if (i === ok) { wo.classList.add('gesperrt'); e.classList.remove('zeig'); e.classList.add('ok'); $('.tonweg')?.remove(); $('#tipp')?.remove(); schweig(); pieps(1); Effekt.funken(...Effekt.stelle(e)); return fertig(!fehler ? 'selbst' : fehler === 1 && !knapp ? 'korr' : fehler < 3 && !(knapp && fehler > 1) ? 'hilfe' : 'geloest'); }
+      fehler++; wo.classList.add('gesperrt'); e?.classList.add('versucht'); schweig();
+      await warte(300); wo.classList.remove('gesperrt');
+      if (fehler === 1 && !knapp) eins(i); else if (fehler < 3 && !(knapp && fehler > 1)) zwei(i);
+      else { k[ok].classList.add('zeig'); if (drei) drei(); else tipp('zusammen'); }
     };
     k.forEach((e, i) => e.onclick = () => tippe(i));
   }));
@@ -234,7 +206,7 @@ function auswahl(ok, beiFehler, hilfe) {
 // Bilder, die nicht zum Wort passen
 function andere(w, n) {
   const rest = misch(WOERTER.filter(x => x.id !== w.id && x.stufe <= Math.max(2, S.stufe) && x.bild !== w.bild && (!x.gruppe || x.gruppe !== w.gruppe))), f = [];
-  if (quote() >= .65) rest.sort((a, b) => (b.id[0] === w.id[0]) - (a.id[0] === w.id[0]));
+  if (quote(20, 'l') >= .65) rest.sort((a, b) => (b.id[0] === w.id[0]) - (a.id[0] === w.id[0]));
   for (const x of rest) if (f.length < n && !f.some(y => y.gruppe && y.gruppe === x.gruppe)) f.push(x);
   return f;
 }
@@ -246,10 +218,12 @@ async function ergebnis(w) {
   $$('.sil').forEach((e, i) => e.onclick = () => sprich(() => sagSilbe(w, i)));
   sprich(lobKey(), l); await klick('#ok');
 }
+// Hilfen beim Lesen eines Wortes: noch mal in Silben lesen, dann vormachen, dann zusammen
+const wortHilfe = w => ({ zwei: () => { $('.wort .sil')?.classList.add('laut'); tipp('modell', '', () => sagLangsam(w)); }, drei: () => tipp('zusammen', '', () => sagWort(w)) });
 // Das Wort wirklich lesen: laut ins Mikrofon oder das passende Bild finden
 async function lesen(w, geholfen) {
   if (mikAn()) {
-    rahmen(['selbst'], `${wortHTML(w)}${mikKnopf('Vorlesen')}<div class="reihe"><button class="neben" id="selbst">Ich habe gelesen</button>${w.bild ? `<button class="neben" id="statt">${B.pic('🌹')} Lieber Bilder</button>` : ''}</div>`);
+    rahmen(['selbst'], `${wortHTML(w)}<div class="reihe">${mikKnopf('Vorlesen')}<button class="mik still" id="selbst"><i>${B.haken()}</i><span>Ich habe gelesen</span></button></div><div class="reihe">${w.bild ? `<button class="neben" id="statt">${B.pic('🌹')} Lieber Bilder</button>` : ''}</div>`);
     let unklar = false;
     const wie = await nurJetzt(new Promise(fertig => {
       let v = 0; if ($('#statt')) $('#statt').onclick = () => fertig('bild'); $('#selbst').onclick = () => fertig('selbst');
@@ -261,17 +235,40 @@ async function lesen(w, geholfen) {
         await sprich(...(e === 'unsicher' || grund === 'leer' ? ['unsicher'] : ['lesehilfe', () => sagLangsam(w), () => sagWort(w)]));
       }, t => gehoert(t, w.id) === 'ja');
     }));
-    if (wie === 'gut') return merke(w, 'l', !geholfen, 'lesen');
-    if (wie !== 'bild') return nebenbei('lesen', w.id, unklar ? 'unsicher' : 'selbst'); // zählt als geübt, nicht als Fehler
+    if (wie === 'gut') return merke(w, 'l', geholfen ? 'hilfe' : 'selbst', 'lesen');
+    if (wie !== 'bild') return nebenbei('lesen', w.id, unklar ? 'unsicher' : 'gelesen'); // zählt als geübt, nicht als Fehler
   }
   if (!w.bild) return;
-  const opt = misch([w, ...andere(w, wieviele() - 1)]);
+  const opt = misch([w, ...andere(w, wieviele('l') - 1)]);
   rahmen(['bild'], `${wortHTML(w)}${bildWahl(opt.map(o => o.bild))}`);
-  const gut = await auswahl(opt.indexOf(w), () => sagLangsam(w)); merke(w, 'l', gut && !geholfen, 'lesen');
+  merke(w, 'l', mitH(await auswahl(opt.indexOf(w), wortHilfe(w)), geholfen), 'lesen');
 }
 
 // ---------- Übungen ----------
 const VOKAL = /au|äu|eu|ei|ai|ie|ee|aa|oo|[aeiouäöüy]/i;
+const kachelFeld = (teile, t) => `<div class="kacheln">${teile.map((x, i) => `<button class="kachel" data-i="${i}">${esc(x.t)}</button>`).join('')}</div><div class="reihe fest">${hoerKnopf(t)}<button class="neben rand" id="undo" disabled>${B.nochmal()} Zurück</button></div>`;
+// Teile in eine Reihe legen. Zurücknehmen geht immer und ist kein Fehler. Erst wenn alles liegt, schaut Nilo mit drauf.
+// soll: richtige Teile, vor(j): macht Stelle j vor, eins: Hinweis nach dem ersten Versuch
+function legen({ soll, teile, male, eins, vor, ganz, start }) {
+  const k = $$('.kachel'), undo = $('#undo'); let l = [], fehler = 0, prueft = false; male(l);
+  const zeig = () => { k.forEach((e, i) => e.classList.toggle('weg', l.some(x => x.i === i))); undo.disabled = !l.length || prueft; };
+  return nurJetzt(new Promise(fertig => {
+    start?.(fertig);
+    undo.onclick = () => { if (prueft || !l.length) return; l.pop(); $('#tipp')?.remove(); male(l); zeig(); };
+    $('#z').onclick = e => { const j = $$('#z .platz, #z .sil').indexOf(e.target.closest('.platz,.sil')); if (prueft || j < 0 || j >= l.length) return; l = l.slice(0, j); male(l); zeig(); }; // auf ein liegendes Teil tippen nimmt es zurück
+    k.forEach((e, i) => e.onclick = async () => {
+      if (prueft || l.length >= soll.length || l.some(x => x.i === i)) return;
+      l.push({ i, t: teile[i].t }); male(l); if (teile[i].sag) sprich(teile[i].sag);
+      const falsch = soll.map((s, j) => l[j]?.t === s ? -1 : j).filter(j => j >= 0); prueft = l.length === soll.length; zeig(); if (!prueft) return;
+      if (!falsch.length) { $('#tipp')?.remove(); await ausreden(); pieps(1); await warte(400); return fertig(!fehler ? 'selbst' : fehler === 1 ? 'korr' : fehler === 2 ? 'hilfe' : 'geloest'); }
+      fehler++; await ausreden(); await warte(250);
+      if (fehler === 1) { prueft = false; zeig(); tipp(eins); return; } // selbst suchen, mit „Zurück“ verbessern
+      if (fehler === 2) { male(l, falsch); tipp('hilf_stelle', '', () => vor(falsch[0])); await warte(1800); l = l.slice(0, falsch[0]); prueft = false; male(l); zeig(); return; }
+      l = soll.map((t, j) => ({ i: teile.findIndex((x, i) => x.t === t && soll.slice(0, j).filter(y => y === t).length === teile.slice(0, i).filter(y => y.t === t).length), t })); male(l); zeig(); await tipp('zusammen_bau', '', ganz); await warte(600); fertig('geloest');
+    });
+    zeig();
+  }));
+}
 const ue = {
   // Silben hüpfen: Wort lesen, bewegen, Silben zählen. Die Zahl wird geprüft, danach wird das Wort gelesen.
   async sprung(ids) {
@@ -285,39 +282,10 @@ const ue = {
       rahmen([mik ? 'wievielemik' : 'wieviele'], `<div id="z">${schlicht(w)}</div>${hoerKnopf('Wort hören')}<div class="wahl" style="--n:${max}">${Array.from({ length: max }, (_, i) => `<button class="karte">${i + 1}</button>`).join('')}</div>${mik ? mikKnopf('Zahl sagen') : ''}`);
       $('#hoer').onclick = hoer;
       mikBereit(zahlAus, (n, grund) => { if (n) tippe(n - 1); else if (grund !== 'aus') sprich('nichtverstanden'); });
-      const gut = await auswahl(w.silben.length - 1, () => sagLangsam(w), async f => {
-        geholfen = true; if (f > 1) $('#z').innerHTML = wortHTML(w);
-        await sprich(f > 1 ? 'zeighilfe' : 'zaehlhilfe', () => sagLangsam(w));
-      });
-      S.log.push([tagText(), 'sprung', w.id, gut ? 1 : 0, 0]); sichere(); await warte(300);
+      const art2 = await auswahl(w.silben.length - 1, { eins: () => tipp('tipp_zahl'), zwei: () => { geholfen = true; tipp('zaehlhilfe', '', () => sagLangsam(w)); }, drei: () => { geholfen = true; $('#z').innerHTML = wortHTML(w); tipp('zeighilfe', '', () => sagLangsam(w)); } });
+      buche('h', 'sprung', w.id, mitH(art2, geholfen)); await warte(300);
       await lesen(w, geholfen); erledigt(nr + 1); await ergebnis(w);
     }
-  },
-  // Funkspruch: ein kurzer Text zum Selberlesen, danach eine Frage zum Inhalt
-  async funk([id]) {
-    const g = GESCHICHTEN.find(x => x.id === id) || GESCHICHTEN[0], saetze = g.zeilen.slice(0, -1);
-    if (AC) await nurJetzt(ladeText(g.id));
-    const hoere = i => () => mitlesen($(`[data-z="${i}"]`), `f:${g.id}.${i}`, g.zeilen[i]);
-    const satzHTML = (z, i) => textHTML(z, i === saetze.length ? 'frage' : '', i);
-    for (const [i, z] of saetze.entries()) {
-      if (i < platzDa()) continue; const mik = mikAn(), alle = z.split(' ').map(nurWort);
-      rahmen([mik ? 'funkmik' : 'funk', 'haken'], `<div class="funk ${ohneFarbe()}"><b>Funkspruch ${i + 1} von ${saetze.length}</b>${satzHTML(z, i)}</div>${mik ? mikKnopf('Vorlesen') : ''}<div class="reihe">${leserHTML('Satz hören')}${haken('Gelesen', 'spaeter')}</div>`, i > 0);
-      antippbar(); leser(hoere(i)); { const h = $('#hoer'); h.classList.add('spaeter'); danach(1000 + alle.length * 700, () => h.classList.remove('spaeter')); } // erst selbst versuchen, Wörter sind sofort antippbar
-      const da = () => $('#ok')?.classList.remove('spaeter'); danach(1200 + alle.length * 500, da); // erst lesen, dann weiter
-      const treffer = t => satzTreffer(t, alle);
-      mikBereit(treffer, (ok, grund) => {
-        da(); if (!ok) return grund !== 'aus' && sprich('nichtverstanden');
-        $$('.w').forEach((e, j) => ok[j] && e.classList.add('gut'));
-        const n = $$('.w.gut').length / alle.length; if (n >= .6) { pieps(1); sprich('satzgut'); } else sprich('satzfast');
-      }, t => treffer(t).every(Boolean));
-      await klick('#ok'); erledigt(i + 1);
-    }
-    if (platzDa() > saetze.length) return; // Frage war schon beantwortet
-    const opt = misch(g.bilder), ids = WOERTER.filter(w => w.bild === g.bilder[0]).map(w => w.id), stelle = saetze.map((z, i) => i).filter(i => ids.some(x => saetze[i].replace(/-/g, '').includes(x)));
-    rahmen(['frage'], `<div class="funk eng ${ohneFarbe()}">${saetze.map(satzHTML).join('')}</div>${satzHTML(g.zeilen.at(-1), saetze.length)}<div class="reihe">${leserHTML('Frage hören')}</div>${bildWahl(opt)}`);
-    antippbar(); leser(hoere(saetze.length));
-    const gut = await auswahl(opt.indexOf(g.bilder[0]), null, async () => { stelle.forEach(i => $(`[data-z="${i}"]`).classList.add('treffer')); await sprich('schaunach', ...stelle.map(hoere)); });
-    S.log.push([tagText(), 'funk', g.id, gut ? 1 : 0, 0]); S.funk[g.id] = (S.funk[g.id] || 0) + 1; erledigt(saetze.length + 1); await lob(); await ausklang();
   },
   // Feuer löschen: Im Wort fehlt eine Silbe
   async loeschen(ids) {
@@ -327,13 +295,13 @@ const ue = {
       const pool = new Map(); WOERTER.filter(x => x.stufe <= S.stufe).forEach(x => x.silben.forEach((t, j) => { t = t.toLowerCase(); if (t.length > 1 && t !== s && x.laute[j] !== laut && !/^ck/.test(t)) pool.set(t, x.laute[j]); }));
       const nah = t => (t[0] === s[0]) * 2 + (t.at(-1) === s.at(-1)) * 1.5 - Math.abs(t.length - s.length) + (t.match(VOKAL)?.[0] === s.match(VOKAL)?.[0]);
       const sortiert = misch([...pool.keys()]).sort((a, b) => nah(b) - nah(a));
-      const falsch = misch(quote() < .65 ? misch([...pool.keys()]) : sortiert.slice(0, 7)).slice(0, wieviele() - 1), opt = misch([s, ...falsch]);
+      const falsch = misch(quote(20, 'l') < .65 ? misch([...pool.keys()]) : sortiert.slice(0, 7)).slice(0, wieviele('l') - 1), opt = misch([s, ...falsch]);
       const sag = async () => { const e = await sagWort(w); if (e === 'interrupted') return e; await warte(250); await sagSilbe(w, i); return e; };
       const luecke = `<div class="wort ${w.id.length > 9 ? 'lang' : ''}" lang="de">${w.silben.map((x, j) => `<span class="sil">${j === i ? '<span class="luecke breit">?</span>' : esc(x)}</span>`).join('')}</div>`;
       rahmen(['loeschen', sag], `<div id="h">${B.brand(nr, ids.length)}</div><div id="z">${luecke}</div>${hoerKnopf('Hören')}<div class="wahl" style="--n:${opt.length}">${opt.map(t => `<button class="karte">${i ? t : t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div>`, nr > 0);
       hoerziel = { key: 'w:' + w.id, hilfe: () => { $('#z').innerHTML = wortHTML(w); } };
       if (nr) sprich(sag); $('#hoer').onclick = () => sprich(sag);
-      const gut = await auswahl(opt.indexOf(s), () => sagSilbe(w, i)); werte(w, 'l', gut, 'loeschen'); hoerziel = null; erledigt(nr + 1);
+      const art = await auswahl(opt.indexOf(s), { eins: () => tipp('tipp_silbe', '', () => sagWort(w)), zwei: () => tipp('hilf_silbe', '', () => sagSilbe(w, i)), drei: () => tipp('zusammen', `So heißt das Wort: <b>${esc(w.silben.join('-'))}</b>. Tippe auf die Silbe.`, () => sagLangsam(w)) }); werte(w, 'b', art, 'loeschen'); hoerziel = null; erledigt(nr + 1);
       const f = $('.haus .feuer'); if (f) { Effekt.wasser(...Effekt.stelle(f)); await warte(620); }
       $('#h').innerHTML = B.brand(nr + 1, ids.length); $('#z').innerHTML = wortHTML(w); await sprich(() => sagLangsam(w), () => sagWort(w)); if (nr === ids.length - 1) await lob(); await ausklang(350);
     }
@@ -343,71 +311,53 @@ const ue = {
       if (nr < platzDa()) continue; const w = wort(id), mitE = w.silben.length - 1, letzte = w.silben[mitE].match(VOKAL)?.[0].toLowerCase();
       const i = letzte === 'e' && mitE && Math.random() < .7 ? mitE : zufall(w.silben.length), t = w.silben[i], m = t.match(VOKAL), k = m[0];
       const doppel = k.length > 1, sperr = { e: 'ä', 'ä': 'e', ie: 'i', ee: 'e', i: 'ie', eu: 'äu', 'äu': 'eu', ei: 'ai', ai: 'ei' }[k.toLowerCase()];
-      const falsch = misch((doppel ? ['au', 'ei', 'eu', 'ie', 'a', 'o'] : ['a', 'e', 'i', 'o', 'u']).filter(x => x !== k.toLowerCase() && x !== sperr)).slice(0, wieviele() - 1);
+      const falsch = misch((doppel ? ['au', 'ei', 'eu', 'ie', 'a', 'o'] : ['a', 'e', 'i', 'o', 'u']).filter(x => x !== k.toLowerCase() && x !== sperr)).slice(0, wieviele('s') - 1);
       const gross = x => k[0] !== k[0].toLowerCase() ? x[0].toUpperCase() + x.slice(1) : x, opt = misch([k, ...falsch.map(gross)]);
       const bau = f => `<div class="wort ${w.id.length > 9 ? 'lang' : ''}">${w.silben.map((s, j) => j !== i ? `<span class="sil">${esc(s)}</span>` : `<span class="sil">${esc(s.slice(0, m.index))}<span class="luecke ${f ? 'voll' : ''}">${f || B.krone()}</span>${esc(s.slice(m.index + k.length))}</span>`).join('')}</div>`;
       const sag = async () => { const e = await sagWort(w); if (e === 'interrupted') return e; await warte(200); return sagLangsam(w); };
       rahmen(['koenig', sag], `${foto(w)}<div id="z">${bau()}</div>${hoerKnopf('Silben hören')}<div class="wahl" style="--n:${opt.length}">${opt.map(x => `<button class="karte">${x}</button>`).join('')}</div>`, nr > 0);
       if (!w.bild) hoerziel = { key: 'w:' + w.id, hilfe: () => { $('#z').innerHTML = wortHTML(w); } };
       $('#hoer').onclick = () => sprich(sag); if (nr) sprich(sag);
-      const gut = await auswahl(opt.indexOf(k), () => sagSilbe(w, i)); werte(w, 's', gut, 'koenig'); erledigt(nr + 1);
+      const art = await auswahl(opt.indexOf(k), { eins: () => tipp('tipp_laut', '', () => sagSilbe(w, i)), zwei: () => { $$('#z .sil')[i].classList.add('laut'); tipp('hilf_silbe', '', () => sagLangsam(w)); }, drei: () => tipp('zusammen', `In <b>${esc(w.id)}</b> sitzt hier <b>${esc(k)}</b>. Tippe darauf.`, () => sagSilbe(w, i)) }); werte(w, 's', art, 'koenig'); erledigt(nr + 1);
       $('#z').innerHTML = bau(k); await warte(500); await ergebnis(w);
     }
   },
+  // Wort bauen: Silben antippen, zurücknehmen, prüfen lassen. Geprüft wird erst das ganze Wort.
   async bauen(ids) {
     for (const [nr, id] of ids.entries()) {
-      if (nr < platzDa()) continue; const w = wort(id), fremd = w.silben.length < 3 ? [eins(eins(WOERTER.filter(x => x.stufe <= S.stufe && x.id !== w.id && x.silben.every(s => !w.silben.some(y => y.toLowerCase() === s.toLowerCase())))).silben).toLowerCase()] : [];
-      const teile = misch([...w.silben.map(s => s.toLowerCase()), ...fremd]);
-      const plaetze = n => `<div class="wort ${w.id.length > 9 ? 'lang' : ''}">${w.silben.map((s, i) => `<span class="sil">${i < n ? esc(s) : '&nbsp;'.repeat(s.length + 1)}</span>`).join('')}</div>`;
-      const sag = () => sagWort(w);
-      rahmen(['bauen', sag], `${foto(w)}<div id="z">${plaetze(0)}</div>${hoerKnopf('Wort hören')}<div class="kacheln">${teile.map(t => `<button class="kachel" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>`, nr > 0);
+      if (nr < platzDa()) continue; const w = wort(id), soll = w.silben.map(s => s.toLowerCase()), P = WOERTER.filter(x => x.stufe <= S.stufeS && x.id !== w.id && x.silben.every(s => !soll.includes(s.toLowerCase()))), f = soll.length < 3 && P.length ? eins(P) : null, fi = f ? zufall(f.silben.length) : 0;
+      const teile = misch([...soll.map((t, i) => ({ t, sag: () => sagSilbe(w, i) })), ...(f ? [{ t: f.silben[fi].toLowerCase(), sag: () => sagSilbe(f, fi) }] : [])]), sag = () => sagWort(w);
+      const male = (l, falsch) => { $('#z').innerHTML = `<div class="wort ${w.id.length > 9 ? 'lang' : ''}">${soll.map((s, i) => `<span class="sil ${falsch?.includes(i) ? 'offen' : ''}">${l[i] ? esc(i ? l[i].t : l[i].t[0].toUpperCase() + l[i].t.slice(1)) : '&nbsp;'.repeat(s.length + 1)}</span>`).join('')}</div>`; };
+      rahmen(['bauen', sag], `${foto(w)}<div id="z"></div>${kachelFeld(teile, 'Wort hören')}`, nr > 0);
       $('#hoer').onclick = () => sprich(sag); if (nr) sprich(sag);
-      let n = 0, fehler = 0, hier = 0;
-      const raus = await nurJetzt(new Promise(fertig => { if (!w.bild) hoerziel = { key: 'w:' + w.id, hilfe: () => { const h = $('.schlicht'); if (!h) $('#z').insertAdjacentHTML('beforebegin', schlicht(w)); }, raus: () => fertig(true) }; $$('.kachel').forEach(e => e.onclick = () => {
-        if (n >= w.silben.length) return;
-        if (e.dataset.t === w.silben[n].toLowerCase()) {
-          const j = n; sprich(() => sagSilbe(w, j)); n++; hier = 0; $$('.kachel').forEach(x => x.classList.remove('zeig')); e.classList.add('weg'); $('#z').innerHTML = plaetze(n);
-          if (n === w.silben.length) { pieps(1); danach(500, () => ausreden().then(() => fertig(false))); }
-        } else { fehler++; hier++; pieps(0); e.classList.remove('wackel'); void e.offsetWidth; e.classList.add('wackel'); const j = n; sprich(() => sagSilbe(w, j)); if (hier > 1) $$('.kachel').find(x => !x.classList.contains('weg') && x.dataset.t === w.silben[n].toLowerCase()).classList.add('zeig'); }
-      }); }));
-      werte(w, 's', raus ? null : !fehler, 'bauen'); erledigt(nr + 1); await ergebnis(w);
+      const art = await legen({ soll, teile, male, eins: 'tipp_bauen', vor: j => sagSilbe(w, j), ganz: () => sagLangsam(w), start: fertig => { if (!w.bild) hoerziel = { key: 'w:' + w.id, hilfe: () => { if (!$('.schlicht')) $('#z').insertAdjacentHTML('beforebegin', schlicht(w)); }, raus: () => fertig(null) }; } });
+      werte(w, 's', art, 'bauen'); erledigt(nr + 1); await ergebnis(w);
     }
   },
   async diktat(ids) {
     for (const [nr, id] of ids.entries()) {
-      if (nr < platzDa()) continue; const w = wort(id), weg = S.bewegung === 'leise' ? 'weg4' : 'weg' + (S.stufe > 1 ? zufall(5) : eins([0, 1, 2, 4]));
+      if (nr < platzDa()) continue; const w = wort(id), weg = S.bewegung === 'leise' ? 'weg4' : 'weg' + (S.stufeS > 1 ? zufall(5) : eins([0, 1, 2, 4]));
 const sag = async () => { const e = await sagWort(w); if (e === 'interrupted') return e; await warte(200); return sagLangsam(w); };
       rahmen(['lauf1', sag, 'gemerkt'], `${foto(w)}${wortHTML(w, 1)}${hoerKnopf('Wort hören')}${haken('Gemerkt')}`);
       $('#hoer').onclick = () => sprich(sag); $$('.sil').forEach((e, i) => e.onclick = () => sprich(() => sagSilbe(w, i)));
       await klick('#ok');
       rahmen([weg, 'zurueck'], `${figur(S.mission?.ort || S.ort, 'winkt', 'stehend')}${haken('Bin zurück', 'spaeter')}`);
       danach(6000, () => $('#ok')?.classList.remove('spaeter')); await klick('#ok');
-      const b = [...w.id], fremd = misch([...'aeioumnlrstdbgk'].filter(x => !w.id.toLowerCase().includes(x))).slice(0, 2), teile = misch([...b, ...fremd]);
-      let p = 0, fehler = 0, hier = 0;
-      const male = () => { let k = 0; $('#z').innerHTML = w.silben.map(s => `<div class="gruppe">${[...s].map(c => { const h = `<span class="platz ${k === p ? 'dran' : ''}">${k < p ? esc(c) : ''}</span>`; k++; return h; }).join('')}</div>`).join(''); };
-      rahmen(['schreiben'], `${foto(w)}<div class="plaetze" id="z"></div>${hoerKnopf('Silben hören')}<div class="kacheln">${teile.map(t => `<button class="kachel" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>`);
-      $('.mitte').classList.add('schreib'); male(); $('#hoer').onclick = () => sprich(() => sagLangsam(w));
-      await nurJetzt(new Promise(fertig => $$('.kachel').forEach(e => e.onclick = () => {
-        if (p >= b.length) return;
-        if (e.dataset.t === b[p]) {
-          p++; hier = 0; $$('.kachel').forEach(x => x.classList.remove('zeig')); e.classList.add('weg'); male();
-          let ende = 0; w.silben.forEach((s, i) => { ende += [...s].length; if (ende === p) sprich(() => sagSilbe(w, i)); });
-          if (p === b.length) { pieps(1); danach(500, () => ausreden().then(fertig)); }
-        } else {
-          fehler++; hier++; pieps(0); e.classList.remove('wackel'); void e.offsetWidth; e.classList.add('wackel');
-          let ende = 0; const i = w.silben.findIndex(s => (ende += [...s].length) > p); sprich(() => sagSilbe(w, i));
-          if (hier > 1) $$('.kachel').find(x => !x.classList.contains('weg') && x.dataset.t === b[p]).classList.add('zeig');
-        }
-      })));
-      merke(w, 's', fehler < 2, 'diktat'); erledigt(nr + 1); await ergebnis(w);
+      const b = [...w.id], fremd = misch([...'aeioumnlrstdbgk'].filter(x => !w.id.toLowerCase().includes(x))).slice(0, 2), teile = misch([...b, ...fremd].map(t => ({ t })));
+      const male = (l, falsch) => { let k = 0; $('#z').innerHTML = w.silben.map(s => `<div class="gruppe">${[...s].map(() => { const h = `<span class="platz ${k === l.length ? 'dran' : ''} ${falsch?.includes(k) ? 'offen' : ''}">${l[k] ? esc(l[k].t) : ''}</span>`; k++; return h; }).join('')}</div>`).join(''); };
+      const silbeVon = p => { let e = 0; return w.silben.findIndex(s => (e += [...s].length) > p); };
+      rahmen(['schreiben'], `${foto(w)}<div class="plaetze" id="z"></div>${kachelFeld(teile, 'Silben hören')}`);
+      $('.mitte').classList.add('schreib'); $('#hoer').onclick = () => sprich(() => sagLangsam(w));
+      const art = await legen({ soll: b, teile, male, eins: 'tipp_schreiben', vor: j => sagSilbe(w, silbeVon(j)), ganz: () => sagLangsam(w) });
+      merke(w, 's', art, 'diktat'); erledigt(nr + 1); await ergebnis(w);
     }
   },
   async elf(ids) {
     for (const [nr, id] of ids.entries()) {
-      if (nr < platzDa()) continue; const w = wort(id), opt = misch([w, ...andere(w, wieviele() - 1)]); let hilfe = false;
+      if (nr < platzDa()) continue; const w = wort(id), opt = misch([w, ...andere(w, wieviele('l') - 1)]); let hilfe = false;
       rahmen(['elf', 'hilfe'], `${wortHTML(w, 1)}${bildWahl(opt.map(o => o.bild))}`, nr > 0);
       $$('.sil').forEach((e, i) => e.onclick = () => { hilfe = true; sprich(() => sagSilbe(w, i)); });
-      const gut = await auswahl(opt.indexOf(w), () => sagLangsam(w)); merke(w, 'l', gut && !hilfe, 'elf'); erledigt(nr + 1);
+      merke(w, 'l', mitH(await auswahl(opt.indexOf(w), wortHilfe(w)), hilfe), 'elf'); erledigt(nr + 1);
       await sprich(() => sagWort(w)); await ausklang(0); const links = Math.random() < .5;
       rahmen(['elf', 'hilfe'], `${B.tor(links ? 30 : 70)}${wortHTML(w)}`, true);
       await warte(250); schiess((links ? 62 : 24) + zufall(14), 36 + zufall(16)); hechte(links ? 40 : 60, links ? 1 : -1); await warte(480); pieps(1); Effekt.konfetti(50); await sprich(nr % 2 ? 'gut4' : 'tor', () => sagLangsam(w)); await ausklang();
@@ -435,10 +385,12 @@ async function einsatz(art = 'voll') {
   const m = S.mission; m.ort ??= S.ort; m.nr ??= S.einsaetze + 1; sichere(); vorladen(m.plan);
   while (m.i < m.plan.length) {
     if (m.plan[m.i].t === 'wahl') await bestimme(m);
+    if (m.plan[m.i].t === 'funk' && !m.fr) { await freundTreff(); m.fr = 1; sichere(); }
     const s = m.plan[m.i]; await ue[s.t](s.w); if (s.t === 'funk') S.letzte = [...new Set([...s.w, ...(S.letzte || [])])].slice(0, 4); m.i++; m.j = 0; delete m.z; sichere();
     if (m.i < m.plan.length) {
       const halb = m.art === 'voll' && !m.halb && m.i >= m.plan.length / 2; if (halb) { m.halb = 1; S.marken++; sichere(); } // die erste Marke schon unterwegs
-      rahmen([halb ? 'halbzeit' : 'station', 'weiter'], `${halb ? `<div class="marken halb">${B.marke()}</div>` : ''}${einsatzkarte(m, 'zwischen')}${figur(m.ort, 'jubelt', 'stehend')}${haken('Weiter')}`);
+      rahmen([halb ? 'halbzeit' : 'station', 'weiter'], `${halb ? `<div class="marken halb">${B.marke()}</div>` : ''}${einsatzkarte(m, 'zwischen')}${figur(m.ort, 'jubelt', 'stehend')}${haken('Weiter')}<div class="reihe"><button class="neben rand" id="beweg">${I.lauf()} Kurz bewegen</button><button class="neben rand" id="schluss">Für heute fertig</button></div>`);
+      $('#schluss').onclick = () => heim(); $('#beweg').onclick = () => { rahmen(['pause'], `${figur(m.ort, 'jubelt', 'stehend')}${haken('Weiter')}`); $('#ok').onclick = () => einsatz(); };
       const st = $$('.sterne img')[m.i - 1]; if (st) { st.classList.add('neu'); Effekt.funken(...Effekt.stelle(st)); }
       await klick('#ok');
     }

@@ -392,7 +392,7 @@ p:o_labor;Labor;ansage;Lesestimme;ton/zentrale.mp3;labor;in Ordnung;noch nicht g
 p:o_hangar;Hangar;ansage;Lesestimme;ton/zentrale.mp3;hanga;in Ordnung;noch nicht geprüft
 p:laut0;Das ist dein Laut für heute. Er steckt in diesem Wort. Hör genau hin, und sprich nach.;ansage;Nilo;ton/satz.mp3;das ist dein laut für heute er steckt in diesem wort hör genau hin und sprich nach;in Ordnung;noch nicht geprüft
 p:laut;Hör gut zu. Was fehlt in dem Wort?;ansage;Nilo;ton/satz.mp3;hör gut zu was fehlt in dem wort;in Ordnung;noch nicht geprüft
-p:zwilling;Schau auf das Bild. Welches Wort passt? Lies genau. Die Wörter sehen fast gleich aus.;ansage;Nilo;ton/satz.mp3;schau auf das bild welches wort passt lies genau die wörter sehen fast gleich aus;in Ordnung;noch nicht geprüft
+p:zwilling;Hör dir das Wort an. Wo steht es? Lies genau. Die Wörter sehen fast gleich aus.;ansage;Nilo;ton/satz.mp3;hör dir das wort an wo steht es lies genau die wörter sehen fast gleich aus;in Ordnung;noch nicht geprüft
 p:zwilling2;Das Wort heißt anders. Ich lese es dir vor.;ansage;Nilo;ton/satz.mp3;das wort heisst anders ich lese es dir vor;in Ordnung;noch nicht geprüft
 p:befehl;Lies den Befehl, und mach mit! Wenn du ein Wort nicht kennst, tippe darauf.;ansage;Nilo;ton/satz.mp3;lies den befehl und mach mit wenn du ein wort nicht kennst tippe darauf;in Ordnung;noch nicht geprüft
 p:waswars;Welches Bild passt zu dem Befehl?;ansage;Nilo;ton/satz.mp3;welches bild passt zu dem befehl;in Ordnung;noch nicht geprüft
@@ -440,7 +440,7 @@ p:k_z_teile;Was willst du bauen?;ansage;Nilo;ton/satz.mp3;was willst du bauen;in
 p:k_z_nureins;Ein neues Teil! Bau es ein.;ansage;Nilo;ton/satz.mp3;ein neues teil bau es ein;in Ordnung;noch nicht geprüft
 p:k_laut0;Dein Laut für heute.;ansage;Nilo;ton/satz.mp3;dein laut für heute;in Ordnung;noch nicht geprüft
 p:k_laut;Was fehlt in dem Wort?;ansage;Nilo;ton/satz.mp3;was fehlt in dem wort;in Ordnung;noch nicht geprüft
-p:k_zwilling;Welches Wort passt? Lies genau!;ansage;Nilo;ton/satz.mp3;welches wort passt lies genau;in Ordnung;noch nicht geprüft
+p:k_zwilling;Wo steht das Wort? Lies genau!;ansage;Nilo;ton/satz.mp3;wo steht das wort lies genau;in Ordnung;noch nicht geprüft
 p:k_befehl;Lies und mach mit!;ansage;Nilo;ton/satz.mp3;lies und mach' mit;in Ordnung;noch nicht geprüft
 p:k_waswars;Welches Bild passt?;ansage;Nilo;ton/satz.mp3;welches bild passt;in Ordnung;noch nicht geprüft
 p:k_echo;Wie willst du vorlesen?;ansage;Nilo;ton/satz.mp3;wie willst du vorlesen;in Ordnung;noch nicht geprüft
@@ -452,7 +452,7 @@ p:k_probeende;Probeflug geschafft!;ansage;Nilo;ton/satz.mp3;probe flug geschafft
 f:0.0.0;Da ist eine Rose.;satz;Lesestimme;ton/0.0.mp3;da ist eine rose;in Ordnung;noch nicht geprüft
 w:da;Da;wort;Lesestimme;ton/0.0.mp3 ton/1.0.mp3 ton/1.1.mp3 ton/1.4.mp3 ton/2.1.mp3 ton/3.0.mp3 ton/3.3.mp3 ton/a1.mp3 ton/l0.mp3 ton/h2.mp3;da;in Ordnung;noch nicht geprüft
 w:ist;ist;wort;Lesestimme;ton/0.0.mp3 ton/0.4.mp3 ton/1.0.mp3 ton/1.1.mp3 ton/1.2.mp3 ton/1.3.mp3 ton/1.4.mp3 ton/1.5.mp3 ton/2.0.mp3 ton/2.1.mp3 ton/2.2.mp3 ton/2.5.mp3 ton/3.0.mp3 ton/3.1.mp3 ton/3.3.mp3 ton/3.5.mp3 ton/4.2.mp3 ton/5.3.mp3 ton/w1.mp3 ton/w2.mp3 ton/w5.mp3 ton/a0.mp3 ton/a1.mp3 ton/a2.mp3 ton/a4.mp3 ton/l0.mp3 ton/l1.mp3 ton/l4.mp3 ton/h0.mp3 ton/h1.mp3 ton/h3.mp3 ton/h4.mp3 ton/befehl.mp3;ist;in Ordnung;noch nicht geprüft
-w:eine;eine;wort;Lesestimme;ton/0.0.mp3 ton/1.0.mp3 ton/1.2.mp3 ton/1.3.mp3 ton/1.4.mp3 ton/1.5.mp3 ton/2.4.mp3 ton/3.0.mp3 ton/3.3.mp3 ton/3.4.mp3 ton/4.1.mp3 ton/4.4.mp3 ton/4.5.mp3 ton/5.4.mp3 ton/w0.mp3 ton/l2.mp3 ton/h1.mp3 ton/h3.mp3 ton/h4.mp3 ton/befehl.mp3;eine;in Ordnung;noch nicht geprüft
+w:eine;eine;wort;Lesestimme;ton/0.0.mp3 ton/1.0.mp3 ton/1.2.mp3 ton/1.3.mp3 ton/1.4.mp3 ton/1.5.mp3 ton/2.4.mp3 ton/3.0.mp3 ton/3.3.mp3 ton/3.4.mp3 ton/4.1.mp3 ton/4.4.mp3 ton/4.5.mp3 ton/5.4.mp3 ton/l2.mp3 ton/h1.mp3 ton/h3.mp3 ton/h4.mp3 ton/befehl.mp3;eine;in Ordnung;noch nicht geprüft
 f:0.0.1;Was ist da?;satz;Lesestimme;ton/0.0.mp3;was ist da;in Ordnung;noch nicht geprüft
 w:was;Was;wort;Lesestimme;ton/0.0.mp3 ton/0.1.mp3 ton/0.3.mp3 ton/1.0.mp3 ton/1.2.mp3 ton/1.3.mp3 ton/1.4.mp3 ton/1.5.mp3 ton/2.1.mp3 ton/2.3.mp3 ton/3.0.mp3 ton/3.4.mp3 ton/4.3.mp3 ton/4.4.mp3 ton/4.5.mp3 ton/5.0.mp3 ton/5.1.mp3 ton/5.4.mp3 ton/w0.mp3 ton/w2.mp3 ton/w5.mp3 ton/a1.mp3 ton/a3.mp3 ton/l1.mp3 ton/l2.mp3 ton/l3.mp3 ton/l5.mp3 ton/h0.mp3 ton/h1.mp3 ton/h3.mp3 ton/h5.mp3;was;in Ordnung;noch nicht geprüft
 f:0.1.0;Oma hat einen Käse.;satz;Lesestimme;ton/0.1.mp3;oma hat einen käse;in Ordnung;noch nicht geprüft
@@ -466,7 +466,7 @@ f:0.2.1;Wer ruft?;satz;Lesestimme;ton/0.2.mp3;wer ruft;in Ordnung;noch nicht gep
 w:wer;Wer;wort;Lesestimme;ton/0.2.mp3 ton/0.4.mp3 ton/1.1.mp3 ton/2.5.mp3 ton/3.1.mp3 ton/3.3.mp3 ton/3.5.mp3 ton/4.0.mp3 ton/4.2.mp3 ton/5.2.mp3 ton/5.5.mp3 ton/w1.mp3 ton/w4.mp3 ton/a0.mp3 ton/a2.mp3 ton/a4.mp3 ton/a5.mp3 ton/l0.mp3 ton/h2.mp3 ton/h4.mp3;wer;in Ordnung;noch nicht geprüft
 f:0.3.0;Nilo hat ein Ufo.;satz;Lesestimme;ton/0.3.mp3;nilo hat ein ufo;in Ordnung;noch nicht geprüft
 w:nilo;Nilo;wort;Lesestimme;ton/0.3.mp3 ton/1.1.mp3 ton/1.2.mp3 ton/2.0.mp3 ton/2.1.mp3 ton/2.2.mp3 ton/2.3.mp3 ton/2.4.mp3 ton/3.2.mp3 ton/3.3.mp3 ton/3.5.mp3 ton/4.0.mp3 ton/4.1.mp3 ton/5.0.mp3 ton/5.1.mp3 ton/5.4.mp3 ton/w0.mp3 ton/w2.mp3 ton/w3.mp3 ton/w4.mp3 ton/w5.mp3 ton/a2.mp3 ton/l3.mp3 ton/l4.mp3 ton/l5.mp3 ton/h1.mp3 ton/h2.mp3 ton/h3.mp3 ton/h5.mp3;nilo;in Ordnung;noch nicht geprüft
-w:ein;ein;wort;Lesestimme;ton/0.3.mp3 ton/1.1.mp3 ton/1.3.mp3 ton/2.1.mp3 ton/2.3.mp3 ton/2.4.mp3 ton/3.3.mp3 ton/5.0.mp3 ton/5.2.mp3 ton/w2.mp3 ton/w5.mp3 ton/a1.mp3 ton/a4.mp3 ton/a5.mp3 ton/l0.mp3 ton/l4.mp3 ton/h2.mp3 ton/befehl.mp3;ein;in Ordnung;noch nicht geprüft
+w:ein;ein;wort;Lesestimme;ton/0.3.mp3 ton/1.1.mp3 ton/1.3.mp3 ton/2.1.mp3 ton/2.3.mp3 ton/2.4.mp3 ton/3.3.mp3 ton/5.0.mp3 ton/5.2.mp3 ton/w0.mp3 ton/w2.mp3 ton/w5.mp3 ton/a1.mp3 ton/a4.mp3 ton/a5.mp3 ton/l0.mp3 ton/l4.mp3 ton/h2.mp3 ton/befehl.mp3;ein;in Ordnung;noch nicht geprüft
 f:0.3.1;Was hat Nilo?;satz;Lesestimme;ton/0.3.mp3;was hat nilo;in Ordnung;noch nicht geprüft
 f:0.4.0;Der Hase ist auf dem Sofa.;satz;Lesestimme;ton/0.4.mp3;der hase ist auf dem sofa;in Ordnung;noch nicht geprüft
 w:auf;auf;wort;Lesestimme;ton/0.4.mp3 ton/1.4.mp3 ton/2.0.mp3 ton/2.4.mp3 ton/3.2.mp3 ton/4.0.mp3 ton/4.2.mp3 ton/5.2.mp3 ton/w1.mp3 ton/a1.mp3 ton/a5.mp3 ton/h2.mp3 ton/h4.mp3 ton/h5.mp3 ton/befehl.mp3;auf;in Ordnung;noch nicht geprüft
@@ -565,7 +565,7 @@ w:alle;Alle;wort;Lesestimme;ton/3.1.mp3 ton/4.0.mp3 ton/5.2.mp3 ton/5.5.mp3 ton/
 w:autos;Autos;wort;Lesestimme;ton/3.1.mp3;autos;in Ordnung;noch nicht geprüft
 w:warten;warten;wort;Lesestimme;ton/3.1.mp3 ton/5.2.mp3;warten;in Ordnung;noch nicht geprüft
 f:3.1.2;Nur die Katze rennt.;satz;Lesestimme;ton/3.1.mp3;nur die katze rennt;in Ordnung;noch nicht geprüft
-w:nur;Nur;wort;Lesestimme;ton/3.1.mp3 ton/4.4.mp3 ton/5.3.mp3 ton/5.4.mp3 ton/w2.mp3 ton/h3.mp3;nur;in Ordnung;noch nicht geprüft
+w:nur;Nur;wort;Lesestimme;ton/3.1.mp3 ton/4.4.mp3 ton/5.3.mp3 ton/5.4.mp3 ton/w2.mp3 ton/h3.mp3 ton/befehl.mp3;nur;in Ordnung;noch nicht geprüft
 w:rennt;rennt;wort;Lesestimme;ton/3.1.mp3 ton/a3.mp3;rent;in Ordnung;noch nicht geprüft
 f:3.1.3;Wer rennt?;satz;Lesestimme;ton/3.1.mp3;wer rennt;in Ordnung;noch nicht geprüft
 f:3.2.0;Nilo schießt den Ball.;satz;Lesestimme;ton/3.2.mp3;nilo schiesst den ball;in Ordnung;noch nicht geprüft
@@ -601,7 +601,7 @@ w:fest;fest;wort;Lesestimme;ton/3.5.mp3 ton/a2.mp3;fest;in Ordnung;noch nicht ge
 f:3.5.3;Wer ist im Tor?;satz;Lesestimme;ton/3.5.mp3;wer ist im tor;in Ordnung;noch nicht geprüft
 f:4.0.0;Der Frosch springt ins Tor.;satz;Lesestimme;ton/4.0.mp3;der frosch springt ins tor;in Ordnung;noch nicht geprüft
 w:springt;springt;wort;Lesestimme;ton/4.0.mp3 ton/a4.mp3;springt;in Ordnung;noch nicht geprüft
-w:ins;ins;wort;Lesestimme;ton/4.0.mp3;ins;in Ordnung;noch nicht geprüft
+w:ins;ins;wort;Lesestimme;ton/4.0.mp3 ton/befehl.mp3;ins;in Ordnung;noch nicht geprüft
 f:4.0.1;Alle Kinder lachen.;satz;Lesestimme;ton/4.0.mp3;alle kinder lachen;in Ordnung;noch nicht geprüft
 w:kinder;Kinder;wort;Lesestimme;ton/4.0.mp3 ton/5.5.mp3;kinder;in Ordnung;noch nicht geprüft
 w:lachen;lachen;wort;Lesestimme;ton/4.0.mp3;lachen;in Ordnung;noch nicht geprüft
@@ -711,7 +711,7 @@ w:hause;Hause;wort;Lesestimme;ton/5.5.mp3;hause;in Ordnung;noch nicht geprüft
 f:5.5.2;Alle Kinder winken.;satz;Lesestimme;ton/5.5.mp3;alle kinder winken;in Ordnung;noch nicht geprüft
 w:winken;winken;wort;Lesestimme;ton/5.5.mp3;vinken;in Ordnung;noch nicht geprüft
 f:5.5.3;Wer zieht den Krankenwagen?;satz;Lesestimme;ton/5.5.mp3;wer zieht den krankenwagen;in Ordnung;noch nicht geprüft
-f:w0.0;Nilo hat eine Leiter.;satz;Lesestimme;ton/w0.mp3;nilo hat eine leiter;in Ordnung;noch nicht geprüft
+f:w0.0;Nilo hat ein Auto.;satz;Lesestimme;ton/w0.mp3;nilo hat ein auto;in Ordnung;noch nicht geprüft
 f:w0.1;Was hat Nilo?;satz;Lesestimme;ton/w0.mp3;was hat nilo;in Ordnung;noch nicht geprüft
 f:w1.0;Das Telefon ist laut.;satz;Lesestimme;ton/w1.mp3;das telefon ist laut;in Ordnung;noch nicht geprüft
 f:w1.1;Oma ruft an.;satz;Lesestimme;ton/w1.mp3;oma ruft an;in Ordnung;noch nicht geprüft
@@ -896,10 +896,9 @@ b:b7;Sei ein Vogel. Fliege zur Tür!;satz;Lesestimme;ton/befehl.mp3;sei ein voge
 w:zur;zur;wort;Lesestimme;ton/befehl.mp3;zur;in Ordnung;noch nicht geprüft
 w:tür;Tür;wort;Lesestimme;ton/befehl.mp3;tür;in Ordnung;noch nicht geprüft
 b:b8;Sei ein Roboter. Gehe zur Tür!;satz;Lesestimme;ton/befehl.mp3;sei ein roboter gehe zur tür;in Ordnung;noch nicht geprüft
-b:b9;Hier ist eine Leiter. Steige hoch!;satz;Lesestimme;ton/befehl.mp3;hier ist eine leiter steige hoch;in Ordnung;noch nicht geprüft
-w:hier;Hier;wort;Lesestimme;ton/befehl.mp3;hier;in Ordnung;noch nicht geprüft
+b:b9;Tu nur so: Steige eine Leiter hoch!;satz;Lesestimme;ton/befehl.mp3;tu nur so steige eine leiter hoch;in Ordnung;noch nicht geprüft
 w:steige;Steige;wort;Lesestimme;ton/befehl.mp3;steige;in Ordnung;noch nicht geprüft
-b:b10;Hier ist ein Besen. Fege den Boden!;satz;Lesestimme;ton/befehl.mp3;hier ist ein besen fäge den boden;in Ordnung;noch nicht geprüft
+b:b10;Tu nur so: Fege mit dem Besen!;satz;Lesestimme;ton/befehl.mp3;tu nur so fäge mit dem besen;bitte anhören;noch nicht geprüft
 w:fege;Fege;wort;Lesestimme;ton/befehl.mp3;fege;in Ordnung;noch nicht geprüft
 w:boden;Boden;wort;Lesestimme;ton/befehl.mp3;boden;in Ordnung;noch nicht geprüft
 b:b11;Sei ein Käfer. Leg dich auf den Rücken!;satz;Lesestimme;ton/befehl.mp3;sei ein käfer leg dich auf den rücken;in Ordnung;noch nicht geprüft
@@ -909,25 +908,21 @@ w:rücken;Rücken;wort;Lesestimme;ton/befehl.mp3;rücken;in Ordnung;noch nicht g
 b:b12;Sei ein Pinguin. Watschele zur Wand!;satz;Lesestimme;ton/befehl.mp3;sei ein pinguin watschele zur wand;in Ordnung;noch nicht geprüft
 w:watschele;Watschele;wort;Lesestimme;ton/befehl.mp3;watschele;in Ordnung;noch nicht geprüft
 w:wand;Wand;wort;Lesestimme;ton/befehl.mp3;wand;in Ordnung;noch nicht geprüft
-b:b13;Hier ist ein Ball. Schieß ihn weg und juble!;satz;Lesestimme;ton/befehl.mp3;hier ist ein ball schiess ihn weg und juble;in Ordnung;noch nicht geprüft
+b:b13;Tu nur so: Schieß den Ball ins Tor!;satz;Lesestimme;ton/befehl.mp3;tu nur so schiess den ball ins tor;in Ordnung;noch nicht geprüft
 w:schieß;Schieß;wort;Lesestimme;ton/befehl.mp3;schiess;in Ordnung;noch nicht geprüft
-w:juble;juble;wort;Lesestimme;ton/befehl.mp3;juble;in Ordnung;noch nicht geprüft
-b:b14;Sei ein Affe. Hüpfe um den Tisch!;satz;Lesestimme;ton/befehl.mp3;sei ein affe hüpfe um den tisch;in Ordnung;noch nicht geprüft
+b:b14;Sei ein Affe. Hüpfe auf der Stelle!;satz;Lesestimme;ton/befehl.mp3;sei ein affe hüpfe auf der stelle;in Ordnung;noch nicht geprüft
 w:um;um;wort;Lesestimme;ton/befehl.mp3;um;in Ordnung;noch nicht geprüft
 w:tisch;Tisch;wort;Lesestimme;ton/befehl.mp3;tisch;in Ordnung;noch nicht geprüft
 b:b15;Sei ein Hund. Lauf auf allen Vieren!;satz;Lesestimme;ton/befehl.mp3;sei ein hund lauf auf allen vieren;in Ordnung;noch nicht geprüft
 w:lauf;Lauf;wort;Lesestimme;ton/befehl.mp3;lauf;in Ordnung;noch nicht geprüft
 w:allen;allen;wort;Lesestimme;ton/befehl.mp3;allen;in Ordnung;noch nicht geprüft
 w:vieren;Vieren;wort;Lesestimme;ton/befehl.mp3;vieren;in Ordnung;noch nicht geprüft
-b:b16;Trag einen Koffer. Er ist sehr schwer!;satz;Lesestimme;ton/befehl.mp3;trag einen koffer er ist sehr schwer;in Ordnung;noch nicht geprüft
+b:b16;Tu nur so: Trag einen schweren Koffer!;satz;Lesestimme;ton/befehl.mp3;tu nur so trag einen schweren koffer;in Ordnung;noch nicht geprüft
 w:trag;Trag;wort;Lesestimme;ton/befehl.mp3;trag;in Ordnung;noch nicht geprüft
-w:schwer;schwer;wort;Lesestimme;ton/befehl.mp3;schwer;in Ordnung;noch nicht geprüft
-b:b17;Nimm den Hammer. Klopfe dreimal!;satz;Lesestimme;ton/befehl.mp3;nimm den hammer klopfe drei mal;in Ordnung;noch nicht geprüft
-w:nimm;Nimm;wort;Lesestimme;ton/befehl.mp3;nimm;in Ordnung;noch nicht geprüft
+b:b17;Tu nur so: Klopfe mit dem Hammer!;satz;Lesestimme;ton/befehl.mp3;tu nur so klopfe mit dem hammer;in Ordnung;noch nicht geprüft
 w:klopfe;Klopfe;wort;Lesestimme;ton/befehl.mp3;klopfe;in Ordnung;noch nicht geprüft
 w:dreimal;dreimal;wort;Lesestimme;ton/befehl.mp3;drei mal;in Ordnung;noch nicht geprüft
-b:b18;Sei ein Frosch. Spring bis zur Tür!;satz;Lesestimme;ton/befehl.mp3;sei ein frosch spring bis zur tür;in Ordnung;noch nicht geprüft
-w:spring;Spring;wort;Lesestimme;ton/befehl.mp3;spring;in Ordnung;noch nicht geprüft
+b:b18;Sei ein Frosch. Hüpfe dreimal!;satz;Lesestimme;ton/befehl.mp3;sei ein frosch hüpfe drei mal;in Ordnung;noch nicht geprüft
 b:b19;Sei eine Schlange. Krieche über den Boden!;satz;Lesestimme;ton/befehl.mp3;sei eine schlange krieche über den boden;in Ordnung;noch nicht geprüft
 w:krieche;Krieche;wort;Lesestimme;ton/befehl.mp3;krieche;in Ordnung;noch nicht geprüft
 w:über;über;wort;Lesestimme;ton/befehl.mp3;über;in Ordnung;noch nicht geprüft
@@ -957,10 +952,8 @@ w:steh;Steh;wort;Lesestimme;ton/befehl.mp3;steh;in Ordnung;noch nicht geprüft
 w:steif;steif;wort;Lesestimme;ton/befehl.mp3;steif;in Ordnung;noch nicht geprüft
 w:zähle;Zähle;wort;Lesestimme;ton/befehl.mp3;zähle;in Ordnung;noch nicht geprüft
 w:zehn;zehn;wort;Lesestimme;ton/befehl.mp3;zehn;in Ordnung;noch nicht geprüft
-b:b29;Lösch ein Feuer mit dem Feuerlöscher. Ziel genau!;satz;Lesestimme;ton/befehl.mp3;lösch ein feuer mit dem feuerlöscher ziel genau;in Ordnung;noch nicht geprüft
+b:b29;Tu nur so: Lösch ein Feuer mit dem Feuerlöscher!;satz;Lesestimme;ton/befehl.mp3;tu nur so lösch ein feuer mit dem feuerlöscher;in Ordnung;noch nicht geprüft
 w:lösch;Lösch;wort;Lesestimme;ton/befehl.mp3;lösch;in Ordnung;noch nicht geprüft
-w:ziel;Ziel;wort;Lesestimme;ton/befehl.mp3;ziel;in Ordnung;noch nicht geprüft
-w:genau;genau;wort;Lesestimme;ton/befehl.mp3;genau;in Ordnung;noch nicht geprüft
 w:Dose;Dose;wort;Lesestimme;ton/zwilling.mp3;dose;in Ordnung;noch nicht geprüft
 w:Vase;Vase;wort;Lesestimme;ton/zwilling.mp3;vase;in Ordnung;noch nicht geprüft
 w:Nadel;Nadel;wort;Lesestimme;ton/zwilling.mp3;nadel;in Ordnung;noch nicht geprüft
@@ -1226,3 +1219,43 @@ p:tonweg;Das hat mit dem Ton gerade nicht geklappt. Hör noch einmal, oder mach 
 p:unsicher;Ich bin mir nicht sicher, ob ich dich richtig verstanden habe. Lies das Wort noch mal.;ansage;Nilo;ton/technik.mp3;ich bin mir nicht sicher ob ich dich richtig verstanden habe lies das wort noch mal;in Ordnung;noch nicht geprüft
 p:pausiert;Pause! Alles ist gespeichert. Du kannst jederzeit weitermachen.;ansage;Nilo;ton/technik.mp3;pause alles ist gespeichert du kannst jederzeit weitermachen;in Ordnung;noch nicht geprüft
 p:neustart;Willst du deinen Einsatz weitermachen, oder einen neuen anfangen?;ansage;Nilo;ton/technik.mp3;willst du deinen einsatz weitermachen oder einen neuen anfangen;in Ordnung;noch nicht geprüft
+w:tu;Tu;wort;Nilo;ton/befehl.mp3;tu;in Ordnung;noch nicht geprüft
+w:so;so;wort;Nilo;ton/befehl.mp3;so;in Ordnung;noch nicht geprüft
+w:stelle;Stelle;wort;Nilo;ton/befehl.mp3;stelle;in Ordnung;noch nicht geprüft
+w:schweren;schweren;wort;Nilo;ton/befehl.mp3;schwer'n;bitte anhören;noch nicht geprüft
+p:tipp_bild;Das passt noch nicht. Lies das Wort noch einmal, Silbe für Silbe.;ansage;Nilo;ton/satz.mp3;das passt noch nicht lies das wort noch einmal silbe für silbe;in Ordnung;noch nicht geprüft
+p:tipp_anfang;Das passt noch nicht. Schau noch einmal auf den ersten Buchstaben.;ansage;Nilo;ton/satz.mp3;das passt noch nicht schau noch einmal auf den ersten buchstaben;in Ordnung;noch nicht geprüft
+p:tipp_mitte;Das passt noch nicht. Schau noch einmal genau in die Mitte.;ansage;Nilo;ton/satz.mp3;das passt noch nicht schau noch einmal genau in die mitte;in Ordnung;noch nicht geprüft
+p:tipp_ende;Das passt noch nicht. Schau noch einmal auf das Ende.;ansage;Nilo;ton/satz.mp3;das passt noch nicht schau noch einmal auf das ende;in Ordnung;noch nicht geprüft
+p:tipp_silbe;Das passt noch nicht. Hör noch einmal, welche Silbe fehlt.;ansage;Nilo;ton/satz.mp3;das passt noch nicht hör noch einmal welche silbe fehlt;in Ordnung;noch nicht geprüft
+p:tipp_laut;Das passt noch nicht. Hör noch einmal genau hin.;ansage;Nilo;ton/satz.mp3;das passt noch nicht hör noch einmal genau hin;in Ordnung;noch nicht geprüft
+p:tipp_text;Das passt noch nicht. Lies noch einmal nach.;ansage;Nilo;ton/satz.mp3;das passt noch nicht lies noch einmal nach;in Ordnung;noch nicht geprüft
+p:tipp_zahl;Das passt noch nicht. Sprich das Wort noch einmal langsam.;ansage;Nilo;ton/satz.mp3;das passt noch nicht sprich das wort noch einmal langsam;in Ordnung;noch nicht geprüft
+p:tipp_bauen;Noch nicht ganz. Lies deine Silben von vorn. Mit Zurück kannst du etwas ändern.;ansage;Nilo;ton/satz.mp3;noch nicht ganz lies deine silben von vorn mit zurück kannst du etwas ändern;in Ordnung;noch nicht geprüft
+p:tipp_schreiben;Noch nicht ganz. Lies dein Wort von vorn. Mit Zurück kannst du etwas ändern.;ansage;Nilo;ton/satz.mp3;noch nicht ganz lies dein wort von vorn mit zurück kannst du etwas ändern;in Ordnung;noch nicht geprüft
+p:modell;Ich mache es dir vor. Lies danach selbst.;ansage;Nilo;ton/satz.mp3;ich mache es dir vor lies danach selbst;in Ordnung;noch nicht geprüft
+p:hilf_silbe;Hör zu. Nur diese Silbe.;ansage;Nilo;ton/satz.mp3;hör zu nur diese silbe;in Ordnung;noch nicht geprüft
+p:hilf_stelle;Ich zeige dir die Stelle. Hör noch einmal zu.;ansage;Nilo;ton/satz.mp3;ich zeige dir die stelle hör noch einmal zu;in Ordnung;noch nicht geprüft
+p:hilf_markiert;Ich habe dir die wichtige Stelle bunt gemacht. Schau genau hin.;ansage;Nilo;ton/satz.mp3;ich habe dir die wichtige stelle bund gemacht schau genau hin;in Ordnung;noch nicht geprüft
+p:zusammen;Das lösen wir zusammen. Schau, so passt es. Tippe darauf.;ansage;Nilo;ton/satz.mp3;das lösen wir zusammen schau so passt es tippe darauf;in Ordnung;noch nicht geprüft
+p:zusammen_bau;Das machen wir zusammen. Schau, so wird das Wort gebaut.;ansage;Nilo;ton/satz.mp3;das machen wir zusammen schau so wird das wort gebaut;in Ordnung;noch nicht geprüft
+p:laut_h;Hör gut zu. Steckt dein Laut in dem Wort?;ansage;Nilo;ton/satz.mp3;hör gut zu steck dein laut in dem wort;in Ordnung;noch nicht geprüft
+p:laut_h2;Hör noch einmal. Ich spreche es langsam.;ansage;Nilo;ton/satz.mp3;hör noch einmal ich spreche es langsam;in Ordnung;noch nicht geprüft
+p:laut_ja;Ja, hier steckt er drin.;ansage;Nilo;ton/satz.mp3;ja hier steckt er drin;in Ordnung;noch nicht geprüft
+p:laut_nein;Nein, hier steckt er nicht drin.;ansage;Nilo;ton/satz.mp3;nein hier steckt er nicht drin;in Ordnung;noch nicht geprüft
+p:sitz;Das geht auch im Sitzen. Mach es einfach mit deinen Händen.;ansage;Nilo;ton/satz.mp3;das geht auch im sitzen mach es einfach mit deinen händen;in Ordnung;noch nicht geprüft
+p:vorwoerter;Diese Wörter kommen gleich vor. Lies sie schon mal. Wenn du Hilfe brauchst, tippe darauf.;ansage;Nilo;ton/satz.mp3;diese wörter kommen gleich vor lies sie schon mal wenn du hilfe brauchst tippe darauf;in Ordnung;noch nicht geprüft
+p:wechsel_ich;Ich bin dran. Tippe auf den gelben Knopf, dann lese ich.;ansage;Nilo;ton/satz.mp3;ich bin dran tippe auf den gelben knopf dann lese ich;in Ordnung;noch nicht geprüft
+p:wechsel_du;Jetzt bist du dran.;ansage;Nilo;ton/satz.mp3;jetzt bist du dran;in Ordnung;noch nicht geprüft
+p:nachlesen;Und jetzt liest du.;ansage;Nilo;ton/satz.mp3;und jetzt liehst du;in Ordnung;noch nicht geprüft
+p:freund;Hier wartet ein neuer Freund! Lies seinen Namen. Dann zeigt er sich.;ansage;Nilo;ton/satz.mp3;hier wartet ein neuer freund lies seinen namen dann zeigt er sich;in Ordnung;noch nicht geprüft
+p:freund_lumi;Das ist Lumi. Lumi will das ganze Weltall erkunden.;ansage;Nilo;ton/satz.mp3;das ist lumy lumi will das ganze welttaal erkunden;in Ordnung;noch nicht geprüft
+p:freund_mafu;Das ist Mafu. Mafu bastelt gern und findet tolle Sachen.;ansage;Nilo;ton/satz.mp3;das ist mafu mafu bastelt gern und findet tolle sachen;in Ordnung;noch nicht geprüft
+p:freund_panu;Das ist Panu. Panu löst gern Rätsel.;ansage;Nilo;ton/satz.mp3;das ist pano panu löst gern räthsel;bitte anhören;noch nicht geprüft
+p:bib;Das sind deine Geschichten. Such dir eine aus.;ansage;Nilo;ton/satz.mp3;das sind deine geschichten such dir eine aus;in Ordnung;noch nicht geprüft
+p:bib_wie;Wie willst du lesen?;ansage;Nilo;ton/satz.mp3;wie willst du lesen;in Ordnung;noch nicht geprüft
+p:mini;Heute nur eine Aufgabe? Auch das zählt!;ansage;Nilo;ton/satz.mp3;heute nur eine aufgabe auch das zählt;in Ordnung;noch nicht geprüft
+p:gross;Ein großer Einsatz! Du schaffst das.;ansage;Nilo;ton/satz.mp3;ein grosser einsatz du schaffst das;in Ordnung;noch nicht geprüft
+w:Lumi;Lumi;wort;Nilo;ton/satz.mp3;lumi;in Ordnung;noch nicht geprüft
+w:Mafu;Mafu;wort;Nilo;ton/satz.mp3;mafuh;in Ordnung;noch nicht geprüft
+w:Panu;Panu;wort;Nilo;ton/satz.mp3;pano;bitte anhören;noch nicht geprüft

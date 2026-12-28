@@ -296,3 +296,41 @@ body[data-ort=arena]{--kopf:url(bild/z/kopf-arena.webp)}body[data-ort=labor]{--k
 .tonweg{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#17202b;color:#fff;padding:14px 16px max(14px,env(safe-area-inset-bottom));box-shadow:0 -8px 28px #0009;border-top:5px solid var(--gelb);display:flex;flex-direction:column;align-items:center;gap:12px}
 .tonweg p{margin:0;font-size:19px;line-height:1.4;max-width:560px;text-align:center}.tonweg .hoer{color:#17202b}.tonweg .neben{min-height:52px}
 .tz .auf.laeuft+*{display:none}
+
+/* Phase B: Hilfen, Lesefenster, Ansicht, Fokus */
+.fort{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.fort b{background:var(--dunkel);color:#fff;border-radius:10px;padding:6px 12px;font-size:17px;white-space:nowrap}
+.karte.versucht{border-style:dashed;border-color:#8493a5;box-shadow:none;background:#f3f6f9}
+.tipp{width:100%;max-width:560px;background:#fff3cf;border-left:7px solid #c98a00;border-radius:10px;padding:10px 14px;text-align:left;font-size:20px;line-height:1.45}
+.karte mark,.wort mark{background:#ffd95e;color:inherit;border-radius:6px;padding:0 .04em}.sil.laut{background:#ffe07a;border-radius:10px}
+.sil.offen,.platz.offen{outline:4px dashed #c98a00;outline-offset:2px;border-radius:10px}
+.reihe.fest{align-items:center}.neben[disabled],.hoer[disabled]{opacity:.4;pointer-events:none}
+.mik.still{background:var(--gruen)}.mik.still i{color:var(--gruen)}
+.hoerbild{min-height:120px;display:grid;place-items:center}.foto.ohr svg{width:96px;height:96px;color:var(--blau)}
+.lautkarte.knapp{padding:0 18px 4px}.lautkarte.knapp b{font-size:clamp(32px,9vw,48px)}.lautkarte small{display:block;font-size:17px;font-weight:400;color:#445264}
+.vorw{display:grid;gap:12px;width:100%;max-width:520px}.vorw .karte{min-height:72px}
+.umfang{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}.umfang .neben{flex-direction:column;gap:0;justify-content:center;font-size:19px;min-height:58px;padding:4px 6px}.umfang small{font-size:14px;font-weight:400}
+.freund{width:min(46vw,34vh,300px);height:auto;aspect-ratio:1;object-fit:contain}
+.freunde{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.freunde button{display:grid;justify-items:center;font-size:20px;min-width:88px}.freunde .freund{width:92px}
+.buecher .ware{font-size:18px;min-height:130px}
+.bestimm.drei .karte{font-size:clamp(17px,4.4vw,24px)}
+@media(max-width:600px){.bestimm.drei{grid-template-columns:1fr}.bestimm.drei .karte{min-height:76px!important;grid-template-columns:56px 1fr;justify-items:start;align-items:center;text-align:left;font-size:21px;padding:8px 14px}.bestimm.drei i:has(svg){width:52px;height:52px}.bestimm.drei i svg{width:30px;height:30px}}
+.ware .silb{line-height:1.35}.ware .silb i,.freunde .silb i{display:inline;margin:0}.ware .silb .a,.freunde .silb .a{color:var(--blau)}.ware .silb .b,.freunde .silb .b{color:var(--rot);opacity:1}
+@media(max-height:820px){.zwischen+.nfigur.stehend{height:17vh}}
+.lf{display:flex;gap:8px;justify-content:center;width:100%;max-width:620px}.lf .neben{flex:1 1 0;justify-content:center;min-height:50px;font-size:16px;padding:4px 6px}
+.funk[data-lf] .satz:not(.zeile){opacity:.38}.funk[data-lf] .aktiv{background:#ffe9a8;box-shadow:0 .09em 0 #c98a00}
+.funk[data-lf=wort] .zeile .w:not(.aktiv),.funk[data-lf=silbe] .zeile .w:not(.aktiv){opacity:.3}
+.funk[data-lf=silbe] .aktiv span{border-bottom:4px solid currentColor;border-radius:0 0 40% 40%/0 0 10px 10px;margin-right:.14em;padding-bottom:.04em}
+body[data-schrift=schlicht] :is(.satz,.wort,.schlicht,.kachel,.platz,.karte){font-family:Verdana,"DejaVu Sans",Arial,sans-serif;letter-spacing:.02em}
+body[data-groesse=gross] .satz{font-size:clamp(34px,9.6vw,58px)}body[data-groesse=gross] .funk.eng .satz{font-size:clamp(23px,6.4vw,34px)}
+body[data-zeile=weit] .satz{line-height:1.95}body[data-zeile=weit] .funk.eng .satz{line-height:1.8}
+body[data-farben=aus] .sil{color:inherit}body[data-farben=aus] .sil::after{border-color:#5b6b7d}body[data-boegen=aus] .sil::after{display:none}
+body[data-fokus=an] .grund{background-image:none;background-color:#22303e;animation:none}body[data-fokus=an] .grund::after{display:none}
+body[data-fokus=an] .kind .mitte{animation:none;background:#f3f5f7}body[data-fokus=an] .kind .nfigur{display:none}body[data-fokus=an] .neben.bau{animation:none}
+.verlauf{width:100%;border-collapse:collapse;font-size:15px}.verlauf th,.verlauf td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--linie)}.verlauf th:first-child,.verlauf td:first-child{text-align:left}.verlauf th{font-weight:700;vertical-align:bottom}
+.rollen{overflow-x:auto}.zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.zwei>div{background:#fff;border:2px solid var(--linie);border-radius:12px;padding:12px 14px}.zwei h3{font-size:18px}.zwei .gross2{font-size:30px;font-weight:700}
+.eltern details{margin:16px 0;border-top:2px solid var(--linie)}.eltern summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.laute button{min-width:48px;min-height:44px}.marke-liste .klick{padding:0}.marke-liste .klick button{padding:4px 12px}
+@media(max-width:380px){.sterne img{width:26px;height:26px}.lf .neben{font-size:14.5px}.reihe.fest .knopf{padding:8px 16px;font-size:20px}}
+.tz [data-a=pause]{width:auto;padding:0 12px;font-size:16px}
+button.sil{min-width:46px}
+@media(max-height:700px){.hoerbild{min-height:70px}}@media(max-width:400px){.freunde{gap:4px}.freunde button{min-width:74px}.freunde .freund{width:74px}.reihe.fest .hoer.nur{width:52px;padding:0}}

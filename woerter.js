@@ -238,7 +238,7 @@ const GESCHICHTEN = Object.entries(FUNK).flatMap(([s, t]) => t.split('\n').map((
 
 // Kurzgeschichten für die vier Orte der Zentrale. Zeile 1 ist die leichteste (Stufe 0), Zeile 6 die schwerste (Stufe 5).
 const ORTTEXTE = {
-wache: `Ni-lo hat ei-ne Lei-ter.|Was hat Ni-lo?|🪜,🚗,🍌
+wache: `Ni-lo hat ein Au-to.|Was hat Ni-lo?|🚗,🌹,🍌
 Das Te-le-fon ist laut.|O-ma ruft an.|Ihr Ha-se ist auf dem Dach!|Wer ist auf dem Dach?|🐇,🦁,🦙
 A-larm! Im Kel-ler ist Rauch.|Ni-lo holt ei-nen Ei-mer.|Es war nur ein al-ter Kä-se!|Was war im Kel-ler?|🧀,🐅,🪶
 Die Kat-ze sitzt im Baum.|Ni-lo fährt die Lei-ter hoch.|Jetzt sitzt auch Ni-lo im Baum.|Wen will Ni-lo ret-ten?|🐈,🐕,🐧
@@ -343,7 +343,7 @@ const lautStelle = (w, g) => {
 };
 
 // Zusätzliche Wörter ohne Bild, damit jeder Laut oft genug vorkommt
-const LAUTWOERTER = 'Zie-ge Bie-ne Rie-se Brief Haus Maus Baum Buch Milch Loch Beu-le Keu-le Freund Dorf Dach Do-se Spiel Spie-gel Sport Stein Stall Stock De-cke Sack Ba-cke Pferd Pfan-ne Pfeil Topf Kopf'.split(' ').map(s => { const silben = s.split('-'); return { id: silben.join(''), silben, bild: '', stufe: 3, laute: null, gruppe: '' }; });
+const LAUTWOERTER = 'Zie-ge1 Bie-ne1 Rie-se1 Brief4 Haus3 Maus3 Baum3 Buch3 Milch3 Loch3 Beu-le1 Keu-le1 Freund4 Dorf3 Dach3 Do-se1 Spiel4 Spie-gel4 Sport4 Stein4 Stall4 Stock4 De-cke3 Sack3 Ba-cke3 Pferd4 Pfan-ne4 Pfeil4 Topf4 Kopf4'.split(' ').map(x => { const s = x.slice(0, -1), silben = s.split('-'); return { id: silben.join(''), silben, bild: '', stufe: +x.at(-1), laute: null, gruppe: '' }; });
 const lautWort = id => WOERTER.find(w => w.id === id) || LAUTWOERTER.find(w => w.id === id);
 
 // ---------- Befehle: lesen und sich bewegen ----------
@@ -358,16 +358,16 @@ Sei ei-ne Eu-le. Ru-fe lei-se!|🦉|1|leise
 Sei ein Ti-ger. Ge-he ganz lei-se!|🐅|2|leise
 Sei ein Vo-gel. Flie-ge zur Tür!|🐦|2|leise
 Sei ein Ro-bo-ter. Ge-he zur Tür!|🤖|2|leise
-Hier ist ei-ne Lei-ter. Stei-ge hoch!|🪜|2|leise
-Hier ist ein Be-sen. Fe-ge den Bo-den!|🧹|2|leise
+Tu nur so: Stei-ge ei-ne Lei-ter hoch!|🪜|2|leise
+Tu nur so: Fe-ge mit dem Be-sen!|🧹|2|leise
 Sei ein Kä-fer. Leg dich auf den Rü-cken!|🐞|2|leise
 Sei ein Pin-gu-in. Wat-sche-le zur Wand!|🐧|3|leise
-Hier ist ein Ball. Schieß ihn weg und jub-le!|⚽|3|
-Sei ein Af-fe. Hüp-fe um den Tisch!|🐒|3|
+Tu nur so: Schieß den Ball ins Tor!|⚽|3|
+Sei ein Af-fe. Hüp-fe auf der Stel-le!|🐒|3|
 Sei ein Hund. Lauf auf al-len Vie-ren!|🐕|3|leise
-Trag ei-nen Kof-fer. Er ist sehr schwer!|🧳|3|leise
-Nimm den Ham-mer. Klop-fe drei-mal!|🔨|3|leise
-Sei ein Frosch. Spring bis zur Tür!|🐸|4|
+Tu nur so: Trag ei-nen schwe-ren Kof-fer!|🧳|3|leise
+Tu nur so: Klop-fe mit dem Ham-mer!|🔨|3|leise
+Sei ein Frosch. Hüp-fe drei-mal!|🐸|4|
 Sei ei-ne Schlan-ge. Krie-che ü-ber den Bo-den!|🐍|4|leise
 Spiel auf der Trom-mel. Dein Bauch ist die Trom-mel!|🥁|4|leise
 Fahr mit dem Trak-tor um den Tisch.|🚜|4|leise
@@ -378,7 +378,7 @@ Flat-te-re wie ein Schmet-ter-ling durch das Zim-mer.|🦋|5|leise
 Sei ei-ne Ei-sen-bahn. Dampf laut durch das Zim-mer!|🚂|5|
 Zieh dir un-sicht-ba-re Hand-schu-he an.|🧤|5|leise
 Steh ganz steif wie ein Schnee-mann. Zäh-le bis zehn!|⛄|5|leise
-Lösch ein Feu-er mit dem Feu-er-lö-scher. Ziel ge-nau!|🧯|5|leise`.trim().split('\n').map((z, i) => { const [text, bild, stufe, leise] = z.split('|'); return { id: 'b' + i, text, bild, stufe: +stufe, leise: !!leise }; });
+Tu nur so: Lösch ein Feu-er mit dem Feu-er-lö-scher!|🧯|5|leise`.trim().split('\n').map((z, i) => { const [text, bild, stufe, leise] = z.split('|'); return { id: 'b' + i, text, bild, stufe: +stufe, leise: !!leise }; });
 
 // ---------- Lese-Check für Eltern ----------
 // Vier gleich schwere Listen mit Wörtern, die in der App nicht geübt werden. So zeigt sich, ob das Lesen selbst besser wird.
@@ -391,7 +391,7 @@ Object.assign(SAETZE, {
   neustart: 'Willst du deinen Einsatz weitermachen, oder einen neuen anfangen?',
   laut0: 'Das ist dein Laut für heute. Er steckt in diesem Wort. Hör genau hin, und sprich nach.',
   laut: 'Hör gut zu. Was fehlt in dem Wort?',
-  zwilling: 'Schau auf das Bild. Welches Wort passt? Lies genau. Die Wörter sehen fast gleich aus.',
+  zwilling: 'Hör dir das Wort an. Wo steht es? Lies genau. Die Wörter sehen fast gleich aus.',
   zwilling2: 'Das Wort heißt anders. Ich lese es dir vor.',
   befehl: 'Lies den Befehl, und mach mit! Wenn du ein Wort nicht kennst, tippe darauf.',
   waswars: 'Welches Bild passt zu dem Befehl?',
@@ -401,9 +401,34 @@ Object.assign(SAETZE, {
   wahl: 'Du bestimmst! Was willst du jetzt machen?',
   halbzeit: 'Halbzeit! Hier ist schon deine erste Marke.',
   probe: 'Wir machen einen Probeflug. Lies das Wort, und tippe auf das Bild. Wenn du es nicht weißt, tippe auf das Fragezeichen.',
+  // Hilfe in drei Schritten
+  tipp_bild: 'Das passt noch nicht. Lies das Wort noch einmal, Silbe für Silbe.', tipp_anfang: 'Das passt noch nicht. Schau noch einmal auf den ersten Buchstaben.', tipp_mitte: 'Das passt noch nicht. Schau noch einmal genau in die Mitte.', tipp_ende: 'Das passt noch nicht. Schau noch einmal auf das Ende.',
+  tipp_silbe: 'Das passt noch nicht. Hör noch einmal, welche Silbe fehlt.', tipp_laut: 'Das passt noch nicht. Hör noch einmal genau hin.', tipp_text: 'Das passt noch nicht. Lies noch einmal nach.', tipp_zahl: 'Das passt noch nicht. Sprich das Wort noch einmal langsam.',
+  tipp_bauen: 'Noch nicht ganz. Lies deine Silben von vorn. Mit Zurück kannst du etwas ändern.', tipp_schreiben: 'Noch nicht ganz. Lies dein Wort von vorn. Mit Zurück kannst du etwas ändern.',
+  modell: 'Ich mache es dir vor. Lies danach selbst.', hilf_silbe: 'Hör zu. Nur diese Silbe.', hilf_stelle: 'Ich zeige dir die Stelle. Hör noch einmal zu.', hilf_markiert: 'Ich habe dir die wichtige Stelle bunt gemacht. Schau genau hin.',
+  zusammen: 'Das lösen wir zusammen. Schau, so passt es. Tippe darauf.', zusammen_bau: 'Das machen wir zusammen. Schau, so wird das Wort gebaut.',
+  laut_h: 'Hör gut zu. Steckt dein Laut in dem Wort?', laut_h2: 'Hör noch einmal. Ich spreche es langsam.', laut_ja: 'Ja, hier steckt er drin.', laut_nein: 'Nein, hier steckt er nicht drin.',
+  sitz: 'Das geht auch im Sitzen. Mach es einfach mit deinen Händen.', vorwoerter: 'Diese Wörter kommen gleich vor. Lies sie schon mal. Wenn du Hilfe brauchst, tippe darauf.',
+  wechsel_ich: 'Ich bin dran. Tippe auf den gelben Knopf, dann lese ich.', wechsel_du: 'Jetzt bist du dran.', nachlesen: 'Und jetzt liest du.',
+  freund: 'Hier wartet ein neuer Freund! Lies seinen Namen. Dann zeigt er sich.', freund_lumi: 'Das ist Lumi. Lumi will das ganze Weltall erkunden.', freund_mafu: 'Das ist Mafu. Mafu bastelt gern und findet tolle Sachen.', freund_panu: 'Das ist Panu. Panu löst gern Rätsel.',
+  bib: 'Das sind deine Geschichten. Such dir eine aus.', bib_wie: 'Wie willst du lesen?', mini: 'Heute nur eine Aufgabe? Auch das zählt!', gross: 'Ein großer Einsatz! Du schaffst das.',
   probeende: 'Der Probeflug ist geschafft! Jetzt weiß ich, welche Wörter gut für dich sind.'
 });
-Object.assign(KURZTEXT, { pausiert: 'Pause! Alles ist gespeichert.', neustart: 'Weitermachen, oder neu anfangen?', laut0: 'Dein Laut für heute.', laut: 'Was fehlt in dem Wort?', zwilling: 'Welches Wort passt? Lies genau!', befehl: 'Lies und mach mit!', waswars: 'Welches Bild passt?', echo: 'Wie willst du vorlesen?', echo2: 'Lies laut vor.', wahl: 'Du bestimmst!', halbzeit: 'Halbzeit! Eine Marke!', probe: 'Lies das Wort. Welches Bild passt?', probeende: 'Probeflug geschafft!' });
+Object.assign(KURZTEXT, { vorwoerter: 'Diese Wörter kommen gleich vor.', freund: 'Ein neuer Freund! Lies den Namen.', laut_h: 'Steckt dein Laut in dem Wort?', pausiert: 'Pause! Alles ist gespeichert.', neustart: 'Weitermachen, oder neu anfangen?', laut0: 'Dein Laut für heute.', laut: 'Was fehlt in dem Wort?', zwilling: 'Wo steht das Wort? Lies genau!', befehl: 'Lies und mach mit!', waswars: 'Welches Bild passt?', echo: 'Wie willst du vorlesen?', echo2: 'Lies laut vor.', wahl: 'Du bestimmst!', halbzeit: 'Halbzeit! Eine Marke!', probe: 'Lies das Wort. Welches Bild passt?', probeende: 'Probeflug geschafft!' });
 
 // Kurze Ansagen: Wer eine Anleitung schon dreimal gehört hat, hört nur noch die kurze Fassung.
-for (const [k, t] of Object.entries(KURZTEXT)) if (SAETZE[k] && SAETZE[k] !== t && !['pausiert', 'neustart'].includes(k)) SAETZE['k_' + k] = t;
+for (const [k, t] of Object.entries(KURZTEXT)) if (SAETZE[k] && SAETZE[k] !== t && !['pausiert', 'neustart', 'vorwoerter', 'freund', 'laut_h'].includes(k)) SAETZE['k_' + k] = t;
+
+// ---------- Nilos Freunde ----------
+// Neue Namen kann man nicht vom Bild raten. Die Figur zeigt sich erst nach dem Lesen. (Mafu statt Mofa: Mofa ist schon ein Wort.)
+const FREUNDE = [{ id: 'lumi', silben: ['Lu', 'mi'], ab: 1 }, { id: 'mafu', silben: ['Ma', 'fu'], ab: 4 }, { id: 'panu', silben: ['Pa', 'nu'], ab: 8 }].map(f => ({ ...f, name: f.silben.join('') }));
+
+// ---------- Elterncheck ----------
+// Kurz und ohne Zeit: Wörter und Sätze je Stufe, die in der App sonst nicht vorkommen
+const ELTERNCHECK = [
+  ['Wiese Made Limo Taube Note|Rabe Mode Judo Lehne Limonade|Pute Solo Wabe Sauna Papa', 'Papa hat Limo. Die Limo ist gut.|Da ist ein Rabe. Er ist laut.|Mama mag die Wiese. Da ist ein Hase.'],
+  ['Mutter Kabel Zebra Esel Möbel|Räuber Nudel Segel Wagen Bauer|Biber Löffel Mauer Zucker Jäger', 'Der Esel mag Zucker. Er frisst ihn auf.|Der Räuber hat einen Löffel.|Die Mutter ruft den Bauer an.'],
+  ['Korb Fenster Tinte Wald Kissen|Garten Pilz Suppe Teller Berg|Nest Winter Karte Mütze Feld', 'Im Garten ist ein Nest. Da sind vier Vögel.|Im Winter ist es kalt. Tim holt die Mütze.|Die Suppe ist heiß. Lisa macht das Fenster auf.'],
+  ['Kleid Brücke Schwein Traube Glas|Schwert Zweig Straße Kran Blatt|Gras Kreide Schnabel Platz Pflug', 'Das Schwein frisst gern Trauben.|Unter der Brücke liegt ein Schwert.|Der Vogel hat einen Zweig im Schnabel.'],
+  ['Wasserhahn Kindergarten Luftballon Sandkasten Bilderbuch|Kühlschrank Zahnbürste Suppenteller Tannenbaum Fingernagel|Waschmaschine Lesezeichen Fensterbank Bilderrahmen Fußgänger', 'Der Luftballon fliegt über den Kindergarten.|Die Zahnbürste liegt im Kühlschrank.|Das Lesezeichen steckt im Bilderbuch.']
+].map(([w, s]) => { const S1 = s.split('|'); return w.split('|').map((l, i) => ({ w: l.split(' '), s: S1[i] })); });

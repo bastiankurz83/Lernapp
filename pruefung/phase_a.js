@@ -30,7 +30,7 @@ let gut = 0, schlecht = 0; const pruef = (n, ok, x = '') => { ok ? gut++ : schle
   r = await auf(async () => { const o = []; for (const t of [1, LANGSAM]) { const t0 = performance.now(), e = await spiele('w:Banane', '', { tempo: t }); o.push([e, performance.now() - t0]); } o.push([await sagLangsam(wort('Banane')), 0]); return o; });
   pruef('normal, langsam, in Silben: alle bis zum Ende, langsam dauert laenger', r.every(x => x[0] === 'completed') && r[1][1] > r[0][1] * 1.1, r);
   // Letzte Silbe beim Bauen
-  r = await auf(async () => { S.mission = { art: 'voll', ort: 'wache', plan: [{ t: 'bauen', w: ['Banane'] }, { t: 'bauen', w: ['Hase'] }], i: 0, j: 0, nr: 5, tag: tagText() }; einsatz(); await w(400); for (const t of ['ba', 'na', 'ne']) { [...document.querySelectorAll('.kachel:not(.weg)')].find(e => e.dataset.t === t).click(); await w(t === 'ne' ? 0 : 700); } await w(3500); const z = diagnose.filter(x => x[2] === 's:Banane').at(-1); return z; });
+  r = await auf(async () => { S.mission = { art: 'voll', ort: 'wache', plan: [{ t: 'bauen', w: ['Banane'] }, { t: 'bauen', w: ['Hase'] }], i: 0, j: 0, nr: 5, tag: tagText() }; einsatz(); await w(400); for (const t of ['ba', 'na', 'ne']) { [...document.querySelectorAll('.kachel:not(.weg)')].find(e => e.textContent.trim() === t).click(); await w(t === 'ne' ? 0 : 700); } await w(3500); const z = diagnose.filter(x => x[2] === 's:Banane').at(-1); return z; });
   pruef('letzte Silbe wird ausgesprochen', r?.[7] === 'completed', r);
   pruef('keine Skriptfehler', !p.fehler.length, p.fehler); await p.context().close();
   } if (dran('2')) { // --- Stoerungen ---
