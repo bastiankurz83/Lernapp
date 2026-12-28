@@ -149,6 +149,7 @@ const SAETZE = {
   fast: 'Fast! Hör noch mal.',
   loesung: 'Ich zeige es dir. Tippe darauf.',
   gut0: 'Super!', gut1: 'Richtig gut!', gut2: 'Stark!', gut3: 'Richtig!', gut4: 'Klasse gelesen!',
+  gut5: 'Genau!', gut6: 'Das sitzt!', gut7: 'Prima!', gut8: 'Du hast es!', gut9: 'Toll gemacht!', gut10: 'Ja, so geht das!', gut11: 'Gut aufgepasst!',
   hilfe: 'Lies das Wort. Wenn du Hilfe brauchst, tippe auf eine Silbe.',
   tor: 'Tor!',
   station: 'Station geschafft! Du bekommst einen Stern.',
@@ -301,13 +302,15 @@ const ZSAETZE = {
   m_wache: 'Einsatz für die Feuerwache! Lies die Wörter. Danach baust du etwas Neues.', m_arena: 'Anpfiff in der Arena! Jedes Wort ist ein Treffer. Danach baust du etwas Neues.',
   m_labor: 'Das Labor braucht Strom! Jedes Wort hilft. Danach baust du etwas Neues.', m_hangar: 'Mein Raumschiff braucht Hilfe! Lies die Wörter. Danach baust du etwas Neues.',
   z_neuteil: 'Du hast dir ein neues Teil verdient! Lies die Wörter. Was willst du bauen?', z_nureins: 'Du hast dir ein neues Teil verdient! Lies das Wort und bau es ein.', z_teile: 'Du hast noch Teile übrig. Lies die Wörter. Was willst du bauen?',
-  z_gebaut0: 'Wow! Das hast du gebaut!', z_gebaut1: 'Hurra! Es passt genau!', z_gebaut2: 'Das sieht stark aus!', z_tipp: 'Tippe es mal an!',
+  z_gebaut0: 'Wow! Das hast du gebaut!', z_gebaut1: 'Hurra! Es passt genau!', z_gebaut2: 'Das sieht stark aus!', z_gebaut3: 'Das ist ja großartig!', z_gebaut4: 'Gut gebaut, Chef!', z_tipp: 'Tippe es mal an!',
   z_fehlt: 'Das fehlt hier noch. Du kannst es bald bauen.', z_alles: 'Alles gebaut! Deine Zentrale ist fertig. Ich bin so stolz auf dich!', z_dreh: 'Zieh mit dem Finger. Dann dreht es sich.',
-  n_platz0: 'Hallo! Schön, dass du da bist.', n_platz1: 'Was bauen wir heute?', n_platz2: 'Ich habe von Buchstaben geträumt. Das große A hat geschnarcht.',
-  n_wache0: 'Ich wollte die Stange hoch rutschen. Das geht nicht.', n_wache1: 'Mein Helm hat zwei Löcher. Für die Fühler!', n_wache2: 'Mein Pausenbrot ist angebrannt. Zum Glück sind wir die Feuerwehr.',
-  n_arena0: 'Auf meinem Planeten ist der Ball eckig.', n_arena1: 'Ich habe zwei linke Füße. Das ist super für Tore!', n_arena2: 'Der Rasen kitzelt an den Zehen.',
-  n_labor0: 'Nicht auf den roten Knopf drücken! Na gut, doch.', n_labor1: 'Das hat nur ein bisschen geknallt.', n_labor2: 'Ich habe einen Toaster gebaut. Er toastet nur Socken.',
-  n_hangar0: 'Socken sind lecker. Die roten sind scharf.', n_hangar1: 'Mein Raumschiff hat keine Hupe. Ich rufe einfach laut.', n_hangar2: 'Nach Hause sind es nur drei Milliarden Kilometer.',
+  g_0: 'Hallo! Schön, dass du da bist.', g_1: 'Da bist du ja!', g_2: 'Hallo, Chef!', g_3: 'Hey! Ich habe auf dich gewartet.', g_4: 'Willkommen zurück!', g_5: 'Alles ist bereit für dich.',
+  n_platz0: 'Was bauen wir heute?', n_platz1: 'Ich habe von Buchstaben geträumt. Das große A hat geschnarcht.', n_platz2: 'Mein linker Fühler juckt. Dann passiert gleich etwas Lustiges.', n_platz3: 'Heute Morgen lag ein Stern in meinem Müsli.', n_platz4: 'Ich übe Pfeifen. Es klingt wie ein Teekessel.', n_platz5: 'Wer hat die Wolke da hingemalt?', n_platz6: 'Weißt du was? Du bist mein bester Mitarbeiter.', n_platz7: 'Ich wollte Kuchen backen. Jetzt ist der Ofen ein Roboter.', n_platz8: 'Auf meinem Planeten ist heute Purzeltag.', n_platz9: 'Kannst du auf einem Bein stehen? Ich falle immer um.',
+  n_wache0: 'Ich wollte die Stange hoch rutschen. Das geht nicht.', n_wache1: 'Mein Helm hat zwei Löcher. Für die Fühler!', n_wache2: 'Mein Pausenbrot ist angebrannt. Zum Glück sind wir die Feuerwehr.', n_wache3: 'Der Schlauch hat sich verknotet. Oder ist das eine Schlange?', n_wache4: 'Der Notruf ist eins, eins, zwei. Merk dir das gut!', n_wache5: 'Ich habe das Auto geputzt. Jetzt bin ich schmutzig.', n_wache6: 'Tatütata! Das ist mein Lieblingswort.', n_wache7: 'Feuerwehrstiefel sind groß. Da passt mein ganzes Frühstück rein.',
+  n_arena0: 'Auf meinem Planeten ist der Ball eckig.', n_arena1: 'Der Rasen kitzelt an den Zehen.', n_arena2: 'Ich habe dem Ball einen Namen gegeben. Er heißt Kugelbert.', n_arena3: 'Der Schiedsrichter hat seine Pfeife verschluckt. Jetzt pfeift er beim Lachen.', n_arena4: 'Einwurf, Eckball, Eis essen. So geht Fußball!', n_arena5: 'Ich bin im Abseits eingeschlafen.', n_arena6: 'Mein Trick heißt der doppelte Nilo. Ich falle zweimal hin.', n_arena7: 'Die Fans üben ein neues Lied. Es hat nur ein Wort: Tor!',
+  n_labor0: 'Nicht auf den roten Knopf drücken! Na gut, doch.', n_labor1: 'Das hat nur ein bisschen geknallt.', n_labor2: 'Ich habe einen Toaster gebaut. Er toastet nur Socken.', n_labor3: 'Diese Maschine macht Lärm. Sonst kann sie nichts.', n_labor4: 'Wer Fehler macht, erfindet etwas Neues.', n_labor5: 'Mein Kaugummi hält das ganze Labor zusammen.', n_labor6: 'Ich suche eine Schraube. Sie sieht aus wie eine Schraube.', n_labor7: 'Der Roboter hat Schluckauf. Er sagt immer nur Piep.',
+  n_hangar0: 'Socken sind lecker. Die roten sind scharf.', n_hangar1: 'Mein Raumschiff hat keine Hupe. Ich rufe einfach laut.', n_hangar2: 'Nach Hause sind es nur drei Milliarden Kilometer.', n_hangar3: 'Im Weltall gibt es kein Oben. Ich war stundenlang verwirrt.', n_hangar4: 'Auf dem Mond hüpft man sechsmal so hoch.', n_hangar5: 'Ein Komet hat mir gewinkt. Glaube ich.', n_hangar6: 'Ich parke rückwärts. Das dauert drei Tage.', n_hangar7: 'Sterne sind weit weg. Darum sehen sie so klein aus.',
+  z_mehr: 'Geschafft für heute! Hast du noch Lust? Dann starte noch einen Einsatz.', z_mehr2: 'Du kannst noch einen Einsatz machen. Oder du hörst auf. Beides ist gut.', i_spind: 'Hier hängen unsere Jacken und Helme.',
   i_leitstelle: 'Hier ist die Leitstelle. Nilo, dein Pausenbrot ist fertig!', i_fans: 'Hörst du die Fans? Sie jubeln für dich!', i_kugel: 'Die Kugel rollt nach unten. Das macht die Schwerkraft.', i_gears: 'Das große Rad dreht langsam. Die kleinen Räder drehen schnell.',
   i_schaum: 'Viele kleine Blasen machen einen Berg aus Schaum.', i_spule: 'Ein Blitz ist Strom. Er springt durch die Luft.', i_robo: 'Der Roboter tanzt besser als ich!', i_teil: 'Da fehlt noch etwas.', i_kanone: 'Achtung! Fliegende Socken!',
   i_schiff: 'Drei, zwei, eins, los!', i_pflanze: 'Vorsicht! Sie beißt. Aber nur Socken.', i_socken: 'Eine Socke! Danke! Ich hatte Hunger.', i_holo: 'Der kleine Punkt da oben ist mein Zuhause.', i_drohne: 'Die Drohne sieht alles von oben.', i_leiter: 'So hoch wie ein Haus!'
@@ -397,3 +400,6 @@ Object.assign(SAETZE, {
   probeende: 'Der Probeflug ist geschafft! Jetzt weiß ich, welche Wörter gut für dich sind.'
 });
 Object.assign(KURZTEXT, { laut0: 'Dein Laut für heute.', laut: 'Was fehlt in dem Wort?', zwilling: 'Welches Wort passt? Lies genau!', befehl: 'Lies und mach mit!', waswars: 'Welches Bild passt?', echo: 'Wie willst du vorlesen?', echo2: 'Lies laut vor.', wahl: 'Du bestimmst!', halbzeit: 'Halbzeit! Eine Marke!', probe: 'Lies das Wort. Welches Bild passt?', probeende: 'Probeflug geschafft!' });
+
+// Kurze Ansagen: Wer eine Anleitung schon dreimal gehört hat, hört nur noch die kurze Fassung.
+for (const [k, t] of Object.entries(KURZTEXT)) if (SAETZE[k] && SAETZE[k] !== t) SAETZE['k_' + k] = t;

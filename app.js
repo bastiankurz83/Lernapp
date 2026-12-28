@@ -10,7 +10,7 @@ const leer = () => ({
     { id: 5, bild: '🔧', name: 'Zusammen bauen', preis: 4 }, { id: 6, bild: '🍕', name: 'Essen aussuchen', preis: 6 }, { id: 7, bild: '🚒', name: 'Ausflug aussuchen', preis: 16 }],
   eigene: [], bewegung: 'normal', mission: null, spielOffen: false, eingeloest: [], begruesst: false, mikro: null, funk: {},
   bau: [], ort: 'wache', name: '', farbe: 'gelb', klang: true, ruhig: false, socken: 0, tore: 0,
-  g: {}, letzte: [], check: [], probe: 0, farben: 'auto'
+  g: {}, letzte: [], check: [], probe: 0, farben: 'auto', tempo: 'normal', proTag: 3, plaudern: 'normal', gesagt: [], ansagen: {}, geraet: '', gehoert: {}, tonStand: ''
 });
 let S = leer(), speicherOk = true;
 function lade() { try { const t = localStorage.getItem(SCHLUESSEL); if (t) S = Object.assign(leer(), JSON.parse(t)); } catch { speicherOk = false; } }
@@ -27,88 +27,9 @@ let lauf = 0, frei = null; // frei: freiwillige Geschichte außerhalb eines Eins
 const nurJetzt = p => { const l = lauf; return new Promise(r => p.then(x => { if (l === lauf) r(x); })); };
 const warte = ms => nurJetzt(new Promise(r => setTimeout(r, ms)));
 
-// ---------- Ton ----------
-let AC = null, ton = null, tonDaten = null, marken = {}, quelle = null, quelleEnde = null, tonFertig = null;
-function ladeTon() {
-  tonFertig = Promise.all([fetch('sprache.json').then(r => r.json()), fetch('sprache.mp3').then(r => r.arrayBuffer())])
-    .then(([m, d]) => { marken = m; tonDaten = d; }).catch(() => {});
-}
-// Jeder Funkspruch hat eine eigene kleine Tondatei
-let textTon = null, textId = null;
-async function ladeText(id) {
-  textTon = null; textId = id;
-  try { const d = await (await fetch(`ton/${id}.mp3`)).arrayBuffer(), b = await new Promise((ok, nein) => AC.decodeAudioData(d, ok, nein)); if (textId === id) textTon = b; } catch { /* dann liest die Stimme des Geräts */ }
-}
-let entpackt = null, zTon = null, zLaedt = null; // zTon: Nilos Sätze in der Zentrale
-let tonBereit = null, spielNr = 0;
-const tonAn = () => tonBereit = weckeTon();
-async function weckeTon() {
-  try {
-    if (navigator.audioSession) navigator.audioSession.type = 'playback'; // iPhone: Ton trotz Lautlos-Schalter
-    AC ??= new (window.AudioContext || window.webkitAudioContext)();
-    if (AC.state !== 'running') AC.resume().catch(() => {});
-    await tonFertig;
-    // Nur einmal entpacken. Alle Aufrufe warten auf dasselbe Ergebnis.
-    if (tonDaten) entpackt ??= new Promise((ok, nein) => AC.decodeAudioData(tonDaten, ok, nein)).then(b => { ton = b; tonDaten = null; });
-    await entpackt;
-    zLaedt ??= fetch('ton/zentrale.mp3').then(r => r.arrayBuffer()).then(d => new Promise((ok, nein) => AC.decodeAudioData(d, ok, nein))).then(b => { zTon = b; }).catch(() => { zLaedt = null; });
-    await Promise.race([zLaedt, new Promise(r => setTimeout(r, 1500))]);
-  } catch { /* ohne Ton geht es mit Text weiter */ }
-}
 // Silbenfarben: 'auto' blendet sie beim zweiten Lesen einer Geschichte ab Stufe 3 aus, 'aus' überall beim Lesen ganzer Sätze
 const ohneFarbe = wieder => S.farben === 'aus' || (S.farben !== 'an' && wieder && S.stufe >= 3) ? 'ohnefarbe' : '';
-addEventListener('pointerdown', () => { if (AC && AC.state !== 'running') AC.resume().catch(() => {}); }, true);
-function still() {
-  spielNr++;
-  Mund.aus();
-  if (quelle) { try { quelle.stop(); } catch { /* schon aus */ } quelle = null; }
-  if (quelleEnde) { quelleEnde(); quelleEnde = null; }
-  try { speechSynthesis.cancel(); } catch { /* gibt es nicht */ }
-}
-async function spiele(key, text) {
-  still(); const nr = spielNr;
-  if (tonBereit && (!ton || !zTon)) await Promise.race([tonBereit, new Promise(r => setTimeout(r, 4000))]); // beim ersten Tippen lädt der Ton noch
-  if (nr !== spielNr) return;
-  if (AC && AC.state !== 'running') await Promise.race([AC.resume().catch(() => {}), new Promise(r => setTimeout(r, 500))]); // nach dem Mikrofon wieder wecken
-  const imText = textTon && marken.texte?.[textId]?.[key], zentral = !imText && marken.texte?.zentrale?.[key], m = imText || zentral || marken[key], puffer = imText ? textTon : zentral ? zTon : ton;
-  if (puffer && m && AC.state === 'running') return new Promise(fertig => {
-    const q = AC.createBufferSource(); q.buffer = puffer; q.connect(Mund.knoten(AC)); Mund.an(m[1] * 1000);
-    quelle = q; quelleEnde = fertig;
-    q.start(0, Math.max(0, m[0] - .04), m[1] + .12);
-    setTimeout(() => { if (quelle === q) { quelle = null; quelleEnde = null; } fertig(); }, m[1] * 1000 + 120);
-  });
-  return vorlesen(text);
-}
-function vorlesen(text) { // Ersatzstimme des Geräts, für eigene Wörter der Eltern
-  return new Promise(fertig => {
-    if (!text || !window.speechSynthesis) return setTimeout(fertig, 300);
-    const u = new SpeechSynthesisUtterance(text); u.lang = 'de-DE'; u.rate = .8;
-    const v = speechSynthesis.getVoices().find(v => v.lang.startsWith('de')); if (v) u.voice = v;
-    u.onstart = () => Mund.an(300 + text.length * 80); u.onend = u.onerror = () => { Mund.aus(); fertig(); }; setTimeout(fertig, 900 + text.length * 110);
-    speechSynthesis.speak(u);
-  });
-}
-const satz = k => nurJetzt(spiele('p:' + k, SAETZE[k]));
-const sagWort = w => nurJetzt(spiele('w:' + w.id, w.id));
-const sagSilbe = (w, i) => nurJetzt(spiele('s:' + (w.laute?.[i] ?? '?'), w.silben[i]));
-async function sagLangsam(w) { // Silbe für Silbe, mit Markierung
-  const s = $$('.wort .sil'), r = rede;
-  for (let i = 0; i < w.silben.length && r === rede; i++) {
-    s[i]?.classList.add('dran'); await sagSilbe(w, i); await warte(130); s[i]?.classList.remove('dran');
-  }
-}
-// Spricht mehrere Teile nacheinander: Satzschlüssel oder Funktionen. Ein neuer Aufruf bricht den alten ab.
-let rede = 0;
-async function sprich(...teile) {
-  const r = ++rede;
-  for (const t of teile) { if (r !== rede) return; await (typeof t === 'string' ? satz(t) : t.f ? t.f() : t()); }
-}
-// Setzt den kurzen Text im Ansage-Feld und liest die ausführliche Fassung vor. Tippen auf das Feld wiederholt ihn.
-function aufgabe(teile, stumm) {
-  $('#atext').textContent = typeof teile[0] === 'string' ? KURZTEXT[teile[0]] || SAETZE[teile[0]] : teile[0].t + (teile[1] === 'sparen' ? ' Du brauchst noch mehr Marken.' : '');
-  $('#ansage').onclick = async () => { await tonAn(); sprich(...teile); };
-  if (!stumm) sprich(...teile);
-}
+// ---------- Töne (gesprochen wird in stimme.js) ----------
 function pieps(gut) {
   if (S.klang === false || !AC || AC.state !== 'running') return;
   (gut ? [523, 784] : [262]).forEach((f, i) => {
@@ -218,8 +139,8 @@ function setzeStufe(s) { // auf der neuen Stufe beginnt das Zählen von vorn
   if (s === S.stufe) return;
   S.stufe = s; S.log.forEach(x => { if (x[4] === s) x[4] = 0; }); sichere();
 }
-// Silben, die einzeln gesprochen eindeutig klingen (marken[..][2] = undeutliche Aufnahme)
-const hoerbar = w => w.silben.map((s, i) => i).filter(i => w.silben[i].length > 1 && !/^ck/i.test(w.silben[i]) && !marken['s:' + w.laute[i]]?.[2]);
+// Silben, die einzeln gesprochen eindeutig klingen (dritter Wert in verz.silben = zu kurz oder undeutlich)
+const hoerbar = w => w.silben.map((s, i) => i).filter(i => w.silben[i].length > 1 && !/^ck/i.test(w.silben[i]) && !verz.silben[w.id]?.[i]?.[2]);
 const wieviele = () => quote() < .65 ? 2 : 3;
 
 // ---------- Bausteine ----------
@@ -239,9 +160,12 @@ function rahmen(teile, innen, stumm) {
   const m = frei || S.mission, ort = { loeschen: 'glut', elf: 'stadion' }[teile[0]] || '';
   seite(teile, innen, { stumm, ort, zurueck: frei ? () => { const o = frei.ort; frei = null; raum(o); } : heim, kopf: m.art === 'buch' ? `<b>${esc('Freie Geschichte')}</b>` : `<div class="sterne" role="img" aria-label="${m.i} von ${m.plan.length} Sternen">${m.plan.map((_, i) => B.stern(i < m.i)).join('')}</div>` });
 }
-const $ = s => app.querySelector(s), $$ = s => [...app.querySelectorAll(s)];
+const $ = s => app.querySelector(s), $$ = (s, wo = app) => [...wo.querySelectorAll(s)];
 const klick = s => nurJetzt(new Promise(r => { const e = $(s); e.onclick = () => { e.onclick = null; r(e); }; }));
-const lob = () => sprich('gut' + zufall(4));
+// Lob, ohne dass sich eines gleich wiederholt
+let letztesLob = [];
+const lobKey = () => { const k = eins([0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11].filter(n => !letztesLob.includes(n))); letztesLob = [k, ...letztesLob].slice(0, 6); return 'gut' + k; };
+const lob = () => sprich(lobKey());
 
 // Auswahl mit Hilfe: erst ein neuer Versuch, dann zeigt Nilo die Lösung. Endet immer mit der richtigen Antwort.
 // tippe(i) nimmt eine Antwort an, egal ob getippt oder gesprochen. hilfe(fehler) kann eigene Hinweise geben.
@@ -275,7 +199,7 @@ async function ergebnis(w) {
   const l = async () => { await sagLangsam(w); await sagWort(w); };
   rahmen(['ergebnis', l], `${foto(w)}${wortHTML(w, 1)}<p class="zahl">${w.silben.length} ${w.silben.length > 1 ? 'Silben' : 'Silbe'}</p>${haken('Weiter')}`, true);
   $$('.sil').forEach((e, i) => e.onclick = () => sprich(() => sagSilbe(w, i)));
-  sprich('gut' + zufall(4), l); await klick('#ok');
+  sprich(lobKey(), l); await klick('#ok');
 }
 // Das Wort wirklich lesen: laut ins Mikrofon oder das passende Bild finden
 async function lesen(w, geholfen) {
@@ -326,14 +250,12 @@ const ue = {
   async funk([id]) {
     const g = GESCHICHTEN.find(x => x.id === id) || GESCHICHTEN[0], saetze = g.zeilen.slice(0, -1);
     if (AC) await nurJetzt(ladeText(g.id));
-    const hoere = i => () => nurJetzt(spiele(`f:${g.id}.${i}`, g.zeilen[i].replace(/-/g, '')));
-    const satzHTML = (z, i) => `<p class="satz" data-z="${i}" lang="de">${z.split(' ').map(x => `<button class="w">${x.split('-').map(s => `<span>${esc(s)}</span>`).join('')}</button>`).join(' ')}</p>`;
-    const nur = x => x.replace(/[^a-zäöüß]/gi, '');
-    const woerterAn = () => $$('.w').forEach(e => e.onclick = () => { const x = nur(e.textContent); sprich(() => nurJetzt(spiele(marken['w:' + x] ? 'w:' + x : 'w:' + x.toLowerCase(), x))); });
+    const hoere = i => () => mitlesen($(`[data-z="${i}"]`), `f:${g.id}.${i}`, g.zeilen[i]);
+    const satzHTML = (z, i) => textHTML(z, i === saetze.length ? 'frage' : '', i);
     for (const [i, z] of saetze.entries()) {
-      const mik = mikAn(), alle = z.split(' ').map(nur);
-      rahmen([mik ? 'funkmik' : 'funk', 'haken'], `<div class="funk ${ohneFarbe()}"><b>Funkspruch ${i + 1} von ${saetze.length}</b>${satzHTML(z, i)}</div>${mik ? mikKnopf('Vorlesen') : ''}<div class="reihe">${hoerKnopf('Satz hören')}${haken('Gelesen', 'spaeter')}</div>`, i > 0);
-      woerterAn(); $('#hoer').onclick = () => sprich(hoere(i)); { const h = $('#hoer'); h.classList.add('spaeter'); setTimeout(() => h.classList.remove('spaeter'), 1000 + alle.length * 700); } // erst selbst versuchen, Wörter sind sofort antippbar
+      const mik = mikAn(), alle = z.split(' ').map(nurWort);
+      rahmen([mik ? 'funkmik' : 'funk', 'haken'], `<div class="funk ${ohneFarbe()}"><b>Funkspruch ${i + 1} von ${saetze.length}</b>${satzHTML(z, i)}</div>${mik ? mikKnopf('Vorlesen') : ''}<div class="reihe">${leserHTML('Satz hören')}${haken('Gelesen', 'spaeter')}</div>`, i > 0);
+      antippbar(); leser(hoere(i)); { const h = $('#hoer'); h.classList.add('spaeter'); setTimeout(() => h.classList.remove('spaeter'), 1000 + alle.length * 700); } // erst selbst versuchen, Wörter sind sofort antippbar
       const da = () => $('#ok')?.classList.remove('spaeter'); setTimeout(da, 1200 + alle.length * 500); // erst lesen, dann weiter
       const treffer = t => alle.map(x => gehoert(t, x));
       mikBereit(treffer, (ok, grund) => {
@@ -344,8 +266,8 @@ const ue = {
       await klick('#ok');
     }
     const opt = misch(g.bilder), ids = WOERTER.filter(w => w.bild === g.bilder[0]).map(w => w.id), stelle = saetze.map((z, i) => i).filter(i => ids.some(x => saetze[i].replace(/-/g, '').includes(x)));
-    rahmen(['frage'], `<div class="funk eng ${ohneFarbe()}">${saetze.map(satzHTML).join('')}</div>${satzHTML(g.zeilen.at(-1), saetze.length).replace('"satz"', '"satz frage"')}${hoerKnopf('Frage hören')}${bildWahl(opt)}`);
-    woerterAn(); $('#hoer').onclick = () => sprich(hoere(saetze.length));
+    rahmen(['frage'], `<div class="funk eng ${ohneFarbe()}">${saetze.map(satzHTML).join('')}</div>${satzHTML(g.zeilen.at(-1), saetze.length)}<div class="reihe">${leserHTML('Frage hören')}</div>${bildWahl(opt)}`);
+    antippbar(); leser(hoere(saetze.length));
     const gut = await auswahl(opt.indexOf(g.bilder[0]), null, async () => { stelle.forEach(i => $(`[data-z="${i}"]`).classList.add('treffer')); await sprich('schaunach', ...stelle.map(hoere)); });
     S.log.push([tagText(), 'funk', g.id, gut ? 1 : 0, 0]); S.funk[g.id] = (S.funk[g.id] || 0) + 1; sichere(); await lob(); await warte(300);
   },

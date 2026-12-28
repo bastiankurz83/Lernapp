@@ -27,9 +27,9 @@ const UEBUNG = { laut: 'Laute erkennen', zwilling: 'Genau lesen', befehl: 'Befeh
 const STUFE = ['', 'Offene Silben (Na-se)', 'Endungen (Be-sen)', 'Geschlossene Silben (Lam-pe)', 'Schwere Anlaute (Schlan-ge)', 'Lange Wörter (Buch-sta-ben)'];
 let reiter = 'stand';
 function elternbereich() {
-  const T = { stand: 'Lernstand', check: 'Lese-Check', lohn: 'Preise', woerter: 'Wörter', mehr: 'Mehr' };
+  const T = { stand: 'Lernstand', check: 'Lese-Check', stimme: 'Stimme', lohn: 'Preise', woerter: 'Wörter', mehr: 'Mehr' };
   zeige(`<section class="eltern"><div class="oben"><h1>Elternbereich</h1><button class="klein" id="zu">Fertig</button></div><div class="reiter" role="tablist">${Object.entries(T).map(([k, n]) => `<button role="tab" data-r="${k}" aria-selected="${k === reiter}">${n}</button>`).join('')}</div><div id="r"></div></section>`);
-  $('#zu').onclick = () => heim(); kleide(); $$('[data-r]').forEach(e => e.onclick = () => { reiter = e.dataset.r; elternbereich(); }); ({ stand, check, lohn, woerter, mehr })[reiter]();
+  $('#zu').onclick = () => heim(); kleide(); $$('[data-r]').forEach(e => e.onclick = () => { reiter = e.dataset.r; elternbereich(); }); ({ stand, check, stimme, lohn, woerter, mehr })[reiter]();
 }
 const balken = (n, a, b) => `<div class="balken"><span>${n}</span><div><span style="width:${b ? Math.round(a / b * 100) : 0}%"></span></div>`;
 function stand() {
@@ -54,7 +54,8 @@ function lohn() {
   $('#gib').onclick = () => { S.marken++; sichere(); $('#mk').textContent = `Kontostand: ${S.marken} Marken`; };
 }
 function woerter() {
-  $('#r').innerHTML = `<p style="margin-top:18px">Trage hier die aktuellen Lernwörter der Schule ein, mit Strichen zwischen den Silben. Sie kommen bei Silben hüpfen, Vokale einsetzen, Silben ordnen und Laufdiktat vor. Vorgelesen werden sie von der Stimme des Geräts.</p><div class="feld"><label for="nw">Neues Wort</label><input id="nw" placeholder="Schul-ta-sche" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><small id="nf">Beispiel: Schul-ta-sche</small></div><div class="tun"><button class="klein" id="nd">Hinzufügen</button><button class="klein hell" id="nh">Probe hören</button></div><h2>Eigene Wörter</h2><ul class="marke-liste">${S.eigene.map((w, i) => `<li>${esc(w.silben.join('-'))} <button data-l="${i}" aria-label="Löschen" style="min-width:44px;min-height:44px">✕</button></li>`).join('') || '<li>Noch keine</li>'}</ul>`;
+  $('#r').innerHTML = `<p style="margin-top:18px">Trage hier die aktuellen Lernwörter der Schule ein, mit Strichen zwischen den Silben. Sie kommen bei Silben hüpfen, Vokale einsetzen, Silben ordnen und Laufdiktat vor. Dafür gibt es keine fertige Aufnahme. Sprich sie am besten selbst ein: auf den roten Punkt tippen, Wort sagen, noch mal tippen. Sonst liest die Stimme des Geräts vor, und die kann sich irren.</p><div class="feld"><label for="nw">Neues Wort</label><input id="nw" placeholder="Schul-ta-sche" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><small id="nf">Beispiel: Schul-ta-sche</small></div><div class="tun"><button class="klein" id="nd">Hinzufügen</button><button class="klein hell" id="nh">Probe hören</button></div><h2>Eigene Wörter</h2><ul class="marke-liste">${S.eigene.map((w, i) => `<li>${esc(w.silben.join('-'))} <button data-l="${i}" aria-label="Löschen" style="min-width:44px;min-height:44px">✕</button></li>`).join('') || '<li>Noch keine</li>'}</ul><div id="et"></div>`;
+  tonListe($('#et'), S.eigene.map(w => 'w:' + w.silben.join('')));
   const lies = () => $('#nw').value.trim().split(/[-\s]+/).filter(Boolean);
   $('#nd').onclick = () => {
     const s = lies(), id = s.join(''), f = t => $('#nf').textContent = t;
@@ -63,28 +64,74 @@ function woerter() {
     if (alleWoerter().some(w => w.id === id)) return f('Dieses Wort gibt es schon.');
     S.eigene.push({ silben: s }); sichere(); woerter();
   };
-  $('#nh').onclick = () => { still(); vorlesen(lies().join('')); };
-  $$('[data-l]').forEach(e => e.onclick = () => { S.eigene.splice(+e.dataset.l, 1); S.mission = null; sichere(); woerter(); });
+  $('#nh').onclick = async () => { await tonAn(); sprich(() => wortTon(lies().join(''))); };
+  $$('[data-l]').forEach(e => e.onclick = () => { Eigen.weg('w:' + S.eigene[+e.dataset.l].silben.join('')); S.eigene.splice(+e.dataset.l, 1); S.mission = null; sichere(); woerter(); });
+}
+// ---------- Stimme: anhören, prüfen, selbst einsprechen ----------
+const LAUTNAME = { 'aɪ': 'ei', 'aʊ': 'au', 'ɔʏ': 'eu', 'iː': 'langes i', 'ɪ': 'kurzes i', 'aː': 'langes a', a: 'kurzes a', 'eː': 'langes e', 'ɛ': 'kurzes e', 'ɛː': 'langes ä', 'oː': 'langes o', 'ɔ': 'kurzes o', 'uː': 'langes u', 'ʊ': 'kurzes u', 'øː': 'langes ö', 'œ': 'kurzes ö', 'yː': 'langes ü', 'ʏ': 'kurzes ü', 'ə': 'e wie in Hose', 'ɐ': 'er wie in Tiger', 'ʃ': 'sch', 'ʃt': 'st wie in Stern', 'ʃp': 'sp wie in Spinne', x: 'ch wie in Drache', 'ç': 'ch wie in Milch', v: 'w', z: 's wie in Sonne', s: 's wie in Tasse', ts: 'z', 'ʁ': 'r', 'ŋ': 'ng' };
+const tonText = k => k[0] === 'l' ? 'Laut: ' + (LAUTNAME[k.slice(2)] || k.slice(2)) : k[0] === 'p' ? SAETZE[k.slice(2)] : k[0] === 'b' ? BEFEHLE.find(b => b.id === k.slice(2))?.text.replace(/-/g, '') : k[0] === 'f' ? (([, id, i]) => GESCHICHTEN.find(g => g.id === id)?.zeilen[i].replace(/-/g, ''))(/^f:(.+)\.(\d+)$/.exec(k)) : k[0] === 's' ? k.slice(2) + ' (in Silben)' : k[0] === 'z' ? ['', 'eins', 'zwei', 'drei', 'vier'][k.slice(2)] : k.slice(2);
+const spielTon = k => k[0] === 's' && !Eigen.hat(k) ? sagLangsamOhne(k.slice(2)) : nurJetzt(spiele(k, tonText(k), { nurAufnahme: k[0] === 'l' }));
+async function sagLangsamOhne(id) { const w = wort(id); for (let i = 0; i < w.silben.length; i++) { await nurJetzt(spiele('s:' + id, '', { teil: verz.silben[id][i], nurAufnahme: true })); await warte(150); } }
+const alleTon = () => [...new Set(Object.values(verz.dateien).flatMap(d => Object.keys(d.clips)))];
+const pruefTon = () => [...new Set(Object.values(verz.dateien).flatMap(d => Object.entries(d.clips).filter(([, c]) => c[2]).map(([k]) => k)))];
+let nimmtAuf = null;
+function tonListe(wo, keys) {
+  const stand = k => Eigen.hat(k) ? '<em class="gut">eigene Aufnahme</em>' : S.gehoert[k] === 1 ? '<em class="gut">geprüft</em>' : S.gehoert[k] === -1 ? '<em class="weg">aussortiert</em>' : woLiegt(k) ? '' : '<em>keine Aufnahme</em>';
+  wo.innerHTML = keys.map(k => `<div class="tz" data-k="${esc(k)}"><span>${esc(tonText(k) || k)}${stand(k)}</span><button data-a="hoer" aria-label="Anhören">${B.ton()}</button>${k[0] === 'w' && !woLiegt(k) ? '' : '<button data-a="ja" aria-label="Klingt richtig">✓</button><button data-a="nein" aria-label="Klingt falsch">✕</button>'}${navigator.mediaDevices && window.MediaRecorder && k[0] !== 's' ? `<button data-a="auf" class="auf" aria-label="Selbst aufnehmen"><i></i></button>` : ''}</div>`).join('');
+  $$('.tz button', wo).forEach(b => b.onclick = async () => {
+    const z = b.closest('.tz'), k = z.dataset.k, a = b.dataset.a, sag = t => { z.querySelector('em')?.remove(); z.querySelector('span').insertAdjacentHTML('beforeend', `<em>${t}</em>`); }; await tonAn();
+    if (a === 'hoer') { const alt = S.gehoert[k]; if (alt === -1) delete S.gehoert[k]; sprich(() => spielTon(k)).then(() => { if (alt === -1) S.gehoert[k] = -1; }); return; }
+    if (a === 'auf') {
+      if (nimmtAuf) { const stopp = nimmtAuf; nimmtAuf = null; b.classList.remove('laeuft'); try { const w = await stopp(); if (!w) return sag('nichts gehört, bitte lauter'); await Eigen.setze(k, w); tonListe(wo, keys); sprich(() => nurJetzt(spiele(k, tonText(k)))); } catch { sag('konnte nicht gespeichert werden'); } return; }
+      still(); try { nimmtAuf = await nimmAuf(); b.classList.add('laeuft'); sag('Aufnahme läuft, noch mal tippen zum Beenden'); } catch { sag('Mikrofon ist gesperrt'); } return;
+    }
+    if (a === 'nein' && Eigen.hat(k)) await Eigen.weg(k); else { const w = a === 'ja' ? 1 : -1; if (S.gehoert[k] === w) delete S.gehoert[k]; else S.gehoert[k] = w; }
+    sichere(); tonListe(wo, keys); zaehle?.();
+  });
+}
+let zaehle = null;
+function stimme() {
+  const offen = pruefTon(), laute = offen.filter(k => k[0] === 'l'), rest = offen.filter(k => k[0] !== 'l'), l = deutscheStimmen(), n = alleTon().length;
+  $('#r').innerHTML = `<p class="merkzettel"><b>Diese Stimmen hat ein Computer erzeugt.</b> Ein Prüfprogramm hat jede Aufnahme abgehört und mit dem Text verglichen. Ein Mensch hat sie noch nicht geprüft. Hör deshalb bitte selbst hinein, vor allem bei den Lauten.</p><p class="leise" id="zahl"></p>
+<div class="feld"><label for="vt">Vorlesetempo bei Texten</label><select id="vt"><option value="normal">Normal</option><option value="langsam" ${S.tempo === 'langsam' ? 'selected' : ''}>Langsam</option></select><small>Dein Kind kann es auch selbst umschalten: mit der Schnecke neben dem Text. Die Tonhöhe bleibt gleich.</small></div><div class="tun"><button class="klein hell" id="vp">Probe hören</button></div>
+<h2>Einzelne Laute (${laute.length})</h2><p>Hier ist dein Ohr am wichtigsten. Ein guter Laut ist kurz und rein: „mmm“, nicht „em“ und nicht „mö“. Die App spricht einen Laut erst einzeln vor, wenn du ihn mit ✓ bestätigt oder selbst eingesprochen hast.</p><div id="tl"></div>
+<h2>Bitte anhören (${rest.length})</h2><p>${rest.length ? 'Bei diesen Aufnahmen war sich das Prüfprogramm nicht sicher. Mit ✕ wird eine Aufnahme nicht mehr benutzt.' : 'Hier ist nichts offen.'}</p><div id="tp"></div>
+<h2>Etwas klingt falsch?</h2><div class="feld"><label for="ts">Wort oder Satz suchen</label><input id="ts" placeholder="zum Beispiel Feuerwehr" autocapitalize="off" autocomplete="off" spellcheck="false"></div><div id="tf"></div><p class="leise"><a href="aufnahmen.csv">Liste aller Aufnahmen</a> mit Text, Stimme und Prüfergebnis.</p>
+<h2>Stimme des Geräts</h2><p>Sie springt nur ein, wenn eine Aufnahme fehlt. Ihre Aussprache kann die App nicht prüfen.</p><div class="feld"><label for="gs">Deutsche Stimmen auf diesem Gerät: ${l.length}</label><select id="gs"><option value="">Beste verfügbare${l[0] ? `: ${esc(l[0].name)}` : ''}</option>${l.map(v => `<option value="${esc(v.voiceURI)}" ${v.voiceURI === S.geraet ? 'selected' : ''}>${esc(v.name)}${v.localService ? '' : ' (über das Internet)'}</option>`).join('')}<option value="aus" ${S.geraet === 'aus' ? 'selected' : ''}>Nie benutzen</option></select><small>${l.length ? 'Bei Stimmen „über das Internet“ schickt der Browser den Text an seinen Anbieter.' : 'Dieses Gerät meldet keine deutsche Stimme.'} Bessere Stimmen gibt es auf iPhone und iPad unter Einstellungen, Bedienungshilfen, Gesprochene Inhalte.</small></div><div class="tun"><button class="klein hell" id="gp">Gerätestimme testen</button></div>
+<h2>Eigene Aufnahmen</h2><p id="ea"></p><div class="tun"><button class="klein" id="es">Als Datei speichern</button><label class="klein hell dateiwahl">Datei öffnen<input type="file" id="el" accept=".json,application/json"></label></div><p class="leise" id="eo"></p>`;
+  zaehle = () => { const g = Object.values(S.gehoert).filter(x => x === 1).length; $('#zahl').textContent = `${n} Aufnahmen. Von dir bestätigt: ${g}. Noch offen: ${offen.filter(k => !bestaetigt(k) && !abgelehnt(k)).length}.`; $('#ea').textContent = `Auf diesem Gerät: ${Eigen.alle().length}. Eigene Aufnahmen gehen immer vor. Sie sind nicht im Lernstand enthalten, sichere sie hier extra.`; };
+  zaehle(); tonListe($('#tl'), laute); tonListe($('#tp'), rest);
+  $('#vt').onchange = e => { S.tempo = e.target.value; sichere(); };
+  $('#vp').onclick = async () => { await tonAn(); await ladeText('3.2'); sprich(() => nurJetzt(spiele('f:3.2.0', 'Nilo schießt den Ball.', { tempo: tempo() }))); };
+  $('#ts').oninput = e => { const q = e.target.value.trim().toLowerCase(); tonListe($('#tf'), q.length < 2 ? [] : alleTon().filter(k => (tonText(k) || '').toLowerCase().includes(q)).sort((a, b) => tonText(a).length - tonText(b).length).slice(0, 12)); };
+  $('#gs').onchange = e => { S.geraet = e.target.value; sichere(); };
+  $('#gp').onclick = () => { sprich(() => vorlesen('Hallo! Die Eule sitzt über dem Feuerwehrhaus.')); };
+  $('#es').onclick = () => { const o = {}; for (const k of Eigen.alle()) { const b = new Uint8Array(Eigen.roh(k)); let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); o[k] = btoa(s); } const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ lesewacheTon: 1, ton: o })], { type: 'application/json' })); a.download = 'lesewache-aufnahmen.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); $('#eo').textContent = 'Datei gespeichert.'; };
+  $('#el').onchange = async e => { try { const d = JSON.parse(await e.target.files[0].text()); if (d.lesewacheTon !== 1) throw 0; for (const [k, s] of Object.entries(d.ton)) await Eigen.setze(k, Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer); stimme(); $('#eo').textContent = 'Aufnahmen geladen.'; } catch { $('#eo').textContent = 'Diese Datei enthält keine Aufnahmen der Lesewache.'; } };
 }
 function mehr() {
   const code = () => btoa(unescape(encodeURIComponent(JSON.stringify(S))));
   $('#r').innerHTML = `<div class="feld"><label for="st">Stufe</label><select id="st">${[1, 2, 3, 4, 5].map(s => `<option value="${s}" ${s === S.stufe ? 'selected' : ''}>${s}: ${STUFE[s]}</option>`).join('')}</select><small>Passt sich von selbst an. Lieber zu leicht beginnen.</small></div>
+<div class="feld"><label for="pt">Einsätze am Tag</label><select id="pt">${[[1, 'Einer'], [2, 'Bis zu 2'], [3, 'Bis zu 3'], [5, 'Bis zu 5'], [99, 'Ohne Grenze']].map(([k, n]) => `<option value="${k}" ${k === S.proTag ? 'selected' : ''}>${n}</option>`).join('')}</select><small>Einer reicht völlig. Hat dein Kind Lust auf mehr, bringt jeder weitere ganze Einsatz wieder 2 Marken, ein kurzer 1. Passe die Preise an, wenn zu viele Marken zusammenkommen.</small></div>
+<div class="feld"><label for="pl">Nilos Sprüche</label><select id="pl"><option value="normal">Normal: ab und zu, ohne schnelle Wiederholung</option><option value="aus" ${S.plaudern === 'aus' ? 'selected' : ''}>Wenig: nur wenn man Nilo antippt</option></select></div>
 <div class="feld"><label for="bw">Bewegung</label><select id="bw"><option value="normal">Normal: hüpfen, laufen, dribbeln</option><option value="leise" ${S.bewegung === 'leise' ? 'selected' : ''}>Leise: für abends oder die Mietwohnung</option></select></div>
 <div class="feld"><label for="sf">Bunte Silben in Texten</label><select id="sf">${[['auto', 'Von selbst weniger'], ['an', 'Immer an'], ['aus', 'Aus']].map(([k, n]) => `<option value="${k}" ${k === S.farben ? 'selected' : ''}>${n}</option>`).join('')}</select><small>Farben helfen am Anfang, sollen aber nicht für immer bleiben. Von selbst: Ab Stufe 3 steht eine bekannte Geschichte beim zweiten Lesen ohne Farben da.</small></div>
 <div class="feld"><label for="kl">Geräusche</label><select id="kl"><option value="1">An: Motoren, Jubel, Maschinen</option><option value="0" ${S.klang === false ? 'selected' : ''}>Aus: nur Nilos Stimme</option></select></div>
 <div class="feld"><label for="ru">Bewegte Bilder</label><select id="ru"><option value="0">An</option><option value="1" ${S.ruhig ? 'selected' : ''}>Ruhig: kaum Bewegung, spart Akku</option></select><small>Hat das Gerät „Bewegung reduzieren“ eingeschaltet, bleibt es immer ruhig.</small></div>
 <div class="feld"><label for="mk">Mikrofon</label><select id="mk"${mikMoeglich() ? '' : ' disabled'}><option value="0">Aus: Antworten nur durch Tippen</option><option value="1" ${S.mikro && mikMoeglich() ? 'selected' : ''}>An: Antworten auch sprechen</option></select><small>${mikMoeglich() ? MIKTEXT : navigator.standalone ? 'In der App vom Home-Bildschirm gibt Apple die Spracherkennung nicht frei. Öffne die Lesewache dafür direkt in Safari.' : 'Dieser Browser hat keine Spracherkennung.'}</small></div>
-${mikMoeglich() ? '<div class="tun"><button class="klein hell" id="mt">Mikrofon testen</button></div><p class="leise" id="mo"></p>' : ''}<div class="tun"><button class="klein" id="nochmal">Heute noch einen Einsatz erlauben</button><button class="klein hell" id="pinneu">PIN ändern</button></div><p class="leise" id="ok1"></p>
+${mikMoeglich() ? '<div class="tun"><button class="klein hell" id="mt">Mikrofon testen</button></div><p class="leise" id="mo"></p>' : ''}<div class="tun"><button class="klein" id="nochmal">Heute einen Einsatz mehr erlauben</button><button class="klein hell" id="pinneu">PIN ändern</button></div><p class="leise" id="ok1"></p>
 <h2>Lernstand sichern oder umziehen</h2><p>Lernstand und Zentrale liegen nur in diesem Browser. Speichere ab und zu eine Datei. Auf einem anderen Gerät öffnest du sie hier.</p><div class="tun"><button class="klein" id="dat">Als Datei speichern</button><label class="klein hell dateiwahl">Datei öffnen<input type="file" id="dau" accept=".json,application/json"></label></div><p>Oder als Code zum Kopieren:</p><textarea id="code" aria-label="Sicherungscode" spellcheck="false">${code()}</textarea><div class="tun"><button class="klein" id="kopie">Code kopieren</button><button class="klein hell" id="laden2">Eingefügten Code laden</button></div><p class="leise" id="ok2"></p>
-<h2>Bilder und Lizenzen</h2><p>Viele Wortbilder sind Fotos unter der Lizenz CC BY 2.0. <a href="bildnachweis.txt">Urheber und Quellen</a></p>
-<h2>Von vorn beginnen</h2><p>Löscht Lernstand, Marken, Belohnungen und die gebaute Zentrale auf diesem Gerät.</p><button class="klein hell" id="weg">Alles löschen</button>`;
+<h2>Bilder und Lizenzen</h2><p>Viele Wortbilder sind Fotos unter der Lizenz CC BY 2.0. <a href="bildnachweis.txt">Urheber und Quellen</a></p><p>Die Stimmen sind computererzeugt, mit dem Modell Supertonic 3 von Supertone (Lizenz OpenRAIL-M).</p>
+<h2>Von vorn beginnen</h2><p>Löscht Lernstand, Marken, Belohnungen, eigene Tonaufnahmen und die gebaute Zentrale auf diesem Gerät.</p><button class="klein hell" id="weg">Alles löschen</button>`;
   $('#st').onchange = e => { setzeStufe(+e.target.value); S.mission = null; sichere(); $('#code').value = code(); };
+  $('#pt').onchange = e => { S.proTag = +e.target.value; sichere(); $('#code').value = code(); };
+  $('#pl').onchange = e => { S.plaudern = e.target.value; sichere(); $('#code').value = code(); };
   $('#bw').onchange = e => { S.bewegung = e.target.value; sichere(); $('#code').value = code(); };
   $('#sf').onchange = e => { S.farben = e.target.value; sichere(); $('#code').value = code(); };
   $('#mk').onchange = e => { S.mikro = e.target.value === '1'; mikKaputt = false; sichere(); $('#code').value = code(); };
   $('#kl').onchange = e => { S.klang = e.target.value === '1'; sichere(); $('#code').value = code(); };
   $('#ru').onchange = e => { S.ruhig = e.target.value === '1'; sichere(); Buehne.neuStart(); $('#code').value = code(); };
-  const uebernimm = n => { if (n?.v !== 1 || !Array.isArray(n.lohn) || !Array.isArray(n.log)) throw 0; S = Object.assign(leer(), n); S.bau = (Array.isArray(S.bau) ? S.bau : []).filter(ding); for (const k of ['letzte', 'check']) if (!Array.isArray(S[k])) S[k] = []; if (!S.g || typeof S.g !== 'object') S.g = {}; sichere(); elternbereich(); };
+  const uebernimm = n => { if (n?.v !== 1 || !Array.isArray(n.lohn) || !Array.isArray(n.log)) throw 0; S = Object.assign(leer(), n); S.bau = (Array.isArray(S.bau) ? S.bau : []).filter(ding); for (const k of ['letzte', 'check', 'gesagt']) if (!Array.isArray(S[k])) S[k] = []; for (const k of ['g', 'ansagen']) if (!S[k] || typeof S[k] !== 'object') S[k] = {}; if (!S.gehoert || typeof S.gehoert !== 'object' || S.tonStand !== verz.stand) { S.gehoert = {}; S.tonStand = verz.stand; } sichere(); elternbereich(); };
   $('#dat').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = `lesewache-${tagText()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); $('#ok2').textContent = 'Datei gespeichert. Du findest sie bei den Downloads.'; };
   $('#dau').onchange = async e => { try { uebernimm(JSON.parse(await e.target.files[0].text())); } catch { $('#ok2').textContent = 'Diese Datei ist kein Spielstand der Lesewache.'; } };
   if ($('#mt')) $('#mt').onclick = async () => {
@@ -96,5 +143,5 @@ ${mikMoeglich() ? '<div class="tun"><button class="klein hell" id="mt">Mikrofon 
   $('#pinneu').onclick = () => { S.pin = null; elternTor(elternbereich); };
   $('#kopie').onclick = async () => { try { await navigator.clipboard.writeText($('#code').value); $('#ok2').textContent = 'Kopiert.'; } catch { $('#code').select(); $('#ok2').textContent = 'Bitte den markierten Text selbst kopieren.'; } };
   $('#laden2').onclick = () => { try { const n = JSON.parse(decodeURIComponent(escape(atob($('#code').value.trim())))); uebernimm(n); } catch { $('#ok2').textContent = 'Dieser Code ist nicht vollständig.'; } };
-  let sicher = false; $('#weg').onclick = e => { if (!sicher) { sicher = true; e.target.textContent = 'Wirklich alles löschen?'; return; } S = leer(); sichere(); heim(); };
+  let sicher = false; $('#weg').onclick = e => { if (!sicher) { sicher = true; e.target.textContent = 'Wirklich alles löschen?'; return; } Eigen.leere(); S = Object.assign(leer(), { tonStand: verz.stand }); sichere(); heim(); };
 }

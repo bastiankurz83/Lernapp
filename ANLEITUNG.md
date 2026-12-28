@@ -17,6 +17,7 @@ Dort lassen sich auch Geräusche abschalten und die Bilder auf „Ruhig“ stell
 ## So ist der Lernweg aufgebaut
 
 - Probeflug: Beim ersten Start sucht die App mit höchstens 20 Wörtern die passende Stufe. Wer schon übt, startet ihn unter „Eltern“, „Lese-Check“.
+- Einer am Tag reicht. Wer Lust hat, darf mehr: Unter „Eltern“, „Mehr“ steht, wie viele Einsätze am Tag möglich sind (voreingestellt 3).
 - Ein ganzer Einsatz hat 5 kurze Stationen, ein kurzer 3:
   1. Lies und mach: einen Befehl lesen und sich dazu bewegen
   2. Laut-Radar: ein Laut und seine Buchstaben, zum Beispiel ei, sch oder b
@@ -29,18 +30,35 @@ Dort lassen sich auch Geräusche abschalten und die Bilder auf „Ruhig“ stell
 
 Die App ersetzt keine Lerntherapie.
 
+## Stimme
+
+Die App liest auf vier Arten vor:
+
+- Normal: ganze Wörter und Sätze. Beim Vorlesen leuchtet das Wort auf, das gerade klingt.
+- Langsam: mit der Schnecke, bei einzelnen Wörtern durch zweimaliges Antippen. Die Tonhöhe bleibt gleich.
+- In Silben: aus einem langsam gesprochenen Wort geschnitten, damit die Betonung stimmt.
+- Laut für Laut: echte Laute, keine Buchstabennamen.
+
+Während des Vorlesens gibt es Pause, Weiter und „noch mal von vorn“.
+
+Woher der Ton kommt, in dieser Reihenfolge: eigene Aufnahme der Eltern, Aufnahme aus dem Ordner `ton`, Stimme des Geräts als Notlösung.
+
+Alle Aufnahmen sind computererzeugt und wurden von einem Programm geprüft, nicht von einem Menschen. Bitte unter „Eltern“, „Stimme“ hineinhören. Einzelne Laute spricht die App erst vor, wenn du sie dort bestätigt oder selbst eingesprochen hast. Klingt etwas falsch: aussortieren oder mit dem roten Punkt selbst aufnehmen. Eigene Aufnahmen bleiben auf dem Gerät. Als Datei gesichert lassen sie sich auf ein anderes Gerät übertragen.
+
 ## Hochladen bei GitHub
 
-Im Browser gehen höchstens 100 Dateien auf einmal. Deshalb hat das GitHub-Paket vier Ordner. Jeweils den Inhalt des Ordners hochladen, in der Reihenfolge 1 bis 4. Wer die frühere Fassung schon hochgeladen hat, lädt alle vier noch einmal hoch, denn diesmal sind auch die Wortbilder neu. Gleichnamige Dateien werden ersetzt, der Lernstand auf dem Gerät bleibt. Alte Bilder wie `wache-b-0.webp` dürfen liegen bleiben.
+Beim ersten Mal: Im Browser gehen höchstens 100 Dateien auf einmal. Deshalb hat das GitHub-Paket vier Ordner. Jeweils den Inhalt des Ordners hochladen, in der Reihenfolge 1 bis 4.
+
+Beim Aktualisieren: Nur den Inhalt des Ordners `hochladen` aus dem Update-Paket hochladen, den Ordner `ton` als ganzen Ordner. Gleichnamige Dateien werden ersetzt, der Lernstand auf dem Gerät bleibt. Die alte Datei `sprache.mp3` wird nicht mehr gebraucht und kann gelöscht werden. Danach die App zweimal öffnen, dann ist die neue Fassung da.
 
 ## Inhalte ändern
 
-- Wörter und gesprochene Sätze stehen in `woerter.js`, dort auch die Funksprüche. Der Ton liegt in `sprache.mp3` und im Ordner `ton`, die Zeitmarken in `sprache.json`. Sätze ohne Aufnahme spricht die Stimme des Geräts.
+- Wörter und gesprochene Sätze stehen in `woerter.js`, dort auch die Funksprüche. Der Ton liegt im Ordner `ton`. `sprache.json` ist das zentrale Verzeichnis: Es ordnet jedem Satz, Wort und Laut seine Tondatei und die Zeitmarken zu. `aufnahmen.csv` listet alle Aufnahmen mit Text, Stimme und Prüfergebnis auf.
 - Nach jeder Änderung in `sw.js` die Nummer im Namen erhöhen, sonst zeigen die Geräte die alte Fassung.
 
 ## Lizenzen
 
-- Stimme: Thorsten-Voice (CC0), erzeugt mit Piper
+- Stimmen: computererzeugt mit Supertonic 3 von Supertone (Modell: Lizenz OpenRAIL-M). Der Hinweis „computererzeugt“ muss in der App bleiben.
 - Schrift: Andika (SIL Open Font License), siehe `andika-lizenz.txt`
 - Wortbilder: Fotos unter CC BY 2.0, Urheber und Quellen in `bildnachweis.txt`. Diese Datei muss dabei bleiben. Was dort nicht steht, ist selbst gerendert.
 - Nilo, die Zentrale mit allen Räumen, Fahrzeugen und Maschinen: eigens für diese App gerendert

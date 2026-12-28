@@ -17,21 +17,18 @@ const lautHTML = (w, g, fuell) => { // Wort mit hervorgehobenem Laut, fuell erse
   return `<div class="wort ${w.id.length > 9 ? 'lang' : ''}" lang="de">${w.silben.map((s, j) => `<span class="sil">${j !== i ? esc(s) : `${esc(s.slice(0, p))}<span class="${fuell ? 'luecke breit' : 'laut'}">${fuell || esc(s.slice(p, p + n))}</span>${esc(s.slice(p + n))}`}</span>`).join('')}</div>`;
 };
 const inGross = (w, g, x) => { const [i, p] = lautStelle(w, g); return !i && !p ? x[0].toUpperCase() + x.slice(1) : x; };
-const lautTon = w => nurJetzt(spiele('w:' + w.id, w.id));
+const lautTon = w => sagWort(w);
 
 // Zwei echte Wörter, die dem richtigen ähnlich sehen
 const zwillinge = (w, n) => misch(ZWILLINGE[w.id]).slice(0, n).map(s => s.split('-'));
-const nurWort = x => x.replace(/[^a-zäöüß]/gi, '');
-const textHTML = (t, k = '') => `<p class="satz ${k}" lang="de">${t.split(' ').map(x => `<button class="w">${x.split('-').map(s => `<span>${esc(s)}</span>`).join('')}</button>`).join(' ')}</p>`;
-const wortTon = x => nurJetzt(spiele(marken.texte?.[textId]?.['w:' + x] || marken['w:' + x] ? 'w:' + x : 'w:' + x.toLowerCase(), x));
-
 Object.assign(ue, {
   // Laut-Radar: ein Laut wird gezeigt, danach in Wörtern gesucht. Erst mit leichten, dann mit ähnlichen Buchstaben zur Wahl.
   async laut(ids) {
     if (AC) await nurJetzt(ladeText('zwilling'));
     const [ziel, erst] = ids[0].split('|'), e = lautWort(erst); let richtig = 0, zahl = 0;
-    rahmen(['laut0', () => lautTon(e)], `<div class="lautkarte"><b>${ziel[0].toUpperCase() + ziel.slice(1)} ${ziel}</b></div>${foto(e)}${lautHTML(e, ziel)}${hoerKnopf('Wort hören')}${haken('Weiter')}`);
-    $('#hoer').onclick = () => sprich(() => lautTon(e)); await klick('#ok');
+    const l = lautKey[ziel] || ziel, allein = lautDa(l) ? [() => sagLaut(l), () => warte(300)] : []; // der einzelne Laut klingt erst, wenn ein Erwachsener ihn geprüft hat
+    rahmen(['laut0', ...allein, () => lautTon(e)], `<button class="lautkarte" id="lk" aria-label="Laut anhören"><b>${ziel[0].toUpperCase() + ziel.slice(1)} ${ziel}</b></button>${foto(e)}<div id="z">${lautHTML(e, ziel)}</div><div class="reihe">${hoerKnopf('Wort hören')}${kannLautieren(e) ? '<button class="hoer" id="lt">Laut für Laut</button>' : ''}</div>${haken('Weiter')}`);
+    $('#hoer').onclick = () => { $('#z').innerHTML = lautHTML(e, ziel); sprich(() => lautTon(e)); }; $('#lk').onclick = () => sprich(...allein, () => lautTon(e)); if ($('#lt')) $('#lt').onclick = () => sprich(() => lautiere(e, $('#z'))); await klick('#ok');
     for (const [nr, x] of ids.entries()) {
       const [g, id] = x.split('|'), w = lautWort(id), schwer = g !== ziel || nr > 1 || lautFach(g) > 0;
       const fremd = schwer ? LAUTE[g] : misch(Object.keys(LAUTE).filter(y => y !== g && y.length === g.length && !LAUTE[g].includes(y) && VOKAL.test(y) === VOKAL.test(g)));
@@ -60,12 +57,12 @@ Object.assign(ue, {
     if (AC) await nurJetzt(ladeText('befehl'));
     for (const [nr, id] of ids.entries()) {
       const b = BEFEHLE.find(x => x.id === id) || BEFEHLE[0], w = WOERTER.find(x => x.bild === b.bild); let hilfe = false;
-      const antippbar = () => $$('.w').forEach(e => e.onclick = () => { hilfe = true; sprich(() => wortTon(nurWort(e.textContent))); });
+      const hilfeAn = () => { hilfe = true; };
       rahmen(['befehl', 'haken'], `<div class="funk befehl">${textHTML(b.text)}</div>${figur(S.mission?.ort || S.ort, 'jubelt', 'stehend')}${haken('Gemacht!', 'spaeter')}`, nr > 0);
-      antippbar(); setTimeout(() => $('#ok')?.classList.remove('spaeter'), 5000); await klick('#ok');
+      antippbar(hilfeAn); setTimeout(() => $('#ok')?.classList.remove('spaeter'), 5000); await klick('#ok');
       const opt = misch([w, ...andere(w, wieviele() - 1)]);
       rahmen(['waswars'], `<div class="funk befehl" id="z"></div>${bildWahl(opt.map(o => o.bild))}`);
-      const gut = await auswahl(opt.indexOf(w), null, async () => { $('#z').innerHTML = textHTML(b.text); antippbar(); await sprich('befehl2', () => nurJetzt(spiele('b:' + b.id, b.text.replace(/-/g, '')))); });
+      const gut = await auswahl(opt.indexOf(w), null, async () => { $('#z').innerHTML = textHTML(b.text); antippbar(hilfeAn); await sprich('befehl2', () => mitlesen($('#z .satz'), 'b:' + b.id, b.text)); });
       S.funk[b.id] = (S.funk[b.id] || 0) + 1; merke(w, 'l', gut && !hilfe, 'befehl'); await lob(); await warte(250);
     }
   },
@@ -75,21 +72,12 @@ Object.assign(ue, {
     const wie = misch([['🦁', 'laut wie ein Lö-we'], ['🐞', 'lei-se wie ein Kä-fer'], ['🤖', 'wie ein Ro-bo-ter'], ['👵', 'wie O-ma']]).slice(0, 3);
     rahmen(['echo'], `<div class="wahl arten" style="--n:3">${wie.map(([b, t]) => `<button class="karte bildk">${B.pic(b)}${silben(t)}</button>`).join('')}</div>`);
     const i = await nurJetzt(new Promise(r => $$('.karte').forEach((e, i) => e.onclick = () => r(i))));
-    rahmen(['echo2', 'haken'], `<div class="funk echo ${ohneFarbe(true)}"><b class="art">${B.pic(wie[i][0])} ${silben(wie[i][1])}</b>${saetze.map(z => textHTML(z)).join('')}</div><div class="reihe"><button class="hoer" id="hoer">${B.ton()} Nilo liest mit</button>${haken('Gelesen', 'spaeter')}</div>`);
-    $$('.w').forEach(e => e.onclick = () => sprich(() => wortTon(nurWort(e.textContent))));
-    $('#hoer').onclick = () => sprich(...saetze.map((z, j) => () => mitlesen($$('.satz')[j], g, j)));
+    rahmen(['echo2', 'haken'], `<div class="funk echo ${ohneFarbe(true)}"><b class="art">${B.pic(wie[i][0])} ${silben(wie[i][1])}</b>${saetze.map(z => textHTML(z)).join('')}</div><div class="reihe">${leserHTML('Vorlesen')}${haken('Gelesen', 'spaeter')}</div>`);
+    antippbar(); leser(...saetze.map((z, j) => () => mitlesen($$('.satz')[j], `f:${g.id}.${j}`, z)));
     setTimeout(() => $('#ok')?.classList.remove('spaeter'), 1500 + saetze.join(' ').split(' ').length * 450); await klick('#ok');
     S.funk[g.id] = (S.funk[g.id] || 0) + 1; S.letzte = (S.letzte || []).filter(x => x !== g.id); sichere(); await lob(); await warte(250);
   }
 });
-// Satz vorlesen und dabei Wort für Wort markieren, damit die Augen mitlaufen
-async function mitlesen(e, g, i) {
-  const k = `f:${g.id}.${i}`, m = marken.texte?.[g.id]?.[k], w = [...e.querySelectorAll('.w')], n = w.map(x => x.textContent.length + 1.5), summe = n.reduce((a, b) => a + b, 0), r = rede;
-  const p = nurJetzt(spiele(k, g.zeilen[i].replace(/-/g, ''))), dauer = (m?.[1] || summe * .085) * 1000;
-  let t = 0; w.forEach((x, j) => { const von = t; t += n[j] / summe * dauer; const bis = t; setTimeout(() => r === rede && x.classList.add('dran'), von); setTimeout(() => x.classList.remove('dran'), bis); });
-  await p; await warte(200);
-}
-
 // "Du bestimmst": zwei Übungen zur Wahl. Danach steht die gewählte fest im Plan.
 async function bestimme(m) {
   const s = m.plan[m.i];

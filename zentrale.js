@@ -21,8 +21,18 @@ const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 
 // Sprechblase: kurzer Text zum Mitlesen, dazu Nilos Stimme
 let blasenUhr = 0;
+// Nilo plaudert, aber er nervt nicht: Jeder Spruch kommt erst wieder, wenn alle anderen dran waren.
+// Von selbst spricht er nur beim ersten Besuch am Tag. Kommentare zu Geräten kommen einmal am Tag.
+const schonHeute = k => { const t = tagText(); if (S.plauderTag !== t) { S.plauderTag = t; S.plauder = []; } if (S.plauder.includes(k)) return true; S.plauder.push(k); sichere(); return false; };
+function spruch(ort) {
+  const alle = Object.keys(SAETZE).filter(k => new RegExp(`^${ort === 'gruss' ? 'g_' : 'n_' + ort}\\d+$`).test(k)); let neu = alle.filter(k => !S.gesagt.includes(k));
+  if (!neu.length) { const zuletzt = S.gesagt.filter(k => alle.includes(k)).slice(-3); S.gesagt = S.gesagt.filter(k => !alle.includes(k)).concat(zuletzt); neu = alle.filter(k => !zuletzt.includes(k)); }
+  const k = eins(neu); S.gesagt.push(k); sichere(); return k;
+}
+const vonSelbst = ort => { if (S.plaudern !== 'aus' && !schonHeute('von_' + ort)) return sage(spruch(ort)); };
 function sage(k, tut, dauer = 0) {
-  const b = $('.blase'); if (!b) return; b.querySelector('span').textContent = SAETZE[k]; b.classList.add('da'); clearTimeout(blasenUhr);
+  const b = $('.blase'); if (!b) return;
+  if (/^i_/.test(k) && !/^i_(schiff|teil)$/.test(k) && (S.plaudern === 'aus' || schonHeute(k))) { if (tut) tue($('.nfigur'), tut); return; } b.querySelector('span').textContent = SAETZE[k]; b.classList.add('da'); clearTimeout(blasenUhr);
   b.onclick = () => { tonAn().then(() => sprich(k)); }; if (tut) tue($('.nfigur'), tut);
   blasenUhr = setTimeout(() => b.classList.remove('da'), dauer || 3500 + SAETZE[k].length * 95);
   return sprich(k);
@@ -33,12 +43,12 @@ const blase = '<button class="blase" aria-live="polite"><span></span><i>' + B.to
 function heim(o = {}) {
   frei = null;
   if (S.mission && S.mission.tag !== tagText()) { S.mission = null; sichere(); }
-  const name = hoch() ? 'platz_h' : 'platz_b', M = WELT[name], heute = !!S.tage[tagText()], fertig = heute && !S.mission && !S.nochmal, n = offen(), weiter = S.mission;
+  const name = hoch() ? 'platz_h' : 'platz_b', M = WELT[name], heute = !!S.tage[tagText()], gemacht = S.tage[tagText()]?.n || (heute ? 1 : 0), mehr = heute && !S.mission && (S.nochmal || gemacht < S.proTag), fertig = heute && !S.mission && !mehr, n = offen(), weiter = S.mission;
   kleide(); zeige(`<section class="wache vorplatz"><div class="szene"></div><header class="kopf"><button class="schild" id="name" aria-label="Name und Farbe der Zentrale ändern"><h1>${esc(nameZ())}</h1><small>${rang()}</small></button><span class="oben"><button class="neben dezent" id="eltern">Eltern</button><button class="pille" id="laden" aria-label="${S.marken} Marken. Belohnungen ansehen">${B.marke()}<span>${S.marken}</span></button></span></header>
 <div class="woche" role="img" aria-label="Diese Woche">${wochentage().map(([n, t]) => `<span class="${S.tage[t] ? 'da' : ''} ${t === tagText() ? 'heute' : ''}">${n}${S.tage[t] ? B.stern(1) : ''}</span>`).join('')}</div>
 ${Object.keys(ORTE).map(o => { const v = vonOrt(o); return `<button class="ziel" data-o="${o}" aria-label="${ORTE[o].replace(/-/g, '')}, ${v.filter(d => hat(d.id)).length} von ${v.length} gebaut"><b class="lichter">${v.map(d => `<i class="${hat(d.id) ? 'an' : ''}"></i>`).join('')}</b></button>`; }).join('')}
 ${figur('wache', 'winkt', 'tipp frei')}${blase}
-<div class="tat"><div class="reihe">${fertig ? `<span class="alarm fertig">${B.haken()} Geschafft!</span>` : `<button class="alarm" id="los">${weiter && weiter.i ? 'Weiter!' : 'Einsatz!'}</button>`}${n ? `<button class="neben bau" id="bau">${I.bau()} Bauen<em>${n}</em></button>` : ''}${fertig && S.spielOffen ? `<button class="neben" id="spiel">${I.ball()} Spielen</button>` : ''}<button class="neben" id="lohn">${I.geschenk()} Belohnung</button></div></div></section>`);
+<div class="tat"><div class="reihe">${fertig ? `<span class="alarm fertig">${B.haken()} Geschafft!</span>` : `<button class="alarm" id="los">${weiter && weiter.i ? 'Weiter!' : mehr ? 'Noch einer!' : 'Einsatz!'}</button>`}${n ? `<button class="neben bau" id="bau">${I.bau()} Bauen<em>${n}</em></button>` : ''}${heute && !S.mission && S.spielOffen ? `<button class="neben" id="spiel">${I.ball()} Spielen</button>` : ''}<button class="neben" id="lohn">${I.geschenk()} Belohnung</button></div></div></section>`);
   const an = Object.keys(ORTE).flatMap(k => Array.from({ length: stufeOrt(k) }, (_, i) => k + (i + 1))), l = lauf;
   Buehne.zeige($('.szene'), name, an, { von: o.von, kamera: { x: .5, y: innerHeight < 480 ? .36 : .5, z: 1 } }).then(ok => {
     if (!ok || l !== lauf) return; const [nx, ny] = M.ort.nilo, F = rgb(FARBEN[S.farbe] || FARBEN.gelb), P = (k, dx, dy, x) => ({ x: M.ort[k][0] + dx, y: M.ort[k][1] + dy, ...x });
@@ -56,8 +66,14 @@ ${figur('wache', 'winkt', 'tipp frei')}${blase}
   if ($('#bau')) $('#bau').onclick = () => { tonAn(); bauWahl(); };
   if ($('#spiel')) $('#spiel').onclick = async () => { await tonAn(); spielwahl(); };
   $('#lohn').onclick = $('#laden').onclick = async () => { await tonAn(); laden(); }; $('#eltern').onclick = () => elternTor(elternbereich); $('#name').onclick = async () => { await tonAn(); taufe(); };
-  $('.nfigur').onclick = async () => { await tonAn(); Klang.tipp(); sage(ortWahl ? 'z_wohin' : eins(['n_platz1', 'n_platz2', 'z_platz', ...(fertig ? ['fertigheute'] : ['z_los'])])); };
-  if (o.wohin) wohin(); else warte(700).then(() => sage(fertig ? (S.bau.length === DINGE.length ? 'z_alles' : 'z_platz') : S.einsaetze ? eins(['n_platz0', 'n_platz1']) : 'z_los'));
+  $('.nfigur').onclick = async () => { await tonAn(); Klang.tipp(); sage(ortWahl ? 'z_wohin' : spruch('platz')); };
+  if (o.wohin) wohin(); else warte(700).then(() => {
+    if (!S.einsaetze) return sage('z_los');
+    if (S.bau.length === DINGE.length && !schonHeute('alles')) return sage('z_alles');
+    if (mehr && !schonHeute('mehr' + gemacht)) return sage(gemacht > 1 ? 'z_mehr2' : 'z_mehr'); // Angebot, kein Drängen
+    if (fertig && !schonHeute('fertig')) return sage('fertigheute');
+    vonSelbst('gruss');
+  });
 }
 let warHoch = hoch(); addEventListener('resize', () => { if (hoch() !== warHoch) { warHoch = hoch(); if ($('.vorplatz')) heim(); } });
 
@@ -118,7 +134,7 @@ const TAT = {
   async leitstelle() { Klang.piep(); const [x, y, w, h] = WELT.wache.teile.leitstelle; Buehne.lampe(4, { x: x + w * .45, y: y + h * .3, r: .16, farbe: [.2, .9, 1], s: .8, art: 'puls' }); await sage('i_leitstelle', 'denkt'); Buehne.lampe(4, null); },
   async robot() { Klang.motor(); await Buehne.spiel('robot', reihe(8), 110); const [x, y, m] = teilOrt('wache', 'robot', .4, .2); Klang.wasser(); Effekt.wasser(x, y - 150 * m); await warte(700); },
   async drohne() { Klang.surr(); sage('i_drohne'); await Buehne.spiel('drohne', reihe(8), 32, 7); },
-  async spind() { Klang.klack(); sage('n_wache1', 'jubelt'); await warte(600); },
+  async spind() { Klang.klack(); sage('i_spind', 'jubelt'); await warte(600); },
   async ball() { return schuss(); }, async netz(e) { return schuss(e); },
   async flut() { zustand.flut = !zustand.flut; Klang.licht(); Buehne.setze('flut', zustand.flut ? 1 : 0); if (zustand.flut) Buehne.blitz(.25); await warte(350); }, flut2: () => TAT.flut(),
   async fans() { Klang.jubel(); sage('i_fans', 'jubelt'); await Buehne.spiel('fans', reihe(8), 85, 4); },
@@ -181,13 +197,13 @@ function raum(ort, { neu, nachEinsatz } = {}) {
   sz.onpointerup = sz.onpointercancel = () => { if (!zustand.finger) return; zustand.finger = false; if (gezogen && dran) lebe(dran); setTimeout(() => gezogen = false, 60); };
   Buehne.zeige(wo, ort, drin, { von: ziel ? { ...halt(ziel), z: 1 } : { x: .5, y: .5, z: 1.5 }, kamera: ziel ? { ...halt(ziel), z: 1.35 } : { x: .5, y: .5, z: 1 }, zusatz: { tafel: tafelbild } }).then(async ok => {
     if (!ok || l0 !== lauf) return; drin.forEach(lebe);
-    if (!neu) { richteEin(); const [a, b] = Buehne.grenzen(); if (b - a > .15 && !S.geschoben) { S.geschoben = 1; Buehne.fahre({ x: a + .12 }, .025); warte(1500).then(() => Buehne.fahre({ x: .5 }, .03)); } await warte(600); return sage(eins([0, 1, 2].map(i => `n_${ort}${i}`))); }
+    if (!neu) { richteEin(); const [a, b] = Buehne.grenzen(); if (b - a > .15 && !S.geschoben) { S.geschoben = 1; Buehne.fahre({ x: a + .12 }, .025); warte(1500).then(() => Buehne.fahre({ x: .5 }, .03)); } await warte(600); return vonSelbst(ort); }
     // Das neue Teil wird eingebaut
     await warte(850); (ERSETZT[neu] || []).forEach(i => Buehne.verstecke(i, true)); Klang.bau(); await Buehne.dazu(neu); if (l0 !== lauf) return; const [x, y] = stelleIn(ort, ziel[0] + ziel[2] / 2, ziel[1] + ziel[3] / 2); Effekt.funken(x, y, 60); Effekt.konfetti(90); $(`[data-l="${neu}"]`)?.classList.add('frisch');
-    lebe(neu); richteEin(); await sage('z_gebaut' + zufall(3), 'jubelt'); await sprich('d_' + neu); $('.raum').classList.remove('baut'); $('#ok')?.classList.remove('spaeter'); Buehne.fahre({ z: 1, y: .5 }, .04);
+    lebe(neu); richteEin(); await sage('z_gebaut' + zufall(5), 'jubelt'); await sprich('d_' + neu); $('.raum').classList.remove('baut'); $('#ok')?.classList.remove('spaeter'); Buehne.fahre({ z: 1, y: .5 }, .04);
     if (S.bau.length === DINGE.length) return sage('z_alles', 'jubelt'); const h = document.createElement('i'); h.className = 'hinweis'; $(`.ding[data-d="${neu}"]`)?.append(h); sage('z_tipp', 'winkt');
   }).catch(() => { if (l0 === lauf) { $('.raum')?.classList.remove('baut'); $('#ok')?.classList.remove('spaeter'); } });
-  $('.nfigur').onclick = async () => { await tonAn(); sage(eins([0, 1, 2].map(i => `n_${ort}${i}`))); };
+  $('.nfigur').onclick = async () => { await tonAn(); sage(spruch(ort)); };
   setTimeout(() => { const n = nr[(nr.indexOf(ort) + 1) % 4]; if (l0 === lauf) Buehne.vorladen(n); }, 5000);
 }
 setInterval(() => { if (!document.hidden && typeof S !== 'undefined' && document.body.dataset.ort === 'arena' && hat('tafel') && $('.raum')) { zustand.seite = (zustand.seite || 0) + 1; Buehne.male('tafel'); } }, 6000);
